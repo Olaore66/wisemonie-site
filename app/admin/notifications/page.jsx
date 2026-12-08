@@ -26,6 +26,16 @@ function isGifLink(link) {
     return false;
   }
 }
+// Emojis from 2021 on (and a few from 2020) show as an empty box on phones
+// that haven't had a system update in a while.
+const NEW_EMOJI_RE = /[\u{1F972}\u{1F977}-\u{1F979}\u{1F90C}\u{1F6D6}\u{1F6D7}\u{1F6DC}-\u{1F6DF}\u{1F7F0}\u{1FA70}-\u{1FAFF}]|\u{2764}\u{FE0F}\u{200D}[\u{1F525}\u{1FA79}]|\u{1F62E}\u{200D}\u{1F4A8}|\u{1F635}\u{200D}\u{1F4AB}|\u{1F636}\u{200D}\u{1F32B}/u;
+
+/** The first newer emoji in the text, or "". */
+function newEmoji(text) {
+  const m = text.match(NEW_EMOJI_RE);
+  return m ? m[0] : "";
+}
+
 // More people than this are sent to by a background job on the server.
 const INLINE_LIMIT = 50;
 const LOCK_SCREEN_CHARS = 180;
@@ -222,15 +232,26 @@ export default function NotificationsPage() {
     }
   }
 
-  function applyLink() {
+  // The server downloads the picture, checks it, shrinks it under 1 MB and
+  // keeps its own copy, so phones show it. Problems show here before sending.
+  async function applyLink() {
     const link = imageLink.trim();
     if (!link.toLowerCase().startsWith("https://")) {
       setImageError("The picture link must start with https://");
       return;
     }
     setImageError("");
-    setImageUrl(link);
-    setStillUrl("");
+    setUploading(true);
+    try {
+      const saved = await adminApi("admin/notifications/image-link", { method: "POST", body: { url: link } });
+      setImageUrl(saved.url);
+      setStillUrl(saved.stillUrl || "");
+      setImageLink("");
+    } catch (err) {
+      if (!guard(err)) setImageError(err.message);
+    } finally {
+      setUploading(false);
+    }
   }
 
   /** What stops a send, in plain words. Empty when ready. */
@@ -368,11 +389,17 @@ export default function NotificationsPage() {
                 <label htmlFor="nt-title">Title <Counter value={title.length} max={120} /></label>
                 <input id="nt-title" value={title} maxLength={120} placeholder={kind.title}
                        onChange={(e) => setTitle(e.target.value)} />
+                {newEmoji(title) && (
+                  <p className="ad-hint">{newEmoji(title)} is a newer emoji. Older phones show it as an empty box.</p>
+                )}
               </div>
               <div className="nt-field">
                 <label htmlFor="nt-message">Message <Counter value={message.length} max={2000} /></label>
                 <textarea id="nt-message" rows={4} value={message} maxLength={2000}
                           placeholder="Keep it short and clear." onChange={(e) => setMessage(e.target.value)} />
+                {newEmoji(message) && (
+                  <p className="ad-hint">{newEmoji(message)} is a newer emoji. Older phones show it as an empty box.</p>
+                )}
                 {message.length > LOCK_SCREEN_CHARS && (
                   <p className="ad-hint">Phones cut long messages short. The full text shows in the app.</p>
                 )}
@@ -391,12 +418,15 @@ export default function NotificationsPage() {
                            onChange={(e) => upload(e.target.files?.[0])} />
                     <button type="button" className="ba-btn ba-btn--sm" disabled={uploading}
                             onClick={() => fileRef.current?.click()}>
-                      {uploading ? "Uploading..." : "Upload picture"}
+                      {uploading && !imageLink.trim() ? "Uploading..." : "Upload picture"}
                     </button>
                     <span className="ad-muted">or</span>
                     <input value={imageLink} placeholder="Paste an https link" aria-label="Picture link"
-                           onChange={(e) => setImageLink(e.target.value)} />
-                    <button type="button" className="ba-btn ba-btn--sm" disabled={!imageLink.trim()} onClick={applyLink}>Use</button>
+                           onChange={(e) => setImageLink(e.target.value)}
+                           onKeyDown={(e) => { if (e.key === "Enter" && imageLink.trim() && !uploading) { e.preventDefault(); applyLink(); } }} />
+                    <button type="button" className="ba-btn ba-btn--sm" disabled={!imageLink.trim() || uploading} onClick={applyLink}>
+                      {uploading && imageLink.trim() ? "Checking..." : "Use"}
+                    </button>
                   </div>
                 )}
                 {imageError && <p className="nt-image-error" role="alert">{imageError}</p>}
