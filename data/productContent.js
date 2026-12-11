@@ -158,19 +158,19 @@ export const trustCards = [
 
 export const faqItems = [
   {
-    question: "Is wisemonie a bank?",
+    question: "Is Wisemonie a bank?",
     answer:
-      "No. wisemonie is not a bank and does not hold deposits. Your money is held with Rubies Microfinance Bank, our licensed banking partner regulated by the Central Bank of Nigeria. wisemonie provides the envelope structure, spending rules, and release schedule on top of that banking layer."
+      "No. Wisemonie is not a bank and does not hold deposits. Your money is held with Rubies Microfinance Bank, our licensed banking partner regulated by the Central Bank of Nigeria. Wisemonie provides the envelope structure, spending rules, and release schedule on top of that banking layer."
   },
   {
-    question: "Will wisemonie lock my money?",
+    question: "Will Wisemonie lock my money?",
     answer:
-      "Only if you ask it to. wisemonie has two types of envelopes: scheduled (opens on a day and time you choose) and hard-locked (sealed until a date you set, like rent due on the 30th). You decide which envelopes lock and which release. wisemonie just enforces your plan."
+      "Only if you ask it to. Wisemonie has two types of envelopes: scheduled (opens on a day and time you choose) and hard-locked (sealed until a date you set, like rent due on the 30th). You decide which envelopes lock and which release. Wisemonie just enforces your plan."
   },
   {
     question: "Can I change my plan?",
     answer:
-      "Yes, anytime. When life changes — new job, new commitment, new priority — update your envelopes and the new plan takes over. Hard-locked envelopes have their own unlock rules, but everything else is editable."
+      "Yes, anytime. When life changes (new job, new commitment, new priority), update your envelopes and the new plan takes over. Hard-locked envelopes have their own unlock rules, but everything else is editable."
   },
   {
     question: "What happens if an envelope is empty?",
@@ -178,14 +178,14 @@ export const faqItems = [
       "It tells you. You can wait for the next scheduled release, move money from a flex envelope, or override manually in an emergency. Wisemonie doesn't block you against your will. It makes sure you know which part of your plan you're spending from."
   },
   {
-    question: "Who is wisemonie for?",
+    question: "Who is Wisemonie for?",
     answer:
-      "Anyone whose financial plan and spending don't stay aligned: salary earners, freelancers, students, business owners, couples. If you have multiple commitments and limited income, wisemonie keeps your plan and your spending in sync."
+      "Anyone whose financial plan and spending don't stay aligned: salary earners, freelancers, students, business owners, couples. If you have multiple commitments and limited income, Wisemonie keeps your plan and your spending in sync."
   },
   {
     question: "Where can I get the app?",
     answer:
-      "Wisemonie is live on Google Play now. Search 'Wisemonie' or install it directly at play.google.com/store/apps/details?id=com.wisemonie. iOS is on the way."
+      "Wisemonie is live on Google Play now. Search 'Wisemonie' or install it directly at play.google.com/store/apps/details?id=com.wisemonie. On iPhone, use the web app today at web.wisemonie.app and add it to your Home Screen. The App Store app is on the way."
   },
   {
     question: "Will there be fees?",

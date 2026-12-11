@@ -5,12 +5,12 @@ import SectionIllustration from "@/components/SectionIllustration";
 
 export const metadata = {
   title: "Contact",
-  description: "Get in touch with the wisemonie team for questions, feedback, or support.",
+  description: "Get in touch with the Wisemonie team for questions, feedback, or support.",
   alternates: { canonical: "/contact" }
 };
 
 const contactItems = [
-  { icon: "smartphone", label: "Product", value: "wisemonie" },
+  { icon: "smartphone", label: "Product", value: "Wisemonie" },
   {
     icon: "mail",
     label: "Email",
@@ -29,7 +29,7 @@ export default function ContactPage() {
           Contact <span>Us</span>
         </h1>
         <p>
-          If you have questions, feedback, or need support related to wisemonie, you can reach us
+          If you have questions, feedback, or need support related to Wisemonie, you can reach us
           using the contact details below.
         </p>
       </Reveal>

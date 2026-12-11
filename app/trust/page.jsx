@@ -9,7 +9,7 @@ import { trustCards } from "@/data/productContent";
 export const metadata = {
   title: "Trust",
   description:
-    "Your money lives with a regulated bank. Wisemonie adds the plan layer — envelopes, rules, and timing you control.",
+    "Your money lives with a regulated bank. Wisemonie adds the plan layer: envelopes, rules, and timing you control.",
   alternates: { canonical: "/trust" }
 };
 

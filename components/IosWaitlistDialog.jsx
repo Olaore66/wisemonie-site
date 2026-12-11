@@ -110,7 +110,7 @@ export default function IosWaitlistDialog({ open, onClose }) {
 
         <img
           className="ios-dialog__art"
-          src="/images/brand/scene-people.jpg"
+          src="/images/brand/photo-iphone-sofa.webp"
           alt=""
         />
 

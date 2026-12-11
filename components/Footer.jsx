@@ -1,25 +1,29 @@
 import Link from "next/link";
+import StoreButtons from "@/components/StoreButtons";
 
 const productLinks = [
   { href: "/how-it-works", label: "How it works" },
   { href: "/features", label: "Features" },
   { href: "/who-its-for", label: "Who it's for" },
-  { href: "/trust", label: "Trust" },
-  { href: "/blog", label: "Blog" },
-  { href: "/#download", label: "Download" },
   { href: "/faq", label: "FAQ" }
 ];
 
 const companyLinks = [
-  { href: "/about", label: "About wisemonie" },
+  { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog" },
+  { href: "/trust", label: "Trust" },
   { href: "/contact", label: "Contact" }
 ];
 
 const legalLinks = [
   { href: "/terms-of-use", label: "Terms of Use" },
   { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/cookie-policy", label: "Cookie Policy" },
+  { href: "/security", label: "Security" },
   { href: "/delete-account", label: "Delete account" }
 ];
+
+const SUPPORT_EMAIL = "wisemoniehelpdesk@gmail.com";
 
 const socialLinks = [
   { href: "https://www.instagram.com/wisemonie_app/", label: "Instagram", icon: "instagram" },
@@ -62,42 +66,65 @@ function SocialIcon({ name }) {
 
 function FooterColumn({ title, links }) {
   return (
-    <div className="footer-column">
+    <nav className="ft-col" aria-label={title}>
       <h3>{title}</h3>
-      {links.map((link) =>
-        link.href.startsWith("http") || link.href.startsWith("mailto:") ? (
-          <a className={link.icon ? "footer-social-link" : undefined} href={link.href} key={link.href}>
-            {link.icon ? <SocialIcon name={link.icon} /> : null}
-            {link.label}
-          </a>
-        ) : (
-          <Link href={link.href} key={link.href}>
-            {link.label}
-          </Link>
-        )
-      )}
-    </div>
+      <ul>
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link href={link.href}>{link.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
 export default function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="site-footer__inner">
-        <div className="footer-brand">
-          <img src="/images/logo2.svg" alt="wisemonie" />
-          <p>Your plan. Your spending. Always aligned.</p>
+    <footer className="ft">
+      <div className="ft__inner">
+        <div className="ft__top">
+          <div className="ft__brand">
+            <img src="/images/logo2.svg" alt="Wisemonie" />
+            <p>Your plan. Your spending. Always aligned.</p>
+          </div>
+          <div className="ft__get">
+            <p>Get Wisemonie</p>
+            <StoreButtons layout="row" placement="footer" />
+          </div>
         </div>
-        <div className="footer-grid">
-          <FooterColumn title="Product" links={productLinks} />
-          <FooterColumn title="Company" links={companyLinks} />
-          <FooterColumn title="Legal" links={legalLinks} />
-          <FooterColumn title="Social" links={socialLinks} />
+
+        <div className="ft__mid">
+          <div className="ft__cols">
+            <FooterColumn title="Product" links={productLinks} />
+            <FooterColumn title="Company" links={companyLinks} />
+            <FooterColumn title="Legal" links={legalLinks} />
+          </div>
+
+          <div className="ft__reach">
+            <h3>Need help?</h3>
+            <a className="ft__mail" href={`mailto:${SUPPORT_EMAIL}`}>
+              {SUPPORT_EMAIL}
+            </a>
+            <ul className="ft__social" aria-label="Wisemonie on social media">
+              {socialLinks.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} target="_blank" rel="noopener" aria-label={link.label} title={link.label}>
+                    <SocialIcon name={link.icon} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
-      <div className="footer-bottom">
-        <p>Wisemonie. Built on regulated Nigerian rails.</p>
-        <p>&copy; 2026 Wisemonie. All rights reserved.</p>
+
+        <div className="ft__bottom">
+          <p>
+            Wisemonie Digital Technologies Limited. Wisemonie is not a bank. Funds are held by Rubies
+            Microfinance Bank, regulated by the Central Bank of Nigeria.
+          </p>
+          <p>&copy; 2026 Wisemonie. All rights reserved.</p>
+        </div>
       </div>
     </footer>
   );

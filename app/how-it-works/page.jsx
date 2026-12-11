@@ -12,7 +12,7 @@ import { flowSteps, weekCalendar } from "@/data/productContent";
 export const metadata = {
   title: "How It Works",
   description:
-    "Add income, create your plan, set rules, and spend from assigned envelopes — see how Wisemonie aligns your finances.",
+    "Add income, create your plan, set rules, and spend from assigned envelopes. See how Wisemonie aligns your finances.",
   alternates: { canonical: "/how-it-works" }
 };
 
@@ -26,7 +26,7 @@ export default function HowItWorksPage() {
           Four steps to <span>plan-aligned spending.</span>
         </h1>
         <p>
-          Add income, assign it to commitments, set the rules, and spend from the plan — not
+          Add income, assign it to commitments, set the rules, and spend from the plan, not
           from one undivided balance.
         </p>
       </Reveal>
