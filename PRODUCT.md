@@ -44,7 +44,7 @@ Contact form posts to Formspree `mdkqqyjq`. Support address on the site is wisem
 
 Privacy, terms, and delete-account body HTML are loaded from the Wisemonie backend at `https://newmoniewise-6vpj.onrender.com` via `data/legalApi.js` (override `LEGAL_API_BASE`). Do not rewrite that pipeline or the fetched legal meaning. Blog content comes from Firebase Remote Config through `data/blogApi.js` and `data/firebase.js`. Do not rewrite blog posts. Do not invent testimonials, prices, customers, or review text.
 
-Confirmed fee language in the FAQ: small transfer fees, similar to a bank, ₦13 for transfers under ₦5,000. Core envelope features are free. Optional premium features are an opt-in subscription. Fees are shown before a transaction. No other price was confirmed.
+Confirmed fee language in the FAQ: "Transaction fees may apply where applicable." Core envelope features are free. Fees are shown before a transaction. Do not state a fee amount on the site. There is no subscription or premium tier yet, so do not mention one.
 
 Envelope types named in the FAQ: scheduled (opens on a day and time the person chooses) and hard-locked (sealed until a date they set). An empty envelope tells the person; they can wait, move flex money, or override. The app does not block them against their will.
 

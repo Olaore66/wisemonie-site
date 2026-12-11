@@ -190,7 +190,7 @@ export const faqItems = [
   {
     question: "Will there be fees?",
     answer:
-      "Small transfer fees apply (similar to what your bank charges, ₦13 for transfers under ₦5,000). Core envelope features are free. Optional premium features are available on opt-in subscription. All fees are shown clearly before any transaction."
+      "Transaction fees may apply where applicable. Core envelope features are free. All fees are shown clearly before any transaction."
   }
 ];
 
