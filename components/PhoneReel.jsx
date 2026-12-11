@@ -1,12 +1,10 @@
 "use client";
 
+import PushNotification from "@/components/PushNotification";
 import { useSlideReel } from "@/components/useSlideReel";
 
+// Lead with the envelopes and their clock: that is the product.
 const SCREENS = [
-  {
-    src: "/images/dashboard.png",
-    alt: "Wisemonie home: a ₦30,824 balance with budgets and envelopes"
-  },
   {
     src: "/images/app/envelopelist.png",
     alt: "Create New Budget: a ₦30,000 budget split into envelopes"
@@ -16,8 +14,8 @@ const SCREENS = [
     alt: "New envelope: choose the days and time the money is released"
   },
   {
-    src: "/images/app/billpayment.png",
-    alt: "Buy airtime, paid from the Transport envelope"
+    src: "/images/dashboard.png",
+    alt: "Wisemonie home: a ₦30,824 balance with budgets and envelopes"
   }
 ];
 
@@ -46,6 +44,7 @@ export default function PhoneReel() {
           <img key={`${screen.src}-${index}`} src={screen.src} alt="" draggable="false" />
         ))}
       </div>
+      <PushNotification />
     </div>
   );
 }

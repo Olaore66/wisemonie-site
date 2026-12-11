@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { trackDownload } from "@/components/StoreButtons";
+import { playUrl } from "@/data/store";
 
 const navItems = [
   { href: "/how-it-works", label: "How it works" },
@@ -34,8 +36,8 @@ export default function Header() {
   return (
     <header className={`site-header ${lagoon ? "site-header--lagoon" : "site-header--paper"}`}>
       <div className="site-header__inner">
-        <Link href="/" className="brand-link" aria-label="wisemonie home">
-          <img src="/images/logo2.svg" alt="wisemonie" className="brand-logo" />
+        <Link href="/" className="brand-link" aria-label="Wisemonie home">
+          <img src="/images/logo2.svg" alt="Wisemonie" className="brand-logo" />
         </Link>
 
         <button
@@ -73,15 +75,16 @@ export default function Header() {
           })}
         </nav>
 
-        <Link
-          href="https://play.google.com/store/apps/details?id=com.wisemonie"
+        <a
+          href={playUrl("header")}
           target="_blank"
           rel="noopener"
           className="header-cta"
           aria-label="Get Wisemonie on Google Play"
+          onClick={() => trackDownload("android", "header")}
         >
           <img src="/images/google-play-badge.png" alt="" />
-        </Link>
+        </a>
       </div>
     </header>
   );

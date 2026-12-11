@@ -7,12 +7,12 @@ export const securityPage = {
   sections: [
     {
       body: [
-        "At wisemonie, we take the security of user information seriously. We are committed to implementing reasonable safeguards to protect data and ensure a safe user experience."
+        "At Wisemonie, we take the security of user information seriously. We are committed to implementing reasonable safeguards to protect data and ensure a safe user experience."
       ]
     },
     {
       title: "Application Security",
-      body: ["wisemonie is designed with security best practices in mind, including:"],
+      body: ["Wisemonie is designed with security best practices in mind, including:"],
       items: [
         "Secure communication using encryption protocols",
         "Restricted access to sensitive systems and data",
@@ -22,8 +22,8 @@ export const securityPage = {
     {
       title: "Payment Security",
       body: [
-        "wisemonie does not store debit card details, bank login credentials, or sensitive payment information.",
-        "All payments and transfers initiated through the wisemonie mobile application are securely processed by licensed third-party payment service providers and partner financial institutions, which operate under applicable regulatory standards."
+        "Wisemonie does not store debit card details, bank login credentials, or sensitive payment information.",
+        "All payments and transfers initiated through the Wisemonie mobile application are securely processed by licensed third-party payment service providers and partner financial institutions, which operate under applicable regulatory standards."
       ]
     },
     {
@@ -44,7 +44,7 @@ export const securityPage = {
     {
       title: "Disclaimer",
       body: [
-        "While we take security seriously, no digital platform can guarantee absolute security. wisemonie encourages users to exercise caution when managing personal financial information."
+        "While we take security seriously, no digital platform can guarantee absolute security. Wisemonie encourages users to exercise caution when managing personal financial information."
       ]
     }
   ]
@@ -57,7 +57,7 @@ export const cookiePage = {
   sections: [
     {
       body: [
-        "This Cookie Policy explains how Wisemonie Digital Technologies Limited uses cookies and similar technologies on the wisemonie website."
+        "This Cookie Policy explains how Wisemonie Digital Technologies Limited uses cookies and similar technologies on the Wisemonie website."
       ]
     },
     {
@@ -69,7 +69,7 @@ export const cookiePage = {
     {
       title: "How We Use Cookies",
       body: [
-        "The wisemonie website may use cookies to:",
+        "The Wisemonie website may use cookies to:",
         "The website does not use cookies to collect sensitive personal or financial information."
       ],
       items: [

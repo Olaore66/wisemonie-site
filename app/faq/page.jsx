@@ -7,7 +7,7 @@ import { faqItems } from "@/data/productContent";
 export const metadata = {
   title: "FAQ",
   description:
-    "Answers to common questions about wisemonie: how envelopes work, spending rules, locks, fees, and who the app is for.",
+    "Answers to common questions about Wisemonie: how envelopes work, spending rules, locks, fees, and who the app is for.",
   alternates: { canonical: "/faq" }
 };
 
@@ -32,10 +32,10 @@ export default function FaqPage() {
         <SectionIllustration side="left" />
         <Badge icon="help">FAQ</Badge>
         <h1>
-          Questions before <span>joining wisemonie.</span>
+          Questions before <span>joining Wisemonie.</span>
         </h1>
         <p>
-          Quick answers about how wisemonie works, what it controls, and what to expect.
+          Quick answers about how Wisemonie works, what it controls, and what to expect.
         </p>
       </Reveal>
 

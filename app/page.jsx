@@ -1,14 +1,27 @@
 import Link from "next/link";
 import Envelope from "@/components/Envelope";
-import EnvelopeFilm from "@/components/EnvelopeFilm";
 import FeatureList from "@/components/FeatureList";
-import HeroNotification from "@/components/HeroNotification";
+import { ClockFace, CountUp, FloatingCards, OpeningEnvelope } from "@/components/MotionBits";
+import { PushCard } from "@/components/PushNotification";
+import Photo from "@/components/Photo";
 import PhoneReel from "@/components/PhoneReel";
-import ReviewCarousel from "@/components/ReviewCarousel";
+import ImpactCarousel from "@/components/ImpactCarousel";
 import Rise from "@/components/Rise";
 import SalaryAllocation from "@/components/SalaryAllocation";
 import StoreButtons from "@/components/StoreButtons";
 import { testimonials, weekCalendar } from "@/data/productContent";
+import { playUrl } from "@/data/store";
+
+// Named reviewers first; every review is a real Google Play review.
+const impactReviews = [...testimonials].sort(
+  (a, b) => Number(a.name === "airdrop scavenger") - Number(b.name === "airdrop scavenger")
+);
+
+const paydayCards = [
+  { title: "Rent", meta: "Locked till the 30th", amount: "₦80,000", tone: "ink" },
+  { title: "Tithe", meta: "Opens Sun 8:00am", amount: "₦25,000", tone: "teal" },
+  { title: "Fun / date night", meta: "Opens Fri 6:00pm", amount: "₦15,000", tone: "lime" }
+];
 
 const beats = [
   ["Monday", "Transport"],
@@ -34,7 +47,10 @@ export default function HomePage() {
             <p className="open__lede">
               Every naira gets an envelope. The envelope opens when you said it should.
             </p>
-            <StoreButtons layout="row" />
+            <StoreButtons layout="row" placement="hero" qr />
+            <ul className="trust-strip">
+              <li>Money held by Rubies Microfinance Bank, regulated by the CBN</li>
+            </ul>
           </div>
           <div className="open__stage">
             <img
@@ -42,7 +58,6 @@ export default function HomePage() {
               src="/images/brand/envelopes.svg"
               alt=""
             />
-            <HeroNotification />
             <PhoneReel />
           </div>
         </div>
@@ -51,8 +66,9 @@ export default function HomePage() {
       <Rise className="split" id="split">
         <div className="split__inner">
           <div className="split__copy">
-            <img className="scene-photo" src="/images/brand/scene-envelopes.jpg" alt="" />
-            <h2>₦140,000 is already spoken for.</h2>
+            <h2>
+              <CountUp to={140000} /> is already spoken for.
+            </h2>
             <p>Of a ₦200,000 salary, ₦60,000 is left to live on.</p>
           </div>
           <SalaryAllocation />
@@ -63,13 +79,22 @@ export default function HomePage() {
         <div className="clock__inner">
           <div className="clock__head">
             <h2>It opens on a clock.</h2>
-            <img className="scene-photo" src="/images/brand/scene-clock.jpg" alt="" />
+            <Photo
+              className="photo--clock"
+              src="/images/brand/photo-morning-commute.webp"
+              alt="A woman at a Lagos bus stop at sunrise, checking her phone"
+              position="center 30%"
+            >
+              <ClockFace hour={7} minute={0} label="Mon 7:00am" />
+            </Photo>
           </div>
           <p>The rest of the week follows the same rule.</p>
           <ol className="clock__beats">
             {beats.map((beat, index) => (
               <li key={beat.day}>
-                <Envelope className={`clock__env clock__env--${index + 1}`} />
+                <OpeningEnvelope index={index}>
+                  <Envelope className={`clock__env clock__env--${index + 1}`} />
+                </OpeningEnvelope>
                 <span className="clock__when">
                   {beat.day}
                   <span>{beat.time}</span>
@@ -82,6 +107,10 @@ export default function HomePage() {
           <p className="clock__total">
             The week comes to ~{weekCalendar.summary.weeklyTotal}.
           </p>
+          <div className="mid-cta">
+            <p>Set your own clock in the app.</p>
+            <StoreButtons layout="row" placement="clock" />
+          </div>
         </div>
       </Rise>
 
@@ -91,32 +120,69 @@ export default function HomePage() {
             <div>
               <h2>Features that keep your plan and your spending aligned.</h2>
               <p>
-                Envelopes, release schedules, spending rules, and real-time visibility — everything you need to spend from your plan, not past it.
+                Envelopes, release schedules, spending rules, and real-time visibility. Everything you need to spend from your plan, not past it.
               </p>
               <Link className="band__more" href="/features">
                 See every feature
               </Link>
             </div>
-            <EnvelopeFilm />
+            <Photo
+              className="photo--band"
+              src="/images/brand/photo-payday-table.webp"
+              alt="A man at his dining table on payday, phone in hand, four coloured envelopes in front of him"
+              position="center 40%"
+            >
+              <FloatingCards cards={paydayCards} />
+            </Photo>
           </div>
           <FeatureList />
+          <div className="mid-cta">
+            <p>Try it with your own salary.</p>
+            <StoreButtons layout="row" placement="features" />
+          </div>
         </div>
       </Rise>
 
-      <Rise className="reviews" id="reviews">
+      <Rise className="reviews impact-section" id="reviews">
         <div className="reviews__inner">
-          <h2>Rated 5.0 on Google Play.</h2>
-          <ReviewCarousel reviews={testimonials} />
+          <div className="impact__head">
+            <div>
+              <p className="impact__eyebrow">From Google Play</p>
+              <h2>Impact on users</h2>
+            </div>
+            <p className="impact__lede">
+              What people say once their money has a plan. Every quote is a real review, in their own words.
+            </p>
+          </div>
+          <ImpactCarousel reviews={impactReviews} />
+          <a className="reviews__source" href={playUrl("reviews")} target="_blank" rel="noopener">
+            Read every review on Google Play
+          </a>
         </div>
       </Rise>
 
       <Rise className="close" id="download">
-        <div className="close__inner">
-          <h2>Rubies holds the money.</h2>
-          <p>
-            Funds sit with Rubies Microfinance Bank under CBN regulation. Wisemonie is the plan.
-          </p>
-          <StoreButtons layout="row" />
+        <div className="close__inner close__inner--photo">
+          <div className="close__copy">
+            <h2>Rubies holds the money.</h2>
+            <p>
+              Funds sit with Rubies Microfinance Bank under CBN regulation. Wisemonie is the plan.
+            </p>
+            <StoreButtons layout="row" placement="closing" qr />
+          </div>
+          <Photo
+            className="photo--close"
+            src="/images/brand/photo-parents-veranda.webp"
+            alt="An older couple on their veranda smiling at a message on their phone"
+            position="center 35%"
+          >
+            <PushCard
+              className="push--photo"
+              title="'Parents' envelope released"
+              body="₦5,000 is ready to send."
+              when="Sat 9:00am"
+            />
+          </Photo>
         </div>
       </Rise>
     </main>

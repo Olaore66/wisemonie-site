@@ -7,7 +7,7 @@ import SectionIllustration from "@/components/SectionIllustration";
 export const metadata = {
   title: "About",
   description:
-    "Learn about wisemonie's mission to align your financial plans with your spending.",
+    "Learn about Wisemonie's mission to align your financial plans with your spending.",
   alternates: { canonical: "/about" }
 };
 
@@ -18,7 +18,7 @@ export default function AboutPage() {
         <SectionIllustration side="right" />
         <Badge icon="diamond">Company and product</Badge>
         <h1>
-          About <span>wisemonie</span>
+          About <span>Wisemonie</span>
         </h1>
         <p>
           A personal finance app that aligns your financial plans with your actual spending.
@@ -37,12 +37,12 @@ export default function AboutPage() {
         <div>
           <h2>Why we built it</h2>
           <p>
-            Everyone makes a plan on payday. Almost no one sticks to it — not because of
+            Everyone makes a plan on payday. Almost no one sticks to it. Not because of
             discipline, but because nothing in a regular bank account enforces the plan. Wisemonie
             provides that missing structure.
           </p>
           <p>
-            Registration, planning, and transactions all happen inside the wisemonie mobile app.
+            Registration, planning, and transactions all happen inside the Wisemonie mobile app.
           </p>
         </div>
       </Reveal>
@@ -52,7 +52,7 @@ export default function AboutPage() {
         <div>
           <h2>Important Disclosure</h2>
           <p>
-            wisemonie is not a bank or financial institution. Payments and transfers in the app are
+            Wisemonie is not a bank or financial institution. Payments and transfers in the app are
             processed by licensed third-party providers and partner institutions. Wisemonie does not
             hold or store customer funds.
           </p>
@@ -61,7 +61,7 @@ export default function AboutPage() {
 
       <Reveal as="section" className="cta-card">
         <h2>Align your plan and your spending.</h2>
-        <StoreButtons layout="row" />
+        <StoreButtons layout="row" placement="about" />
       </Reveal>
     </main>
   );
