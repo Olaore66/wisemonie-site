@@ -232,23 +232,37 @@ function History() {
   );
 }
 
+const draft = [
+  { label: "Rent", share: "40%", fill: "#68e570", flap: "#2fae45" },
+  { label: "Food", share: "35%", fill: "#1cc4b9", flap: "#028279" },
+  { label: "Wedding", share: "25%", fill: "#ffc62e", flap: "#d99f0c" }
+];
+
+// The assistant only drafts a split while a budget is being set up. It never
+// moves money, so this scene has no coins and ends on the person's own tap.
 function Assistant() {
   return (
     <>
       <g className="fx-say">
-        <path d="M76 4 H296 a18 18 0 0 1 18 18 V40 a18 18 0 0 1 -18 18 H292 l8 16 l-26 -16 H76 a18 18 0 0 1 -18 -18 V22 a18 18 0 0 1 18 -18 Z" fill="#d9fc62" />
-        <text x="186" y="38" textAnchor="middle" fontSize="19" fill={INK}>Wedding on Saturday!</text>
+        <path d="M58 2 H300 a18 18 0 0 1 18 18 V32 a18 18 0 0 1 -18 18 H296 l8 14 l-26 -14 H58 a18 18 0 0 1 -18 -18 V20 a18 18 0 0 1 18 -18 Z" fill="#d9fc62" />
+        <text x="179" y="32" textAnchor="middle" fontSize="17.5" fill={INK}>There&apos;s a wedding this month</text>
       </g>
-      <Back x={4} y={140} h={78} flap="#2fae45" />
-      <Back x={108} y={140} h={78} flap="#e0614b" />
-      <g className="fx-new"><Back x={212} y={140} w={104} h={78} flap="#d99f0c" /></g>
-      <Coin x={36} y={138} />
-      <Coin x={140} y={138} />
-      <g className="fx-shift" style={{ "--dx": "-174px" }}><Coin x={244} y={138} /></g>
-      <g className="fx-shift fx-shift--late" style={{ "--dx": "-106px" }}><Coin x={278} y={138} /></g>
-      <Front x={4} y={140} h={78} fill="#68e570" label="Flex" />
-      <Front x={108} y={140} h={78} fill="#ff9a86" label="Fun" />
-      <g className="fx-new"><Front x={212} y={140} w={104} h={78} fill="#ffe08a" label="Wedding" /></g>
+      {draft.map((item, index) => {
+        const x = 4 + index * 108;
+        return (
+          <g key={item.label} className="fx-draft" style={{ "--i": index }}>
+            <rect x={x + 1.5} y="75.5" width="93" height="67" rx="7" fill="none" stroke="#fff" strokeWidth="2" strokeDasharray="5 5" />
+            <g className="fx-settle">
+              <Sealed x={x} y={74} fill={item.fill} flap={item.flap} label={item.label} />
+            </g>
+            <text x={x + 48} y="168" textAnchor="middle" fontSize="18" fill="#fff">{item.share}</text>
+          </g>
+        );
+      })}
+      <g className="fx-tap">
+        <rect x="80" y="184" width="160" height="42" rx="21" fill="#fff" />
+        <text x="160" y="211" textAnchor="middle" fontSize="18" fill={INK}>Use this plan</text>
+      </g>
     </>
   );
 }
@@ -261,7 +275,7 @@ const features = [
   { tone: "white", wide: true, title: "Bills stay in their lane.", text: "Data, light and DStv never touch your food money.", art: Bills },
   { tone: "lagoon", title: "See it all at a glance.", text: "Open, locked, or coming up.", art: Position },
   { tone: "yellow", title: "Know what it went on.", text: "Spending by purpose, not just by date.", art: History },
-  { tone: "ink", wide: true, title: "Something came up?", text: "Tell the AI assistant. It adjusts your envelopes and keeps the rest of the plan.", art: Assistant }
+  { tone: "ink", wide: true, title: "Plan it with AI.", text: "Tell it what matters. It drafts the split. You decide.", art: Assistant }
 ];
 
 function Panel({ tone, wide, title, text, art: Art, heading: Heading }) {

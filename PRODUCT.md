@@ -46,6 +46,8 @@ Privacy, terms, and delete-account body HTML are loaded from the Wisemonie backe
 
 Confirmed fee language in the FAQ: "Transaction fees may apply where applicable." Core envelope features are free. Fees are shown before a transaction. Do not state a fee amount on the site. There is no subscription or premium tier yet, so do not mention one.
 
+The AI assistant only helps plan. In the app it chats while a budget is being set up and drafts the split; the person edits it and continues. It never moves money and does not adjust a running budget, so do not say or show that it does.
+
 Envelope types named in the FAQ: scheduled (opens on a day and time the person chooses) and hard-locked (sealed until a date they set). An empty envelope tells the person; they can wait, move flex money, or override. The app does not block them against their will.
 
 Stack already in the repo: Next.js 16, React 19, plain CSS in `app/globals.css`, Framer Motion, Lenis, Firebase, Vercel Analytics. Dev command is `npm run dev`.

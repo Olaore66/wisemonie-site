@@ -5,7 +5,7 @@ import StoreButtons from "@/components/StoreButtons";
 export const metadata = {
   title: "Features",
   description:
-    "Envelopes, release schedules, spending rules, bills, a clear view of what is available, and help for an unusual expense.",
+    "Envelopes, release schedules, spending rules, bills, a clear view of what is available, and an AI assistant that helps you plan.",
   alternates: { canonical: "/features" }
 };
 

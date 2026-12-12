@@ -6128,7 +6128,8 @@ main.page-how {
   .fx.is-playing .fx-bar,
   .fx.is-playing .fx-lit,
   .fx.is-playing .fx-status,
-  .fx.is-playing .fx-new,
+  .fx.is-playing .fx-draft,
+  .fx.is-playing .fx-tap,
   .fx.is-playing .fx-say { transform-box: fill-box; transform-origin: center; }
 
   .fx.is-playing .fx-deal { animation-name: fx-deal; animation-delay: calc(var(--i) * 0.11s); }
@@ -6148,9 +6149,9 @@ main.page-how {
   .fx.is-playing .fx-print { animation-name: fx-print; animation-timing-function: steps(14, end); }
   .fx.is-playing .fx-bar { transform-origin: left; animation-name: fx-bar; animation-delay: calc(var(--i) * 0.25s); }
   .fx.is-playing .fx-say { transform-origin: right bottom; animation-name: fx-say; }
-  .fx.is-playing .fx-new { transform-origin: bottom; animation-name: fx-new; }
-  .fx.is-playing .fx-shift { animation-name: fx-shift; animation-timing-function: ease-in-out; }
-  .fx.is-playing .fx-shift--late { animation-delay: 0.35s; }
+  .fx.is-playing .fx-draft { animation-name: fx-draft; animation-delay: calc(var(--i) * 0.22s); }
+  .fx.is-playing .fx-settle { animation-name: fx-settle; }
+  .fx.is-playing .fx-tap { animation-name: fx-tap; }
 }
 
 @keyframes fx-loop { 0% { opacity: 0; } 4%, 95% { opacity: 1; } 100% { opacity: 0; } }
@@ -6170,8 +6171,9 @@ main.page-how {
 @keyframes fx-print { 0%, 5% { transform: translateY(-200px); } 38%, 100% { transform: none; } }
 @keyframes fx-bar { 0%, 38% { transform: scaleX(0); } 50%, 100% { transform: none; } }
 @keyframes fx-say { 0%, 6% { transform: scale(0); } 13%, 100% { transform: none; } }
-@keyframes fx-new { 0%, 24% { transform: scale(0); } 31% { transform: scale(1.08); } 35%, 100% { transform: none; } }
-@keyframes fx-shift { 0%, 38% { transform: translateX(var(--dx)); } 47% { transform: translate(calc(var(--dx) / 2), -46px); } 56%, 100% { transform: none; } }
+@keyframes fx-draft { 0%, 18% { transform: scale(0); } 25% { transform: scale(1.08); } 30%, 100% { transform: none; } }
+@keyframes fx-settle { 0%, 62% { opacity: 0.4; } 68%, 100% { opacity: 1; } }
+@keyframes fx-tap { 0%, 38% { transform: scale(0); } 44%, 57% { transform: none; } 61% { transform: scale(0.88); } 66%, 100% { transform: none; } }
 
 @media (max-width: 900px) {
   .fx-grid {
