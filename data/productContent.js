@@ -41,49 +41,6 @@ export const testimonials = [
   }
 ];
 
-export const moneyFeatures = [
-  {
-    icon: "account_balance_wallet",
-    title: "Smart Envelopes",
-    text: "One envelope per commitment: rent, food, tithe, family, fun. Each holds real money, kept separate from everything else."
-  },
-  {
-    icon: "schedule",
-    title: "Scheduled Releases",
-    text: "Each envelope opens on a day and time you choose. Transport at 7am weekdays, offering Sunday morning, date night Friday evening."
-  },
-  {
-    icon: "verified",
-    title: "Essential-First Allocation",
-    text: "Non-negotiables like rent, tithe, and savings are funded first. Whatever remains is flex money you can spend freely."
-  },
-  {
-    icon: "rule",
-    title: "Spending Rules",
-    text: "Lock critical envelopes so they can't be raided. Let everyday ones release on schedule. You control how strict each one is."
-  },
-  {
-    icon: "receipt_long",
-    title: "Bill and Airtime Flows",
-    text: "Pay data, electricity, DStv and airtime from the envelope that owns each bill. Bills never eat into your daily spending."
-  },
-  {
-    icon: "query_stats",
-    title: "Real-Time Position",
-    text: "See every envelope at a glance: what's available, what's locked, what's coming. Not one confusing balance."
-  },
-  {
-    icon: "history",
-    title: "Spending History by Purpose",
-    text: "See where money went by life category: Food ₦18K, Tithe ₦8K, Family ₦20K. Receipts that match your plan, not just dates and amounts."
-  },
-  {
-    icon: "smart_toy",
-    title: "AI Money Assistant",
-    text: "Tell it about an unusual expense, a wedding, school fees, a car repair, and it adjusts your envelopes without breaking the rest of your plan."
-  }
-];
-
 export const flowSteps = [
   {
     icon: "account_balance_wallet",

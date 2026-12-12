@@ -1,7 +1,7 @@
 import Link from "next/link";
 import BlowUpLine from "@/components/BlowUpLine";
 import Envelope from "@/components/Envelope";
-import FeatureList from "@/components/FeatureList";
+import FeatureScenes from "@/components/FeatureScenes";
 import { ClockFace, CountUp, FloatingCards, OpeningEnvelope } from "@/components/MotionBits";
 import { PushCard } from "@/components/PushNotification";
 import Photo from "@/components/Photo";
@@ -152,7 +152,7 @@ export default function HomePage() {
               <FloatingCards cards={paydayCards} />
             </Photo>
           </div>
-          <FeatureList />
+          <FeatureScenes short />
         </div>
       </Rise>
 

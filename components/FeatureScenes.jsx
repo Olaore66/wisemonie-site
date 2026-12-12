@@ -264,14 +264,14 @@ const features = [
   { tone: "ink", wide: true, title: "Something came up?", text: "Tell the AI assistant. It adjusts your envelopes and keeps the rest of the plan.", art: Assistant }
 ];
 
-function Panel({ tone, wide, title, text, art: Art }) {
+function Panel({ tone, wide, title, text, art: Art, heading: Heading }) {
   const ref = useRef(null);
   const playing = useInView(ref, { amount: 0.35 });
   return (
     <li ref={ref} className={`fx fx--${tone}${wide ? " fx--wide" : ""}${playing ? " is-playing" : ""}`}>
       <div className="fx__copy">
-        <h2>{title}</h2>
-        <p>{text}</p>
+        <Heading className="fx__title">{title}</Heading>
+        <p className="fx__text">{text}</p>
       </div>
       <svg className="fx__art" viewBox="0 0 320 230" aria-hidden="true">
         <Art />
@@ -280,11 +280,15 @@ function Panel({ tone, wide, title, text, art: Art }) {
   );
 }
 
-export default function FeatureScenes() {
+// The four the home page shows; its other sections already cover the rest.
+const shortList = [Essentials, Rules, Bills, Position];
+
+export default function FeatureScenes({ short = false }) {
+  const shown = short ? features.filter((feature) => shortList.includes(feature.art)) : features;
   return (
     <ul className="fx-grid">
-      {features.map((feature) => (
-        <Panel key={feature.title} {...feature} />
+      {shown.map((feature) => (
+        <Panel key={feature.title} heading={short ? "h3" : "h2"} {...feature} />
       ))}
     </ul>
   );
