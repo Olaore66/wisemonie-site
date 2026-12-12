@@ -1,6 +1,6 @@
-import EssentialFirstFlow from "@/components/EssentialFirstFlow";
+import FeatureScenes from "@/components/FeatureScenes";
 import Photo from "@/components/Photo";
-import FeatureList from "@/components/FeatureList";
+import StoreButtons from "@/components/StoreButtons";
 
 export const metadata = {
   title: "Features",
@@ -12,35 +12,24 @@ export const metadata = {
 export default function FeaturesPage() {
   return (
     <main className="page-shell page-shell--wide page-features">
-      <section className="feat">
-        <div className="feat__hero feat__hero--film">
-          <div>
-            <h1>Features that keep your plan and your spending aligned.</h1>
-            <p>
-              Envelopes, release schedules, spending rules, and real-time visibility. Everything you need to spend from your plan, not past it.
-            </p>
-          </div>
-          <Photo
-            className="photo--band"
-            src="/images/brand/photo-payday-table.webp"
-            alt="A man at his dining table, phone in hand, four coloured envelopes in front of him"
-            position="center 40%"
-            priority
-          />
+      <section className="feat__hero feat__hero--film">
+        <div>
+          <h1>See what your envelopes can do.</h1>
         </div>
-        <FeatureList />
+        <Photo
+          className="photo--band"
+          src="/images/brand/photo-friday-date.webp"
+          alt="A couple laughing over suya on a Friday evening out"
+          position="center 35%"
+          priority
+        />
       </section>
 
-      <section className="feat-order">
-        <div className="feat-order__copy">
-          <h2>Essentials first.</h2>
-          <Photo
-            className="photo--side"
-            src="/images/brand/photo-friday-date.webp"
-            alt="A couple laughing over suya on a Friday evening out"
-          />
-        </div>
-        <EssentialFirstFlow />
+      <FeatureScenes />
+
+      <section className="feat-end">
+        <h2>Which envelope comes first for you?</h2>
+        <StoreButtons layout="row" placement="features" />
       </section>
     </main>
   );
