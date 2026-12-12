@@ -6014,3 +6014,10 @@ main.page-how {
     width: min(100% - 2.5rem, 1180px);
   }
 }
+
+/* Short, wide screens: keep the pinned scene clear of the step text. */
+@media (max-width: 800px) {
+  .story__stage svg {
+    max-height: 40vh;
+  }
+}
