@@ -37,7 +37,7 @@ export default function AboutPage() {
         <div>
           <h2>Why we built it</h2>
           <p>
-            Everyone makes a plan on payday. Almost no one sticks to it. Not because of
+            Everyone makes a plan when money comes in. Almost no one sticks to it. Not because of
             discipline, but because nothing in a regular bank account enforces the plan. Wisemonie
             provides that missing structure.
           </p>

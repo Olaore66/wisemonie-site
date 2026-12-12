@@ -94,7 +94,7 @@ export default function SalaryAllocation() {
     <figure
       ref={ref}
       className="pour"
-      aria-label="Of a ₦200,000 salary, ₦140,000 is already committed to rent, tithe, family and debt, leaving ₦60,000 to actually live on."
+      aria-label="When ₦200,000 comes in, ₦140,000 is already committed to rent, tithe, family and debt, leaving ₦60,000 to actually live on."
     >
       <motion.div
         className="pour__salary"
@@ -105,7 +105,7 @@ export default function SalaryAllocation() {
       >
         <span className="pour__salary-icon">₦</span>
         <span>
-          <small>Salary in</small>
+          <small>Money in</small>
           <strong>₦200,000</strong>
         </span>
       </motion.div>

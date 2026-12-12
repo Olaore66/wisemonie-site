@@ -1,18 +1,13 @@
-import Badge from "@/components/Badge";
-import Icon from "@/components/Icon";
+import DayStage from "@/components/DayStage";
 import Reveal from "@/components/Reveal";
-import RevealGroup from "@/components/RevealGroup";
-import RevealItem from "@/components/RevealItem";
-import SectionIllustration from "@/components/SectionIllustration";
+import StepStory from "@/components/StepStory";
+import StoreButtons from "@/components/StoreButtons";
 import TutorialVideo from "@/components/TutorialVideo";
-import WeekCalendar from "@/components/WeekCalendar";
-import WeekReleaseTimeline from "@/components/WeekReleaseTimeline";
-import { flowSteps, weekCalendar } from "@/data/productContent";
 
 export const metadata = {
   title: "How It Works",
   description:
-    "Add income, create your plan, set rules, and spend from assigned envelopes. See how Wisemonie aligns your finances.",
+    "Add money, give it envelopes, choose when they open, and spend from them. See how Wisemonie aligns your finances.",
   alternates: { canonical: "/how-it-works" }
 };
 
@@ -20,40 +15,24 @@ export default function HowItWorksPage() {
   return (
     <main className="page-shell page-shell--wide page-how">
       <Reveal as="section" className="page-hero">
-        <SectionIllustration side="left" />
-        <Badge icon="route">HOW IT WORKS</Badge>
-        <h1>
-          Four steps to <span>plan-aligned spending.</span>
-        </h1>
-        <p>
-          Add income, assign it to commitments, set the rules, and spend from the plan, not
-          from one undivided balance.
-        </p>
+        <h1>Four steps. Then it runs itself.</h1>
       </Reveal>
 
-      <RevealGroup as="section" className="flow-grid">
-        {flowSteps.map((step, index) => (
-          <RevealItem as="article" className="flow-card" key={step.title}>
-            <div className="flow-card__number">{index + 1}</div>
-            <Icon name={step.icon} />
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-          </RevealItem>
-        ))}
-      </RevealGroup>
+      <StepStory />
 
-      <Reveal as="section" className="viz-section viz-section--wide">
-        <h2>{weekCalendar.heading}</h2>
-        <p>{weekCalendar.intro}</p>
-        <WeekCalendar />
-      </Reveal>
+      <section className="how-week">
+        <h2>Watch a week open.</h2>
+        <DayStage />
+      </section>
 
-      <Reveal as="section" className="viz-section viz-section--wide">
-        <h2>Then your plan runs itself</h2>
-        <p>Once set, every envelope opens on schedule. No maths, no reminders, no willpower.</p>
-        <WeekReleaseTimeline />
+      <section className="how-app">
+        <div>
+          <h2>See it in the app.</h2>
+          <p>Set up your first envelope today.</p>
+          <StoreButtons layout="row" placement="how-it-works" />
+        </div>
         <TutorialVideo />
-      </Reveal>
+      </section>
     </main>
   );
 }

@@ -5196,3 +5196,821 @@ a.header-cta:focus-visible {
     align-items: stretch;
   }
 }
+
+/* =========================================================
+   Leverage: four thoughts, four looping scenes
+   ========================================================= */
+.lev {
+  padding: 6.5rem 0;
+  background: var(--ink);
+  color: #fff;
+}
+
+.lev__inner,
+.inflow__inner {
+  width: min(100% - 3rem, 1180px);
+  margin-inline: auto;
+}
+
+.lev h2,
+.inflow h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.2vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.lev h2 {
+  color: #fff;
+}
+
+/* However your money comes in */
+.inflow {
+  padding: 2rem 0 5.5rem;
+}
+
+.inflow__lede {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 640px) {
+  .lev {
+    padding: 3.25rem 0;
+  }
+
+  .lev__inner,
+  .inflow__inner {
+    width: min(100% - 2.5rem, 1180px);
+  }
+
+  .lev h2,
+  .inflow h2 {
+    font-size: 2.3rem;
+  }
+
+  .inflow__lede {
+    font-size: 1.02rem;
+  }
+
+  .inflow {
+    padding: 0.5rem 0 3.25rem;
+  }
+
+}
+
+.lev h2 {
+  max-width: 18ch;
+}
+
+.lev__line {
+  margin: 1rem 0 0;
+  color: var(--lime);
+  font-size: 1.2rem;
+}
+
+.scenes {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 3rem 0 0;
+  padding: 0;
+}
+
+.scenes__art {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.scenes__art--afford { background: var(--lagoon); }
+.scenes__art--remember { background: var(--teal); }
+.scenes__art--transport { background: var(--paper); }
+.scenes__art--you { background: var(--lime); }
+
+.scenes__art svg {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  height: auto;
+  overflow: visible;
+}
+
+.scenes__art text {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.scenes h3 {
+  margin: 1.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.scenes p {
+  margin: 0.35rem 0 0;
+  color: #c3d3cf;
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+
+.scenes svg g[class^="sc-"] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scenes svg g[class^="sc-"] {
+    animation-duration: 5s;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-play-state: paused;
+  }
+
+  .scenes.is-playing svg g[class^="sc-"] {
+    animation-play-state: running;
+  }
+
+  .scenes svg .sc-tag { animation-name: sc-tag; }
+  .scenes svg .sc-pop--tick { animation-name: sc-tick; }
+  .scenes svg .sc-note--1 { animation-name: sc-note-1; }
+  .scenes svg .sc-note--2 { animation-name: sc-note-2; }
+  .scenes svg .sc-note--3 { animation-name: sc-note-3; }
+  .scenes svg .sc-pop--lock { animation-name: sc-lock; }
+  .scenes svg .sc-you { animation-name: sc-you; }
+  .scenes svg .sc-heart { animation-name: sc-heart; }
+  .scenes svg .sc-fare { animation-name: sc-fare; }
+  .scenes.scenes svg g.sc-bus {
+    animation-name: sc-bus;
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes sc-tag {
+  0% { transform: translateY(-80px) rotate(-14deg); opacity: 0; }
+  16%, 84% { transform: none; opacity: 1; }
+  96%, 100% { transform: translateY(50px) scale(0.6); opacity: 0; }
+}
+
+@keyframes sc-tick {
+  0%, 26% { transform: scale(0); }
+  34% { transform: scale(1.2); }
+  39%, 88% { transform: scale(1); }
+  95%, 100% { transform: scale(0); }
+}
+
+@keyframes sc-note-1 {
+  0% { transform: translate(-44px, -42px) rotate(-12deg); opacity: 0; }
+  8% { transform: translate(-44px, -46px) rotate(-12deg); opacity: 1; }
+  34% { transform: translate(-40px, -54px) rotate(-5deg); opacity: 1; }
+  48%, 92% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
+
+@keyframes sc-note-2 {
+  0%, 4% { transform: translate(0, -58px) rotate(6deg); opacity: 0; }
+  12% { transform: translate(0, -62px) rotate(6deg); opacity: 1; }
+  40% { transform: translate(-3px, -70px) rotate(-3deg); opacity: 1; }
+  54%, 92% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
+
+@keyframes sc-note-3 {
+  0%, 8% { transform: translate(46px, -36px) rotate(13deg); opacity: 0; }
+  16% { transform: translate(46px, -40px) rotate(13deg); opacity: 1; }
+  46% { transform: translate(42px, -48px) rotate(5deg); opacity: 1; }
+  60%, 92% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
+
+@keyframes sc-lock {
+  0%, 60% { transform: scale(0); }
+  67% { transform: scale(1.2); }
+  72%, 92% { transform: scale(1); }
+  99%, 100% { transform: scale(0); }
+}
+
+@keyframes sc-bus {
+  0% { transform: translateX(-160px); }
+  66%, 100% { transform: translateX(160px); }
+}
+
+@keyframes sc-fare {
+  0% { transform: translateY(-30px) scale(0); }
+  7% { transform: translateY(0) scale(1.15); }
+  11%, 52% { transform: none; }
+  58%, 100% { transform: scale(0); }
+}
+
+@keyframes sc-you {
+  0%, 6% { transform: translateY(100px); }
+  20% { transform: translateY(-8px); }
+  27%, 90% { transform: none; }
+  100% { transform: translateY(100px); }
+}
+
+@keyframes sc-heart {
+  0%, 26% { transform: translateY(46px) scale(0.3); opacity: 0; }
+  38% { transform: translateY(-4px) scale(1.1); opacity: 1; }
+  46%, 60% { transform: none; opacity: 1; }
+  53%, 67% { transform: scale(1.12); opacity: 1; }
+  74%, 86% { transform: none; opacity: 1; }
+  92%, 100% { transform: translateY(46px) scale(0.3); opacity: 0; }
+}
+
+@media (max-width: 900px) {
+  .scenes {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .lev__line {
+    font-size: 1.05rem;
+  }
+
+  .scenes {
+    margin-top: 1.75rem;
+    gap: 1.5rem 0.85rem;
+  }
+
+  .scenes__art {
+    padding: 1rem 0.6rem;
+    border-radius: 18px;
+  }
+
+  .scenes h3 {
+    margin-top: 0.8rem;
+    font-size: 1.08rem;
+  }
+
+  .scenes p {
+    font-size: 0.94rem;
+  }
+}
+
+.lev h2 span {
+  display: block;
+  text-wrap: balance;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 3.5rem;
+  align-items: center;
+  margin-top: 2.5rem;
+}
+
+.flow__tabs {
+  display: grid;
+}
+
+.flow__tab {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1.15rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.flow__tab strong {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  transition: color 0.25s ease;
+}
+
+.flow__tab span {
+  color: var(--muted);
+}
+
+.flow__tab[aria-pressed="true"] {
+  border-top: 2px solid var(--lagoon);
+}
+
+.flow__tab[aria-pressed="true"] strong,
+.flow__tab:hover strong {
+  color: var(--lagoon);
+}
+
+.flow__tab:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
+}
+
+.flow__stage {
+  padding: 1.5rem 1.5rem 1.35rem;
+  border-radius: 26px;
+  background: var(--lagoon);
+  overflow: hidden;
+}
+
+.flow__stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.flow__stage text {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.flow__label { fill: #fff; font-size: 16px; }
+.flow__week { fill: #c5e2e6; font-size: 13px; }
+.flow__naira { fill: var(--ink); font-size: 13px; }
+.flow__line { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.5; }
+
+.flow__ghost {
+  fill: #3d8798;
+}
+
+.flow__key {
+  list-style: none;
+  display: flex;
+  gap: 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  color: #fff;
+  font-weight: 600;
+}
+
+.flow__key li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.flow__key span {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+}
+
+@media (max-width: 800px) {
+  .flow {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .flow__tabs {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .flow__tab,
+  .flow__tab[aria-pressed="true"] {
+    min-height: 46px;
+    align-content: center;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  .flow__tab strong {
+    font-size: 1.05rem;
+  }
+
+  .flow__tab[aria-pressed="true"] {
+    border-color: var(--lagoon);
+    background: var(--lagoon);
+  }
+
+  .flow__tab[aria-pressed="true"] strong {
+    color: #fff;
+  }
+
+  .flow__tab span {
+    display: none;
+  }
+
+  .flow__stage {
+    padding: 1.1rem 0.85rem 1rem;
+    border-radius: 20px;
+  }
+}
+
+.flow__stage .flow__now {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .flow__stage .flow__now {
+    display: block;
+    margin: 0.9rem 0 0;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .flow__key {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* =========================================================
+   How it works: a pinned scene that follows the four steps
+   ========================================================= */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 4rem;
+  align-items: start;
+}
+
+.story__pin {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: calc(50vh - 14.5rem);
+}
+
+.story__stage {
+  padding: 1.75rem;
+  border-radius: 28px;
+  background: var(--lagoon);
+  overflow: hidden;
+}
+
+.story__stage svg,
+.day__sky svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.story__stage text,
+.day__sky text {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.story__steps {
+  grid-column: 1;
+  grid-row: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.story__steps li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 34rem;
+}
+
+.story__number {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #b8c8c1;
+  transition: color 0.3s ease;
+}
+
+.story__steps li.is-active .story__number {
+  color: var(--teal);
+}
+
+.page-how .story__steps h2,
+.page-how .how-week > h2,
+.page-how .how-app h2 {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.story__steps p,
+.how-app p {
+  max-width: 26rem;
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+/* One day of the example week */
+.how-week {
+  margin-top: 5rem;
+}
+
+.day {
+  margin-top: 2rem;
+}
+
+.day__tabs {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.day__tabs button {
+  min-height: 48px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.day__tabs button:hover {
+  border-color: var(--lagoon);
+}
+
+.day__tabs button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.day__tabs button:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.day__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 3rem;
+  margin-top: 1rem;
+}
+
+.day__sky {
+  align-self: start;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.day__plan {
+  min-height: 24rem;
+}
+
+.page-how .day__plan h3 {
+  margin: 0.5rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.day__plan ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.day__plan li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  transition: color 0.35s ease;
+}
+
+.day__plan li.is-open {
+  color: var(--ink);
+}
+
+.day__plan .icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background: #e6ede9;
+  color: var(--muted);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.day__plan li.is-open .icon {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.day__what {
+  display: grid;
+}
+
+.day__what strong {
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.day__what small {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.day__amount {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.day__total {
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.day__total strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.how-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3rem;
+  align-items: center;
+  margin: 6rem 0 3rem;
+}
+
+.how-app .store-buttons {
+  margin-top: 1.5rem;
+}
+
+.how-app .tutorial-video-wrap {
+  width: 300px;
+}
+
+@media (max-width: 800px) {
+  .story {
+    display: block;
+  }
+
+  .story__pin {
+    top: 80px;
+    z-index: 2;
+    padding-bottom: 1rem;
+  }
+
+  .story__stage {
+    padding: 1rem;
+    border-radius: 22px;
+  }
+
+  .story__steps li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    align-content: start;
+    min-height: 16rem;
+    padding-top: 1rem;
+  }
+
+  .story__steps li:last-child {
+    min-height: 11rem;
+  }
+
+  .story__number {
+    grid-row: 1 / span 2;
+    font-size: 2.6rem;
+  }
+
+  .page-how .story__steps h2 {
+    margin: 0.2rem 0 0;
+    font-size: 1.7rem;
+  }
+
+  .story__steps p,
+  .how-app p {
+    margin-top: 0.4rem;
+    font-size: 1.02rem;
+  }
+
+  .how-week {
+    margin-top: 2.5rem;
+  }
+
+  .day {
+    margin-top: 1.25rem;
+  }
+
+  .day__tabs {
+    gap: 0.3rem;
+  }
+
+  .day__tabs button {
+    border-radius: 12px;
+    font-size: 0.95rem;
+  }
+
+  .day__body {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .day__sky {
+    border-radius: 22px;
+  }
+
+  .day__plan {
+    min-height: 22rem;
+  }
+
+  .page-how .day__plan h3 {
+    font-size: 1.5rem;
+  }
+
+  .day__plan li {
+    padding: 0.65rem 0;
+  }
+
+  .how-app {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin: 3.5rem 0 1rem;
+  }
+
+  .how-app .tutorial-video-wrap {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+/* "hidden" turns main into a scroll box, which stops the scene from pinning. */
+main.page-how {
+  overflow-x: clip;
+}
+
+/* One line on its own band, between the clock and the features */
+.blowup {
+  margin-bottom: 6.5rem;
+  padding: 6rem 0;
+  background: var(--lime);
+  overflow: hidden;
+}
+
+.blowup__line {
+  width: min(100% - 3rem, 1180px);
+  margin: 0 auto;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.4vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.blowup__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.blowup__word > span {
+  display: inline-block;
+}
+
+@media (max-width: 800px) {
+  .blowup {
+    margin-bottom: 3.5rem;
+    padding: 4rem 0;
+  }
+
+  .blowup__line {
+    width: min(100% - 2.5rem, 1180px);
+  }
+}

@@ -1,9 +1,12 @@
 import Link from "next/link";
+import BlowUpLine from "@/components/BlowUpLine";
 import Envelope from "@/components/Envelope";
 import FeatureList from "@/components/FeatureList";
 import { ClockFace, CountUp, FloatingCards, OpeningEnvelope } from "@/components/MotionBits";
 import { PushCard } from "@/components/PushNotification";
 import Photo from "@/components/Photo";
+import InflowStage from "@/components/InflowStage";
+import LeverageScenes from "@/components/LeverageScenes";
 import PhoneReel from "@/components/PhoneReel";
 import ImpactCarousel from "@/components/ImpactCarousel";
 import Rise from "@/components/Rise";
@@ -69,9 +72,19 @@ export default function HomePage() {
             <h2>
               <CountUp to={140000} /> is already spoken for.
             </h2>
-            <p>Of a ₦200,000 salary, ₦60,000 is left to live on.</p>
+            <p>₦200,000 comes in and your balance says ₦200,000. What&apos;s really yours to spend is ₦60,000.</p>
           </div>
           <SalaryAllocation />
+        </div>
+      </Rise>
+
+      <Rise className="lev" id="why">
+        <div className="lev__inner">
+          <h2>
+            <span>You&apos;re not bad with money.</span> <span>It&apos;s all in one balance.</span>
+          </h2>
+          <p className="lev__line">Same income. Clearer decisions.</p>
+          <LeverageScenes />
         </div>
       </Rise>
 
@@ -114,6 +127,10 @@ export default function HomePage() {
         </div>
       </Rise>
 
+      <Rise className="blowup">
+        <BlowUpLine />
+      </Rise>
+
       <Rise className="band" id="features">
         <div className="band__inner">
           <div className="band__head">
@@ -129,16 +146,24 @@ export default function HomePage() {
             <Photo
               className="photo--band"
               src="/images/brand/photo-payday-table.webp"
-              alt="A man at his dining table on payday, phone in hand, four coloured envelopes in front of him"
+              alt="A man at his dining table, phone in hand, four coloured envelopes in front of him"
               position="center 40%"
             >
               <FloatingCards cards={paydayCards} />
             </Photo>
           </div>
           <FeatureList />
+        </div>
+      </Rise>
+
+      <Rise className="inflow" id="income">
+        <div className="inflow__inner">
+          <h2>However your money comes in.</h2>
+          <p className="inflow__lede">It lands in your rhythm. It opens on your plan.</p>
+          <InflowStage />
           <div className="mid-cta">
-            <p>Try it with your own salary.</p>
-            <StoreButtons layout="row" placement="features" />
+            <p>The next money that comes in, give it a job first.</p>
+            <StoreButtons layout="row" placement="income" />
           </div>
         </div>
       </Rise>

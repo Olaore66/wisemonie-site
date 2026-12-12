@@ -23,7 +23,7 @@ export default function FeaturesPage() {
           <Photo
             className="photo--band"
             src="/images/brand/photo-payday-table.webp"
-            alt="A man at his dining table on payday, phone in hand, four coloured envelopes in front of him"
+            alt="A man at his dining table, phone in hand, four coloured envelopes in front of him"
             position="center 40%"
             priority
           />

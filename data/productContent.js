@@ -16,6 +16,22 @@ export const testimonials = [
     highlight: "helps me to minimize impulse spending"
   },
   {
+    name: "confidence paul",
+    initials: "CP",
+    date: "October 2026",
+    rating: 5,
+    text: "The app is just so amazing. if you want to add more structure to your spending and finance, I recommend it.",
+    highlight: "add more structure to your spending and finance"
+  },
+  {
+    name: "Uche Kingsley",
+    initials: "UK",
+    date: "August 2026",
+    rating: 5,
+    text: "This app is so easy to use and efficient",
+    highlight: "so easy to use and efficient"
+  },
+  {
     name: "airdrop scavenger",
     initials: "AS",
     date: "August 2026",
@@ -71,23 +87,23 @@ export const moneyFeatures = [
 export const flowSteps = [
   {
     icon: "account_balance_wallet",
-    title: "Add your income.",
-    text: "Move money in from any source: salary, freelance payment, business revenue, allowance. It's held by a licensed banking partner, not by us."
+    title: "Add your money.",
+    text: "From any source. Rubies Microfinance Bank holds it, not us."
   },
   {
     icon: "calendar_days",
-    title: "Create your plan.",
-    text: "List your commitments: rent, food, transport, tithe, family, savings, fun. Each one becomes its own envelope with a specific amount."
+    title: "Give it envelopes.",
+    text: "Rent, food, transport, fun. You name them."
   },
   {
     icon: "schedule",
-    title: "Set the rules.",
-    text: "Decide when each envelope opens: daily, weekly, on a specific date, or only when you manually unlock it. You control the rhythm."
+    title: "Choose when they open.",
+    text: "Daily, weekly, on a date, or only when you say so."
   },
   {
     icon: "shopping_cart_checkout",
-    title: "Spend from the plan.",
-    text: "Every purchase comes from a specific envelope. Lunch from food, tithe from tithe, transport from transport. When one is empty, the rest are untouched."
+    title: "Spend from the envelope.",
+    text: "Lunch comes from Food. The rest stay untouched."
   }
 ];
 
@@ -259,8 +275,8 @@ export const weekCalendar = {
     }
   ],
   summary: {
-    weeklyTotal: "₦67,000",
-    monthlyTotal: "₦268,000",
+    weeklyTotal: "₦63,000",
+    monthlyTotal: "₦252,000",
     extras: [
       { label: "Rent saving", amount: "₦80,000", note: "locked, releases on due date" },
       { label: "Debt payment", amount: "₦15,000" },

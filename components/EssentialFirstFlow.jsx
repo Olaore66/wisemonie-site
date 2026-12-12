@@ -38,7 +38,7 @@ export default function EssentialFirstFlow() {
     <figure
       ref={ref}
       className={`feat-order__flow${visible ? " is-in" : ""}`}
-      aria-label="On payday, rent, tithe, parents and savings are funded first. Only what is left becomes flex money."
+      aria-label="When money comes in, rent, tithe, parents and savings are funded first. Only what is left becomes flex money."
     >
       <ol>
         {steps.map((step) => (
