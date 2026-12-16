@@ -162,8 +162,20 @@ img {
 }
 
 .brand-link {
+  position: relative;
   display: inline-flex;
   flex: 0 0 auto;
+}
+
+/* Holiday cap or confetti over the mark, sized to the logo inside its padding. */
+.brand-holiday {
+  position: absolute;
+  top: 7px;
+  left: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 14px);
+  overflow: visible;
+  pointer-events: none;
 }
 
 .brand-logo {

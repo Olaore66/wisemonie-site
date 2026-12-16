@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import HolidayMark from "@/components/HolidayMark";
 import { trackDownload } from "@/components/StoreButtons";
 import { playUrl } from "@/data/store";
 
@@ -38,6 +39,7 @@ export default function Header() {
       <div className="site-header__inner">
         <Link href="/" className="brand-link" aria-label="Wisemonie home">
           <img src="/images/logo2.svg" alt="Wisemonie" className="brand-logo" />
+          <HolidayMark pathname={pathname} />
         </Link>
 
         <button
