@@ -7922,3 +7922,159 @@ main.page-how {
     border-radius: 22px;
   }
 }
+
+/* =========================================================
+   Blog: the late-night questions, then the answers
+   ========================================================= */
+.bl-hero {
+  margin-top: 0;
+}
+
+.bl-hero h1 {
+  max-width: 13ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.bl-hero p {
+  max-width: 30ch;
+  margin: 1.2rem 0 0;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.page-bl .bl-read {
+  margin: 5rem 0 0.5rem;
+}
+
+.page-bl .blog-grid-section,
+.page-bl .blog-empty-section {
+  width: auto;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+.page-bl .bl-end {
+  margin-top: 5rem;
+}
+
+.page-bl .bl-end .mid-link {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.late {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 2.2rem 1.5rem;
+  border-radius: 28px;
+  background: #0b1f2a;
+}
+
+.late__phone {
+  width: min(100%, 380px);
+  padding: 1.2rem;
+  border-radius: 24px;
+  background: #13303d;
+  color: #e7f1ee;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.4);
+}
+
+.late__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.98rem;
+}
+
+.late__glass {
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+}
+
+.late__typing {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--teal);
+  padding-right: 2px;
+}
+
+.late__head {
+  display: block;
+  margin: 1.1rem 0 0.3rem;
+  color: #8fb0a7;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.late__phone ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.late__phone li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+.late__phone time {
+  flex: none;
+  color: #8fb0a7;
+  font-size: 0.88rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .late:not(.is-playing) li {
+    opacity: 0;
+  }
+
+  .late.is-playing li {
+    animation: who-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.3s + var(--i) * 0.45s);
+  }
+
+  .late.is-playing .late__typing {
+    animation: late-type 2.4s steps(20) 2.4s both, late-blink 0.8s step-end 4.8s infinite;
+  }
+}
+
+@keyframes late-type {
+  from { max-width: 0; }
+  to { max-width: 20ch; }
+}
+
+@keyframes late-blink {
+  50% { border-color: transparent; }
+}
+
+@media (max-width: 900px) {
+  .page-bl .bl-read {
+    margin-top: 3.5rem;
+  }
+
+  .late {
+    padding: 1.4rem 1rem;
+    border-radius: 22px;
+  }
+}

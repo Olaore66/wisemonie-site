@@ -3,14 +3,14 @@ import { fetchBlogPosts, formatBlogDate, estimateReadingTime } from "@/data/blog
 import Reveal from "@/components/Reveal";
 import RevealGroup from "@/components/RevealGroup";
 import RevealItem from "@/components/RevealItem";
-import Badge from "@/components/Badge";
 import Icon from "@/components/Icon";
-import SectionIllustration from "@/components/SectionIllustration";
+import LateSearches from "@/components/LateSearches";
+import StoreButtons from "@/components/StoreButtons";
 
 export const metadata = {
   title: "Blog",
   description:
-    "Financial tips, money habits, and practical guides from the Wisemonie team. Learn how to align your plan with your spending.",
+    "Plain answers to everyday money questions from the Wisemonie team: planning, rent, saving, and keeping your spending to your plan.",
   alternates: { canonical: "/blog" },
   openGraph: {
     title: "Wisemonie Blog",
@@ -59,17 +59,16 @@ export default async function BlogPage({ searchParams }) {
   const { posts, totalPages, empty } = await fetchBlogPosts(page, 12);
 
   return (
-    <main className="blog-main page-blog">
-      <section className="section blog-hero-section">
-        <SectionIllustration side="right" />
-        <Reveal as="div" className="section-heading">
-          <Badge icon="article">BLOG</Badge>
-          <h1>Money wisdom, delivered.</h1>
-          <p>
-            Practical tips on aligning your plan with your spending. From the team building Wisemonie.
-          </p>
-        </Reveal>
+    <main className="blog-main page-blog page-shell page-shell--wide page-tr page-bl">
+      <section className="tr-sec bl-hero">
+        <div className="tr-sec__copy">
+          <h1>Money questions don&apos;t wait for morning.</h1>
+          <p>Short, plain answers from the team building Wisemonie.</p>
+        </div>
+        <LateSearches />
       </section>
+
+      {!empty && <h2 className="bl-read">Read the answers.</h2>}
 
       {empty ? (
         <section className="section blog-empty-section">
@@ -116,6 +115,14 @@ export default async function BlogPage({ searchParams }) {
           )}
         </>
       )}
+
+      <section className="feat-end bl-end">
+        <div>
+          <h2>Reading helps. Envelopes do the work.</h2>
+          <Link className="mid-link" href="/how-it-works">See how it works</Link>
+        </div>
+        <StoreButtons layout="row" placement="blog" />
+      </section>
     </main>
   );
 }
