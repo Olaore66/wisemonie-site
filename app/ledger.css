@@ -6489,3 +6489,319 @@ main.page-how {
 .drain.is-end .drain__rent-label strong {
   color: #ff8a78;
 }
+
+/* =========================================================
+   Who it's for: pick yourself, then see your story
+   ========================================================= */
+.who {
+  margin-top: 4rem;
+}
+
+.page-who .who > h2,
+.page-who .feat-end h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.page-who .feat-end h2 {
+  max-width: 18ch;
+}
+
+.who__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.who__tabs button {
+  min-height: 48px;
+  padding: 0 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.who__tabs button:hover {
+  border-color: var(--lagoon);
+}
+
+.who__tabs button[aria-selected="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.who__tabs button:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.who__story {
+  margin-top: 1.25rem;
+  padding: 2.25rem;
+  border-radius: 28px;
+  background: var(--lagoon);
+  color: #fff;
+}
+
+.who__see {
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.who__beats {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.who__beat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.4rem;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+}
+
+/* Arrows carry each beat into the next one */
+.who__beat + .who__beat::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -0.95rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-top: 3px solid var(--lime);
+  border-right: 3px solid var(--lime);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.who__beat--alert {
+  background: var(--ink);
+  color: #fff;
+}
+
+.who__beat--tools {
+  background: var(--lime);
+}
+
+.who__step {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.who__beat--alert .who__step {
+  color: #ff8a78;
+}
+
+.who__alert {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: #f6f8f5;
+  color: var(--ink);
+}
+
+.who__alert-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.who__alert-top strong {
+  color: var(--ink);
+}
+
+.who__alert-amt {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #c2412d;
+}
+
+.who__alert-amt.is-credit {
+  color: #0f7a4a;
+}
+
+.who__alert-what {
+  font-weight: 600;
+}
+
+.who__alert-bal {
+  margin-top: 0.35rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.who__after,
+.who__beat p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+
+.who__after {
+  color: #cfdcd7;
+}
+
+.who__art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.who__art text {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.who__beat--tools ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.who__beat--tools li {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.who__beat--tools a {
+  margin-top: auto;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .who__story .who__beat {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  .who__story.is-playing .who__beat {
+    animation: who-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .who__story.is-playing .who__beat--fix { animation-delay: 0.9s; }
+  .who__story.is-playing .who__beat--tools { animation-delay: 2.4s; }
+
+  .who__story.is-playing .who__alert {
+    animation: who-buzz 0.5s ease-in-out 0.6s;
+  }
+
+  .who__story .who__env { transform-box: fill-box; }
+
+  .who__story.is-playing .who__env {
+    animation: who-env 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(1.1s + var(--i) * 0.15s);
+  }
+
+  .who__story.is-playing .who__coin {
+    animation: who-coin 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(1.6s + var(--i) * 0.15s);
+  }
+
+  .who__story .who__tag { transform-box: fill-box; transform-origin: center; }
+
+  .who__story.is-playing .who__tag {
+    animation: who-tag 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(2s + var(--i) * 0.12s);
+  }
+}
+
+@keyframes who-in { to { opacity: 1; transform: none; } }
+@keyframes who-buzz { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+@keyframes who-env { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes who-coin { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: none; } }
+@keyframes who-tag { from { transform: scale(0); } to { transform: none; } }
+
+@media (max-width: 900px) {
+  .who {
+    margin-top: 2.5rem;
+  }
+
+  .who__tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -1.25rem;
+    padding: 0 1.25rem 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .who__tabs button {
+    flex: none;
+    padding: 0 1rem;
+    font-size: 0.98rem;
+  }
+
+  .who__story {
+    padding: 1.4rem 1.1rem 1.1rem;
+    border-radius: 22px;
+  }
+
+  .who__see {
+    font-size: 1.75rem;
+  }
+
+  .who__beats {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+    margin-top: 1.4rem;
+  }
+
+  .who__beat {
+    padding: 1.15rem;
+  }
+
+  .who__beat + .who__beat::before {
+    top: -0.95rem;
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+}
+
+.who__tabs {
+  position: relative;
+}

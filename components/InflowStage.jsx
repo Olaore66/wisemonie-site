@@ -23,8 +23,8 @@ const incomes = [
   {
     key: "sales",
     title: "Daily sales",
-    line: "Restock stays apart from home.",
-    envelopes: [["Home", LIME], ["Restock", MINT]],
+    line: "Shop money stays apart from house money.",
+    envelopes: [["House", LIME], ["Goods", MINT]],
     arrive: [0, 1, 2, 2, 3, 5, 6, 6, 7, 8, 10, 11],
     plan: WEEKS.flatMap((week) => [[week * 3 + 0.6, 0], [week * 3 + 2, 1], [week * 3 + 2, 1]])
   },

@@ -64,53 +64,6 @@ export const flowSteps = [
   }
 ];
 
-export const targetPersona = {
-  heading: "Built for one person first",
-  intro: "You make a plan. It slips before the month ends.",
-  points: [
-    "Several commitments, one income",
-    "The budget dies by week two",
-    "Home, tithe, savings, and daily life",
-    "You can't tell what's actually free",
-    "Structure, not more willpower"
-  ],
-  closing: "If that's you, this is for you.",
-  note: "Salary earners, freelancers, students, business owners, and couples. The problem is the same: plan and spending don't match."
-};
-
-export const homeAudience = {
-  heading: "Built for anyone whose plan and spending don't match.",
-  intro: "The money has no structure.",
-  personas: [
-    {
-      icon: "business",
-      title: "Salary earners",
-      text: "One income. Rent, tithe, family, food, transport."
-    },
-    {
-      icon: "graduation_cap",
-      title: "Students",
-      text: "Allowance, home, and side gigs in one account."
-    },
-    {
-      icon: "laptop",
-      title: "Freelancers",
-      text: "Irregular income. No payroll to split it."
-    },
-    {
-      icon: "store",
-      title: "Small business owners",
-      text: "Business, personal, and family in one account."
-    },
-    {
-      icon: "favorite",
-      title: "Couples",
-      text: "Shared bills. Separate commitments."
-    }
-  ],
-  closing: "Your money should follow the plan."
-};
-
 export const trustCards = [
   {
     icon: "account_balance",
@@ -148,7 +101,7 @@ export const faqItems = [
   {
     question: "What happens if an envelope is empty?",
     answer:
-      "It tells you. You can wait for the next scheduled release, move money from a flex envelope, or override manually in an emergency. Wisemonie doesn't block you against your will. It makes sure you know which part of your plan you're spending from."
+      "It tells you. You can wait for the next scheduled release, move money from another envelope, or unlock it yourself in an emergency. Wisemonie doesn't block you against your will. It makes sure you know which part of your plan you're spending from."
   },
   {
     question: "Who is Wisemonie for?",

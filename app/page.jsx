@@ -72,7 +72,7 @@ export default function HomePage() {
           <div className="split__copy">
             <span className="chapter">01 · The plan in your head</span>
             <h2>
-              <CountUp to={140000} /> is already spoken for.
+              <CountUp to={140000} /> is already taken.
             </h2>
             <p>₦200,000 comes in. You already know where most of it is going. Your balance doesn&apos;t.</p>
           </div>
@@ -144,7 +144,7 @@ export default function HomePage() {
       <Rise className="inflow" id="income">
         <div className="inflow__inner">
           <h2>However your money comes in.</h2>
-          <p className="inflow__lede">It lands in your rhythm. It opens on your plan.</p>
+          <p className="inflow__lede">However it comes, it opens on your plan.</p>
           <InflowStage />
           <div className="mid-cta">
             <p>The next money that comes in, give it a job first.</p>

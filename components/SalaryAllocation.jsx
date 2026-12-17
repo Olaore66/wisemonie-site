@@ -128,7 +128,7 @@ export default function SalaryAllocation() {
         transition={reduce ? { duration: 0 } : { duration: 0.6, ease: EASE, delay: 2.4 }}
         aria-hidden="true"
       >
-        <span>Already spoken for</span>
+        <span>Already taken</span>
         <strong>₦140,000</strong>
         <span className="pour__sum-free">Free to spend <strong>₦60,000</strong></span>
       </motion.p>

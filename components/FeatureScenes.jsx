@@ -96,7 +96,7 @@ const jars = [
   { label: "Rent", fill: "#68e570", level: 1 },
   { label: "Tithe", fill: "#d9fc62", level: 1 },
   { label: "Family", fill: "#1cc4b9", level: 1 },
-  { label: "Flex", fill: "#ffc62e", level: 0.4 }
+  { label: "Free", fill: "#ffc62e", level: 0.4 }
 ];
 
 function Essentials() {
@@ -270,10 +270,10 @@ function Assistant() {
 const features = [
   { tone: "lagoon", wide: true, title: "One envelope each.", text: "Every commitment holds its own money.", art: Envelopes },
   { tone: "lime", title: "They open on time.", text: "You pick the day and the hour.", art: Releases },
-  { tone: "ink", title: "Essentials first.", text: "What's left is yours to flex.", art: Essentials },
+  { tone: "ink", title: "Essentials first.", text: "What's left is yours to enjoy.", art: Essentials },
   { tone: "mint", wide: true, title: "Your rules.", text: "Lock some. Let others flow.", art: Rules },
-  { tone: "white", wide: true, title: "Bills stay in their lane.", text: "Data, light and DStv never touch your food money.", art: Bills },
-  { tone: "lagoon", title: "See it all at a glance.", text: "Open, locked, or coming up.", art: Position },
+  { tone: "white", wide: true, title: "Bills have their own envelope.", text: "Data, light and DStv never touch your food money.", art: Bills },
+  { tone: "lagoon", title: "See everything at once.", text: "Open, locked, or coming up.", art: Position },
   { tone: "yellow", title: "Know what it went on.", text: "Spending by purpose, not just by date.", art: History },
   { tone: "ink", wide: true, title: "Plan it with AI.", text: "Tell it what matters. It drafts the split. You decide.", art: Assistant }
 ];
