@@ -1,4 +1,5 @@
 import FeatureScenes from "@/components/FeatureScenes";
+import PlanVsBank from "@/components/PlanVsBank";
 import Photo from "@/components/Photo";
 import NextPage from "@/components/NextPage";
 import StoreButtons from "@/components/StoreButtons";
@@ -15,7 +16,8 @@ export default function FeaturesPage() {
     <main className="page-shell page-shell--wide page-features">
       <section className="feat__hero feat__hero--film">
         <div>
-          <h1>See what your envelopes can do.</h1>
+          <h1>You have a plan. On paper, or in your head.</h1>
+          <p>It&apos;s a good plan.</p>
         </div>
         <Photo
           className="photo--band"
@@ -24,6 +26,18 @@ export default function FeaturesPage() {
           position="center 35%"
           priority
         />
+      </section>
+
+      <section className="feat-pvb">
+        <div>
+          <h2>The plan stays where you wrote it. The money keeps moving.</h2>
+        </div>
+        <PlanVsBank />
+      </section>
+
+      <section className="feat-fix">
+        <h2>Wisemonie puts the plan inside the money.</h2>
+        <p>Every line of your plan becomes an envelope with real money in it.</p>
       </section>
 
       <FeatureScenes />

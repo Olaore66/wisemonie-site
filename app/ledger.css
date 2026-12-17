@@ -7578,3 +7578,152 @@ main.page-how {
     border-radius: 22px;
   }
 }
+
+/* =========================================================
+   Features: the plan on paper, the money in the bank
+   ========================================================= */
+.page-features .feat-pvb h2,
+.page-features .feat-fix h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.feat-pvb {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 3rem;
+  align-items: center;
+  margin-top: 5rem;
+}
+
+.feat-pvb h2 {
+  max-width: 14ch;
+}
+
+.feat-fix {
+  margin: 6rem 0 2.5rem;
+}
+
+.feat-fix h2 {
+  max-width: 16ch;
+}
+
+.feat-fix p {
+  max-width: 34ch;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.pvb {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin: 0;
+  padding: 2rem 1.5rem;
+  border-radius: 28px;
+  background: var(--ink);
+}
+
+.pvb__head {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.pvb__note {
+  padding: 1.3rem 1.2rem;
+  border-radius: 6px 6px 22px 6px;
+  background: #fff8d6;
+  color: var(--ink);
+  transform: rotate(-2deg);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.3);
+}
+
+.pvb__note ul {
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pvb__note li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed #d8cf9c;
+  font-size: 0.98rem;
+}
+
+.pvb__note li span:last-child {
+  font-weight: 700;
+}
+
+.pvb__edited {
+  display: block;
+  margin-top: 0.8rem;
+  color: #8a7f45;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.pvb__bank {
+  padding: 1.3rem 1.2rem;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.3);
+}
+
+.pvb__bank strong {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pvb__bar {
+  display: block;
+  height: 10px;
+  margin-top: 1rem;
+  border-radius: 999px;
+  background: #e5ece7;
+  overflow: hidden;
+}
+
+.pvb__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--teal);
+}
+
+@media (max-width: 900px) {
+  .feat-pvb {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    margin-top: 3.5rem;
+  }
+
+  .feat-fix {
+    margin: 4rem 0 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .pvb {
+    grid-template-columns: 1fr;
+    padding: 1.6rem 1.2rem;
+    border-radius: 22px;
+  }
+}
