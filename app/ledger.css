@@ -6201,23 +6201,8 @@ main.page-how {
 }
 
 /* =========================================================
-   Home story: chapter tags and the month on one balance
+   Home story: the month on one balance
    ========================================================= */
-.chapter {
-  display: block;
-  margin: 0 0 1rem;
-  color: var(--teal);
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.lev .chapter {
-  color: var(--mint);
-}
-
 .drain-sec {
   padding: 1rem 0 6.5rem;
   background: var(--paper);
@@ -7133,5 +7118,250 @@ main.page-how {
 
   .layers__coin {
     display: none;
+  }
+}
+
+/* =========================================================
+   FAQ: questions in the order people ask them
+   ========================================================= */
+.fq-hero h1 {
+  max-width: 17ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.fq-hero p {
+  max-width: 34ch;
+  margin: 1.2rem 0 0;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.fq-group {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 3rem;
+  align-items: start;
+  margin-top: 5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+.fq-group__side {
+  display: grid;
+  gap: 1.4rem;
+  justify-items: start;
+}
+
+.page-fq .fq-group h2 {
+  max-width: 13ch;
+  margin: 0;
+}
+
+.fq-group .faq-grid {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.fq-group .mid-link {
+  margin: 0;
+}
+
+.fq-art {
+  width: 100%;
+  max-width: 420px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Is this for me: the five people */
+.fq-art--fit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.fq-art--fit span {
+  padding: 0.6rem 1.05rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.fq-art--fit span:nth-child(2n) {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* What if I need my money: an envelope that opens on its time */
+.fq-art--access {
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  border-radius: 24px;
+  background: var(--lagoon);
+}
+
+.fq-env {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  color: #fff;
+}
+
+.fq-env__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.fq-env__tag .icon svg,
+.fq-env__lock .icon svg,
+.fq-env__open .icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.fq-env__body {
+  position: relative;
+  width: 150px;
+  height: 100px;
+  border-radius: 12px;
+  background: #f6f8f5;
+  overflow: hidden;
+}
+
+.fq-env__flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 62px;
+  background: #b9c7c1;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+}
+
+.fq-env__lock,
+.fq-env__open {
+  position: absolute;
+  left: 50%;
+  top: 46px;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  margin-left: -1.15rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.fq-env__open {
+  background: var(--lime);
+  color: var(--ink);
+  opacity: 0;
+}
+
+.fq-env strong {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.fq-env__note {
+  color: #d6e4df;
+}
+
+/* Who holds my money: three layers */
+.fq-art--safe {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.fq-art--safe li {
+  padding: 0.9rem 1.1rem;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  line-height: 1.35;
+}
+
+.fq-art--safe li:nth-child(2) {
+  background: var(--lagoon);
+  border-color: var(--lagoon);
+  color: #fff;
+}
+
+.fq-art--safe li:nth-child(3) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fq-group:not(.is-playing) .fq-art--fit span,
+  .fq-group:not(.is-playing) .fq-art--safe li {
+    opacity: 0;
+  }
+
+  .fq-group.is-playing .fq-art--fit span,
+  .fq-group.is-playing .fq-art--safe li {
+    animation: who-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.15s + var(--i) * 0.14s);
+  }
+
+  .fq-group.is-playing .fq-art--safe li {
+    animation-delay: calc(0.15s + (2 - var(--i)) * 0.25s);
+  }
+
+  .fq-group.is-playing .fq-env__lock {
+    animation: fq-unlock 6s ease-in-out 0.8s infinite;
+  }
+
+  .fq-group.is-playing .fq-env__open {
+    animation: fq-open 6s ease-in-out 0.8s infinite;
+  }
+
+  .fq-group.is-playing .fq-env__flap {
+    animation: fq-flap 6s ease-in-out 0.8s infinite;
+  }
+}
+
+@keyframes fq-unlock {
+  0%, 30% { opacity: 1; transform: none; }
+  38%, 85% { opacity: 0; transform: scale(0.6); }
+  95%, 100% { opacity: 1; transform: none; }
+}
+
+@keyframes fq-open {
+  0%, 30% { opacity: 0; transform: scale(0.6); }
+  38%, 85% { opacity: 1; transform: none; }
+  95%, 100% { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes fq-flap {
+  0%, 34% { transform: none; }
+  44%, 82% { transform: scaleY(0.25); }
+  92%, 100% { transform: none; }
+}
+
+@media (max-width: 900px) {
+  .fq-group {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    margin-top: 3.5rem;
+    padding-top: 2.2rem;
   }
 }

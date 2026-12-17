@@ -39,7 +39,6 @@ export default function TrustPage() {
     <main className="page-shell page-shell--wide page-tr">
       <section className="feat__hero">
         <div>
-          <span className="chapter">01 · The question</span>
           <h1>Before you put money in any app, you ask: who is holding it?</h1>
           <p>Fair question. Here is the straight answer.</p>
         </div>
@@ -54,7 +53,6 @@ export default function TrustPage() {
 
       <section className="tr-sec tr-sec--stay">
         <div className="tr-sec__copy">
-          <span className="chapter">02 · Until you know</span>
           <h2>So the money stays where it always was. In one balance.</h2>
         </div>
         <TrustStay />
@@ -62,14 +60,12 @@ export default function TrustPage() {
 
       <section className="tr-sec">
         <div className="tr-sec__copy">
-          <span className="chapter">03 · Who does what</span>
           <h2>The bank holds the money. Wisemonie holds the plan. You hold the say.</h2>
         </div>
         <TrustLayers />
       </section>
 
       <section className="tr-sec tr-sec--cards">
-        <span className="chapter">04 · What keeps it honest</span>
         <ul className="tr-cards">
           {answers.map((answer) => (
             <li key={answer.title}>

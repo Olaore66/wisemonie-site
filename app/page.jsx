@@ -70,7 +70,6 @@ export default function HomePage() {
       <Rise className="split" id="split">
         <div className="split__inner">
           <div className="split__copy">
-            <span className="chapter">01 · The plan in your head</span>
             <h2>
               <CountUp to={140000} /> is already taken.
             </h2>
@@ -82,7 +81,6 @@ export default function HomePage() {
 
       <Rise className="drain-sec" id="month">
         <div className="drain-sec__inner">
-          <span className="chapter">02 · A month on one balance</span>
           <h2>The number never says no.</h2>
           <MonthDrain />
         </div>
@@ -94,7 +92,6 @@ export default function HomePage() {
 
       <Rise className="lev" id="why">
         <div className="lev__inner">
-          <span className="chapter">03 · The fix</span>
           <h2>
             <span>You&apos;re not bad with money.</span> <span>It&apos;s all in one balance.</span>
           </h2>
@@ -157,7 +154,6 @@ export default function HomePage() {
         <div className="band__inner">
           <div className="band__head">
             <div>
-              <span className="chapter">04 · The tools</span>
               <h2>Features that keep your plan and your spending aligned.</h2>
               <p>
                 Envelopes, release schedules, spending rules, and real-time visibility. Everything you need to spend from your plan, not past it.

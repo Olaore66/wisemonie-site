@@ -1,7 +1,4 @@
-import Badge from "@/components/Badge";
-import Reveal from "@/components/Reveal";
-import FaqAccordion from "@/components/FaqAccordion";
-import SectionIllustration from "@/components/SectionIllustration";
+import FaqStory from "@/components/FaqStory";
 import { faqItems } from "@/data/productContent";
 
 export const metadata = {
@@ -13,7 +10,7 @@ export const metadata = {
 
 export default function FaqPage() {
   return (
-    <main className="page-shell page-shell--wide page-faq">
+    <main className="page-shell page-shell--wide page-tr page-fq">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -28,18 +25,12 @@ export default function FaqPage() {
           })
         }}
       />
-      <Reveal as="section" className="page-hero">
-        <SectionIllustration side="left" />
-        <Badge icon="help">FAQ</Badge>
-        <h1>
-          Questions before <span>joining Wisemonie.</span>
-        </h1>
-        <p>
-          Quick answers about how Wisemonie works, what it controls, and what to expect.
-        </p>
-      </Reveal>
+      <section className="fq-hero">
+        <h1>You have questions before you trust an app with your money. Good.</h1>
+        <p>Here are the ones people ask most, in the order they usually ask them.</p>
+      </section>
 
-      <FaqAccordion items={faqItems} />
+      <FaqStory items={faqItems} />
     </main>
   );
 }
