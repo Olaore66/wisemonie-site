@@ -7727,3 +7727,198 @@ main.page-how {
     border-radius: 22px;
   }
 }
+
+/* =========================================================
+   About: the plan, the month, why we built it
+   ========================================================= */
+.page-ab .fq-hero h1 {
+  max-width: 15ch;
+}
+
+.page-ab .tr-sec__copy h2 {
+  max-width: 10ch;
+}
+
+.cal {
+  margin: 0;
+  padding: 1.8rem;
+  border-radius: 28px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.cal__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  color: #b7c9c3;
+  font-weight: 600;
+}
+
+.cal__top strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease;
+}
+
+.cal__top strong.is-short {
+  color: #ff8a78;
+}
+
+.cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 1.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cal__day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.07);
+  color: #7f9a92;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.cal__day.is-past {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.cal__day.is-short {
+  background: #ff8a78;
+  color: var(--ink);
+}
+
+.cal__day.is-rent {
+  outline: 2px dashed #ffc62e;
+  outline-offset: 2px;
+}
+
+.cal__rent {
+  display: block;
+  margin-top: 1rem;
+  color: #ffc62e;
+  font-weight: 600;
+}
+
+.ab-why {
+  margin-top: 6rem;
+}
+
+.page-ab .ab-why h2 {
+  max-width: 20ch;
+}
+
+.ab-why p {
+  max-width: 40ch;
+  margin: 1.1rem 0 0;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.ab-parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-parts a {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1.4rem 3.4rem 1.4rem 1.4rem;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ab-parts a:hover {
+  border-color: var(--lagoon);
+  transform: translateY(-2px);
+}
+
+.ab-parts strong {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.ab-parts span {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.ab-parts .ab-parts__arrow {
+  position: absolute;
+  top: 1.3rem;
+  right: 1.3rem;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.ab-note {
+  display: flex;
+  gap: 1rem;
+  margin-top: 4rem;
+  padding: 1.5rem;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.ab-note > .icon {
+  flex: none;
+  color: var(--lagoon);
+}
+
+.page-ab .ab-note h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.ab-note p {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .ab-why {
+    margin-top: 4rem;
+  }
+
+  .ab-parts {
+    grid-template-columns: 1fr;
+  }
+
+  .cal {
+    padding: 1.3rem;
+    border-radius: 22px;
+  }
+}

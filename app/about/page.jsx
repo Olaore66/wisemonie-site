@@ -1,68 +1,73 @@
-import Badge from "@/components/Badge";
+import Link from "next/link";
 import Icon from "@/components/Icon";
-import Reveal from "@/components/Reveal";
+import MonthCalendar from "@/components/MonthCalendar";
 import StoreButtons from "@/components/StoreButtons";
-import SectionIllustration from "@/components/SectionIllustration";
 
 export const metadata = {
   title: "About",
   description:
-    "Learn about Wisemonie's mission to align your financial plans with your spending.",
+    "Why Wisemonie exists: everyone makes a plan when money comes in, and nothing in a regular bank account holds it. Wisemonie gives the plan somewhere to live.",
   alternates: { canonical: "/about" }
 };
 
+const parts = [
+  { href: "/how-it-works", title: "How it works", text: "Four steps. Then it runs itself." },
+  { href: "/features", title: "Features", text: "Envelopes, opening times, rules and more." },
+  { href: "/who-its-for", title: "Who it's for", text: "Salary earners, students, freelancers, business owners, couples." }
+];
+
 export default function AboutPage() {
   return (
-    <main className="page-shell page-about">
-      <Reveal as="section" className="page-hero">
-        <SectionIllustration side="right" />
-        <Badge icon="diamond">Company and product</Badge>
-        <h1>
-          About <span>Wisemonie</span>
-        </h1>
+    <main className="page-shell page-shell--wide page-tr page-ab">
+      <section className="fq-hero">
+        <h1>Everyone makes a plan when money comes in.</h1>
+        <p>Rent, tithe, family, debt, daily life. Worked out to the last naira.</p>
+      </section>
+
+      <section className="tr-sec">
+        <div className="tr-sec__copy">
+          <h2>Then the month happens.</h2>
+        </div>
+        <MonthCalendar />
+      </section>
+
+      <section className="ab-why">
+        <h2>Nothing in a regular bank account holds the plan. So we built something that does.</h2>
         <p>
-          A personal finance app that aligns your financial plans with your actual spending.
+          It was never about discipline. Wisemonie gives every naira a purpose before it&apos;s
+          spent: its own envelope, the time it opens, and rules you set.
         </p>
-      </Reveal>
+      </section>
 
-      <Reveal as="section" className="content-card stack">
-        <div>
-          <h2>Our Core Purpose</h2>
-          <p>
-            Wisemonie closes the gap between what you planned for your money and what actually
-            happens to it. Using envelopes, automation, and spending rules, every naira is assigned
-            to a purpose before it&apos;s spent.
-          </p>
-        </div>
-        <div>
-          <h2>Why we built it</h2>
-          <p>
-            Everyone makes a plan when money comes in. Almost no one sticks to it. Not because of
-            discipline, but because nothing in a regular bank account enforces the plan. Wisemonie
-            provides that missing structure.
-          </p>
-          <p>
-            Registration, planning, and transactions all happen inside the Wisemonie mobile app.
-          </p>
-        </div>
-      </Reveal>
+      <ul className="ab-parts">
+        {parts.map((part) => (
+          <li key={part.href}>
+            <Link href={part.href}>
+              <strong>{part.title}</strong>
+              <span>{part.text}</span>
+              <span className="ab-parts__arrow" aria-hidden="true">→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
 
-      <Reveal as="section" className="notice-card">
+      <section className="ab-note">
         <Icon name="info" />
         <div>
-          <h2>Important Disclosure</h2>
+          <h2>Important disclosure</h2>
           <p>
             Wisemonie is not a bank or financial institution. Payments and transfers in the app are
             processed by licensed third-party providers and partner institutions. Wisemonie does not
-            hold or store customer funds.
+            hold or store customer funds. Registration, planning and transactions all happen inside
+            the Wisemonie app.
           </p>
         </div>
-      </Reveal>
+      </section>
 
-      <Reveal as="section" className="cta-card">
-        <h2>Align your plan and your spending.</h2>
+      <section className="feat-end">
+        <h2>Give your plan somewhere to live.</h2>
         <StoreButtons layout="row" placement="about" />
-      </Reveal>
+      </section>
     </main>
   );
 }
