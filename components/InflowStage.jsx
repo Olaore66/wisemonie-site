@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 
 // The same twelve coins arrive in a different rhythm for each kind of income,
@@ -67,7 +67,13 @@ const layouts = incomes.map((income) => ({
 
 const DROP = { type: "spring", stiffness: 190, damping: 19 };
 
+// While pinned, each kind of income gets this much scrolling (in screen
+// heights) before the next one shows. The page moves on after the fourth.
+const STEP_VH = 0.7;
+const HEADER = 84;
+
 export default function InflowStage() {
+  const pinRef = useRef(null);
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const seen = useInView(ref, { amount: 0.35 });
@@ -75,13 +81,77 @@ export default function InflowStage() {
   const [run, setRun] = useState(0);
   const [planned, setPlanned] = useState(false);
   const [chosen, setChosen] = useState(false);
+  // Pinned: the section holds still and scrolling walks through the four.
+  // Off when the section is taller than the screen, so nothing is cut off.
+  const [pin, setPin] = useState(null);
+
+  useEffect(() => {
+    // Keep the tallest height seen, so a line that wraps for one kind of
+    // income doesn't nudge the page. A window resize starts over.
+    let tallest = 0;
+    const measure = () => {
+      const inner = ref.current;
+      if (!inner) return;
+      tallest = Math.max(tallest, inner.offsetHeight);
+      const room = window.innerHeight - HEADER - 16;
+      setPin(
+        tallest <= room
+          ? { height: tallest, top: HEADER + Math.round(Math.min(60, (room - tallest) / 2)) }
+          : null
+      );
+    };
+    const onResize = () => {
+      tallest = 0;
+      measure();
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(ref.current);
+    window.addEventListener("resize", onResize);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
+  const stepFor = useCallback(() => {
+    const outer = pinRef.current;
+    if (!outer || !pin) return null;
+    const travel = outer.offsetHeight - pin.height;
+    const moved = pin.top - outer.getBoundingClientRect().top;
+    const progress = Math.min(Math.max(moved / travel, 0), 0.9999);
+    return Math.floor(progress * incomes.length);
+  }, [pin]);
+
+  useEffect(() => {
+    if (!pin) return undefined;
+    let frame;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const step = stepFor();
+        if (step == null) return;
+        setActive((current) => {
+          if (current === step) return current;
+          setPlanned(false);
+          return step;
+        });
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [pin, stepFor]);
 
   useEffect(() => {
     if (reduce || !seen) return undefined;
     setPlanned(false);
     const settle = setTimeout(() => setPlanned(true), 1900);
-    // Once someone picks a tab the stage stays on it.
-    const next = chosen
+    // Not pinned: the stage moves on by itself until someone picks a tab.
+    const next = chosen || pin
       ? undefined
       : setTimeout(() => {
           setPlanned(false);
@@ -91,9 +161,17 @@ export default function InflowStage() {
       clearTimeout(settle);
       clearTimeout(next);
     };
-  }, [active, run, seen, reduce, chosen]);
+  }, [active, run, seen, reduce, chosen, pin]);
 
   const choose = (index) => {
+    if (pin && pinRef.current) {
+      // Scroll to the middle of that kind's stretch; the scroll sets it.
+      const outer = pinRef.current;
+      const travel = outer.offsetHeight - pin.height;
+      const start = outer.getBoundingClientRect().top + window.scrollY - pin.top;
+      window.scrollTo({ top: start + (travel * (index + 0.5)) / incomes.length });
+      return;
+    }
     setChosen(true);
     setPlanned(false);
     setActive(index);
@@ -105,7 +183,12 @@ export default function InflowStage() {
   const settled = Boolean(reduce) || planned;
 
   return (
-    <div className="flow" ref={ref}>
+    <div
+      ref={pinRef}
+      className={`flow-pin${pin ? " is-pinned" : ""}`}
+      style={pin ? { height: `calc(${pin.height}px + ${(incomes.length - 1) * STEP_VH * 100}vh)` } : undefined}
+    >
+    <div className="flow" ref={ref} style={pin ? { top: `${pin.top}px`, minHeight: `${pin.height}px` } : undefined}>
       <div className="flow__tabs" role="group" aria-label="Ways money comes in">
         {incomes.map((item, index) => (
           <button
@@ -182,6 +265,7 @@ export default function InflowStage() {
           ))}
         </ul>
       </div>
+    </div>
     </div>
   );
 }

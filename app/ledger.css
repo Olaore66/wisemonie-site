@@ -8079,3 +8079,22 @@ main.page-how {
     border-radius: 22px;
   }
 }
+
+/* Income section: holds still while scrolling walks through the four */
+.flow-pin.is-pinned > .flow {
+  position: sticky;
+}
+
+/* Same height whether the line wraps or not, so the pinned section stays put */
+.flow__now {
+  min-height: 2.5em;
+}
+
+/* The pin's own top spacing comes from the sticky offset, not a margin */
+.flow-pin.is-pinned {
+  margin-top: 2.5rem;
+}
+
+.flow-pin.is-pinned > .flow {
+  margin-top: 0;
+}

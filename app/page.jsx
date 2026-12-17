@@ -138,7 +138,8 @@ export default function HomePage() {
         </div>
       </Rise>
 
-      <Rise className="inflow" id="income">
+      {/* No entrance slide here: it would move the pinned income stage. */}
+      <section className="inflow" id="income">
         <div className="inflow__inner">
           <h2>However your money comes in.</h2>
           <p className="inflow__lede">However it comes, it opens on your plan.</p>
@@ -148,7 +149,7 @@ export default function HomePage() {
             <StoreButtons layout="row" placement="income" />
           </div>
         </div>
-      </Rise>
+      </section>
 
       <Rise className="band" id="features">
         <div className="band__inner">
