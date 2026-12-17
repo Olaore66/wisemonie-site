@@ -51,10 +51,26 @@ html.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
 
+/* Hide sideways overflow without making main its own scroll box.
+   overflow-x: hidden on main turned it into a nested scroller that
+   caught the wheel and finger before the page did. */
 body,
 main {
   min-width: 0;
+}
+
+body {
   overflow-x: hidden;
+}
+
+main {
+  overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+  main {
+    overflow-x: hidden;
+  }
 }
 
 body {

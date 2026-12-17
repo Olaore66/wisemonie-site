@@ -4390,6 +4390,7 @@ a.header-cta:focus-visible {
   padding: 0.75rem 1.5rem 1.5rem;
   list-style: none;
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 1.5rem;
   overscroll-behavior-x: contain;
