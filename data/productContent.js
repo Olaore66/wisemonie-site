@@ -64,24 +64,6 @@ export const flowSteps = [
   }
 ];
 
-export const trustCards = [
-  {
-    icon: "account_balance",
-    title: "Regulated infrastructure",
-    text: "Your funds sit with our licensed partner, Rubies Microfinance Bank, under CBN regulation. We don't hold your money. We provide the plan layer: envelopes, rules, and timing."
-  },
-  {
-    icon: "toggle_on",
-    title: "User-controlled rules",
-    text: "Every lock, limit, and release is something you set, not something we impose. Change it when your plan changes."
-  },
-  {
-    icon: "receipt",
-    title: "Transparent fees",
-    text: "Any transaction fees show clearly before you confirm. No surprise charges."
-  }
-];
-
 export const faqItems = [
   {
     question: "Is Wisemonie a bank?",

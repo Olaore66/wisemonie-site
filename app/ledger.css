@@ -6805,3 +6805,333 @@ main.page-how {
 .who__tabs {
   position: relative;
 }
+
+/* =========================================================
+   Trust: the question, what waiting costs, who does what
+   ========================================================= */
+.page-tr.page-shell {
+  width: min(100% - 3rem, 1100px);
+  max-width: 1100px;
+  padding-top: 3.25rem;
+  padding-bottom: 5rem;
+}
+
+.page-tr .feat__hero h1 {
+  max-width: 15ch;
+  margin-top: 0.6rem;
+}
+
+.page-tr h2 {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.page-tr .feat-end h2 {
+  max-width: 18ch;
+  margin: 0;
+}
+
+.tr-sec {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 3rem;
+  align-items: center;
+  margin-top: 6rem;
+}
+
+.tr-sec__copy h2 {
+  max-width: 14ch;
+}
+
+/* One account through the month */
+.stay {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 2.5rem 1.5rem;
+  border-radius: 28px;
+  background: var(--ink);
+}
+
+.stay__phone {
+  width: min(100%, 340px);
+  padding: 1.4rem;
+  border-radius: 26px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+}
+
+.stay__top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.stay__bal {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stay__list {
+  display: grid;
+  gap: 0.15rem;
+  min-height: 7.2rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stay__list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.98rem;
+}
+
+.stay__list li:first-child {
+  animation: stay-in 0.35s ease both;
+}
+
+.stay__list li span:last-child {
+  color: #c2412d;
+  font-weight: 600;
+}
+
+.stay__rent {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  background: #eef3ef;
+  font-weight: 600;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.stay__rent .icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.stay.is-short .stay__rent {
+  background: #ffe3dd;
+  color: #b3321f;
+}
+
+@keyframes stay-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Who does what: three layers, money drops to the bank */
+.layers {
+  position: relative;
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.layers__row {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.35rem 1.4rem;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.layers__row--app {
+  background: var(--lagoon);
+  border-color: var(--lagoon);
+  color: #fff;
+}
+
+.layers__row--bank {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.layers__row h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.layers__row p {
+  margin: 0.3rem 0 0;
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+
+.layers__row--app p,
+.layers__row--bank p {
+  color: #d6e4df;
+}
+
+.layers__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.layers__icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.layers__coin {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 1.3rem;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #ffc62e;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* What keeps it honest */
+.tr-sec--cards {
+  display: block;
+}
+
+.tr-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tr-cards li {
+  padding: 1.4rem;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.tr-cards li:nth-child(4) {
+  background: var(--lime);
+  border-color: var(--lime);
+}
+
+.tr-cards .icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.tr-cards .icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.tr-cards h3 {
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.tr-cards p {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.tr-cards li:nth-child(4) p {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layers .layers__row {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+
+  .layers.is-playing .layers__row {
+    animation: who-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(0.2s + (2 - var(--i)) * 0.35s);
+  }
+
+  .layers .layers__coin {
+    opacity: 0;
+  }
+
+  .layers.is-playing .layers__coin {
+    animation: layers-coin 2.6s cubic-bezier(0.55, 0, 0.45, 1) 1.5s forwards;
+  }
+}
+
+@keyframes layers-coin {
+  0% { opacity: 0; transform: translateY(-15rem) scale(0.6); }
+  15% { opacity: 1; transform: translateY(-15rem) scale(1); }
+  45% { transform: translateY(-7.5rem); }
+  60% { transform: translateY(-7.5rem); }
+  90% { transform: translateY(0.3rem); }
+  100% { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .tr-sec {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    margin-top: 4rem;
+  }
+
+  .tr-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stay {
+    padding: 1.6rem 1rem;
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 560px) {
+  .tr-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .layers__coin {
+    display: none;
+  }
+}
