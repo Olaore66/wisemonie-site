@@ -28,9 +28,9 @@ A neighboring bank or savings app can hold a balance. It cannot truthfully claim
 
 The product is used in the mobile app. This repository is the marketing site at wisemonie.app. Registration, planning, and transactions happen in the app, not on these pages.
 
-The site's worked example, confirmed in `components/SalaryAllocation.jsx`, is a ₦200,000 salary of which ₦140,000 is already committed: Rent ₦80,000 (40%), Tithe ₦25,000 (12.5%), Family ₦20,000 (10%), Debt ₦15,000 (7.5%), leaving ₦60,000 (30%) to live on.
+The site's worked example, confirmed in `components/SalaryAllocation.jsx`, is a ₦200,000 salary of which ₦140,000 is already committed: Rent ₦80,000 (40%), Tithe ₦20,000 (10%), Family ₦20,000 (10%), Debt ₦20,000 (10%), leaving ₦60,000 (30%) to live on. Every other example on the site must fit inside these figures.
 
-`data/productContent.js` `weekCalendar` is one planned week: transport ₦1,500 at 7:00am on weekdays, lunch ₦3,000, Friday 6:00pm fun/date night ₦15,000, Sunday 8:00am tithe ₦15,000, plus locked monthly extras (rent saving ₦80,000, debt ₦15,000, emergency reserve ₦10,000, savings sweep ₦25,000). Weekly spending total in that example is ₦63,000. Those figures are an example, not a promise about a user's account.
+`data/productContent.js` `weekCalendar` is one week of that same ₦200,000: transport ₦1,500 at 7:00am on weekdays, lunch ₦1,500 at 11:00am Mon and Wed, Friday 6:00pm fun/date night ₦3,000, Saturday 10:00am groceries ₦1,500, Saturday 9:00am family ₦5,000, Sunday 8:00am tithe ₦5,000. That is ₦15,000 of living plus family and tithe, ₦25,000 a week; rent and debt stay locked. Those figures are an example, not a promise about a user's account.
 
 Money-in sources named on the site: salary, freelance payment, business revenue, allowance. Bill flows named on the site: data, electricity, DStv, airtime, paid from the envelope that owns the bill.
 

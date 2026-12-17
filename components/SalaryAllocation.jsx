@@ -7,9 +7,9 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 // FAQ (rent hard-locked to the 30th) and the example week.
 const envelopes = [
   { key: "rent", label: "Rent", amount: 80000, pct: 40, note: "Locked till the 30th", locked: true },
-  { key: "tithe", label: "Tithe", amount: 25000, pct: 12.5, note: "Opens Sun 8:00am", locked: true },
+  { key: "tithe", label: "Tithe", amount: 20000, pct: 10, note: "Opens Sun 8:00am", locked: true },
   { key: "family", label: "Family", amount: 20000, pct: 10, note: "Opens Sat 9:00am", locked: true },
-  { key: "debt", label: "Debt", amount: 15000, pct: 7.5, note: "Locked", locked: true },
+  { key: "debt", label: "Debt", amount: 20000, pct: 10, note: "Locked", locked: true },
   { key: "left", label: "Left to live", amount: 60000, pct: 30, note: "Yours to spend", locked: false }
 ];
 

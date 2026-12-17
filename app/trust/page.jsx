@@ -4,6 +4,7 @@ import Reveal from "@/components/Reveal";
 import RevealGroup from "@/components/RevealGroup";
 import RevealItem from "@/components/RevealItem";
 import SectionIllustration from "@/components/SectionIllustration";
+import NextPage from "@/components/NextPage";
 import { trustCards } from "@/data/productContent";
 
 export const metadata = {
@@ -35,6 +36,7 @@ export default function TrustPage() {
           </RevealItem>
         ))}
       </RevealGroup>
+      <NextPage href="/faq" label="Still have questions?" title="Read the FAQ" />
     </main>
   );
 }

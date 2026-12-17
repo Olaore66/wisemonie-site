@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BlowUpLine from "@/components/BlowUpLine";
+import MonthDrain from "@/components/MonthDrain";
 import Envelope from "@/components/Envelope";
 import FeatureScenes from "@/components/FeatureScenes";
 import { ClockFace, CountUp, FloatingCards, OpeningEnvelope } from "@/components/MotionBits";
@@ -22,8 +23,8 @@ const impactReviews = [...testimonials].sort(
 
 const paydayCards = [
   { title: "Rent", meta: "Locked till the 30th", amount: "₦80,000", tone: "ink" },
-  { title: "Tithe", meta: "Opens Sun 8:00am", amount: "₦25,000", tone: "teal" },
-  { title: "Fun / date night", meta: "Opens Fri 6:00pm", amount: "₦15,000", tone: "lime" }
+  { title: "Tithe", meta: "Opens Sun 8:00am", amount: "₦5,000", tone: "teal" },
+  { title: "Fun / date night", meta: "Opens Fri 6:00pm", amount: "₦3,000", tone: "lime" }
 ];
 
 const beats = [
@@ -69,17 +70,31 @@ export default function HomePage() {
       <Rise className="split" id="split">
         <div className="split__inner">
           <div className="split__copy">
+            <span className="chapter">01 · The plan in your head</span>
             <h2>
               <CountUp to={140000} /> is already spoken for.
             </h2>
-            <p>₦200,000 comes in and your balance says ₦200,000. What&apos;s really yours to spend is ₦60,000.</p>
+            <p>₦200,000 comes in. You already know where most of it is going. Your balance doesn&apos;t.</p>
           </div>
           <SalaryAllocation />
         </div>
       </Rise>
 
+      <Rise className="drain-sec" id="month">
+        <div className="drain-sec__inner">
+          <span className="chapter">02 · A month on one balance</span>
+          <h2>The number never says no.</h2>
+          <MonthDrain />
+        </div>
+      </Rise>
+
+      <Rise className="blowup">
+        <BlowUpLine />
+      </Rise>
+
       <Rise className="lev" id="why">
         <div className="lev__inner">
+          <span className="chapter">03 · The fix</span>
           <h2>
             <span>You&apos;re not bad with money.</span> <span>It&apos;s all in one balance.</span>
           </h2>
@@ -118,23 +133,31 @@ export default function HomePage() {
             ))}
           </ol>
           <p className="clock__total">
-            The week comes to ~{weekCalendar.summary.weeklyTotal}.
+            The week comes to {weekCalendar.summary.weeklyTotal}. Rent and debt stay locked.
           </p>
-          <div className="mid-cta">
-            <p>Set your own clock in the app.</p>
-            <StoreButtons layout="row" placement="clock" />
-          </div>
+          <Link className="mid-link" href="/how-it-works">
+            Watch the whole week open
+          </Link>
         </div>
       </Rise>
 
-      <Rise className="blowup">
-        <BlowUpLine />
+      <Rise className="inflow" id="income">
+        <div className="inflow__inner">
+          <h2>However your money comes in.</h2>
+          <p className="inflow__lede">It lands in your rhythm. It opens on your plan.</p>
+          <InflowStage />
+          <div className="mid-cta">
+            <p>The next money that comes in, give it a job first.</p>
+            <StoreButtons layout="row" placement="income" />
+          </div>
+        </div>
       </Rise>
 
       <Rise className="band" id="features">
         <div className="band__inner">
           <div className="band__head">
             <div>
+              <span className="chapter">04 · The tools</span>
               <h2>Features that keep your plan and your spending aligned.</h2>
               <p>
                 Envelopes, release schedules, spending rules, and real-time visibility. Everything you need to spend from your plan, not past it.
@@ -153,18 +176,6 @@ export default function HomePage() {
             </Photo>
           </div>
           <FeatureScenes short />
-        </div>
-      </Rise>
-
-      <Rise className="inflow" id="income">
-        <div className="inflow__inner">
-          <h2>However your money comes in.</h2>
-          <p className="inflow__lede">It lands in your rhythm. It opens on your plan.</p>
-          <InflowStage />
-          <div className="mid-cta">
-            <p>The next money that comes in, give it a job first.</p>
-            <StoreButtons layout="row" placement="income" />
-          </div>
         </div>
       </Rise>
 

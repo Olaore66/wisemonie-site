@@ -1,6 +1,7 @@
 import Photo from "@/components/Photo";
 import WhoAudience from "@/components/WhoAudience";
 import WhoFit from "@/components/WhoFit";
+import NextPage from "@/components/NextPage";
 import { targetPersona } from "@/data/productContent";
 
 export const metadata = {
@@ -42,6 +43,7 @@ export default function WhoItsForPage() {
         </div>
         <WhoFit />
       </section>
+      <NextPage href="/trust" label="Next" title="See where your money is kept" />
     </main>
   );
 }

@@ -177,16 +177,14 @@ export const weekCalendar = {
       full: "Monday",
       items: [
         { time: "7:00am", icon: "bus", label: "Transport", amount: "₦1,500" },
-        { time: "11:00am", icon: "utensils", label: "Lunch", amount: "₦3,000" },
-        { time: "Evening", icon: "shopping_bag", label: "Daily essentials", amount: "₦500" }
+        { time: "11:00am", icon: "utensils", label: "Lunch", amount: "₦1,500" }
       ]
     },
     {
       day: "Tue",
       full: "Tuesday",
       items: [
-        { time: "7:00am", icon: "bus", label: "Transport", amount: "₦1,500" },
-        { time: "Evening", icon: "shopping_bag", label: "Daily essentials", amount: "₦500" }
+        { time: "7:00am", icon: "bus", label: "Transport", amount: "₦1,500" }
       ]
     },
     {
@@ -194,17 +192,14 @@ export const weekCalendar = {
       full: "Wednesday",
       items: [
         { time: "7:00am", icon: "bus", label: "Transport", amount: "₦1,500" },
-        { time: "11:00am", icon: "utensils", label: "Lunch", amount: "₦3,000" },
-        { time: "6:30pm", icon: "gift", label: "Midweek offering", amount: "₦1,000" },
-        { time: "Evening", icon: "shopping_bag", label: "Daily essentials", amount: "₦500" }
+        { time: "11:00am", icon: "utensils", label: "Lunch", amount: "₦1,500" }
       ]
     },
     {
       day: "Thu",
       full: "Thursday",
       items: [
-        { time: "7:00am", icon: "bus", label: "Transport", amount: "₦1,500" },
-        { time: "Evening", icon: "shopping_bag", label: "Daily essentials", amount: "₦500" }
+        { time: "7:00am", icon: "bus", label: "Transport", amount: "₦1,500" }
       ]
     },
     {
@@ -212,9 +207,7 @@ export const weekCalendar = {
       full: "Friday",
       items: [
         { time: "7:00am", icon: "bus", label: "Transport", amount: "₦1,500" },
-        { time: "11:00am", icon: "utensils", label: "Lunch", amount: "₦3,000" },
-        { time: "6:00pm", icon: "favorite", label: "Fun / date night", amount: "₦15,000" },
-        { time: "Evening", icon: "shopping_bag", label: "Daily essentials", amount: "₦500" }
+        { time: "6:00pm", icon: "favorite", label: "Fun / date night", amount: "₦3,000" }
       ]
     },
     {
@@ -222,23 +215,23 @@ export const weekCalendar = {
       full: "Saturday",
       items: [
         { time: "9:00am", icon: "volunteer_activism", label: "Family support", amount: "₦5,000" },
-        { time: "Flex day", icon: "account_balance_wallet", label: "Personal flex", amount: "₦8,000" }
+        { time: "10:00am", icon: "shopping_bag", label: "Groceries", amount: "₦1,500" }
       ]
     },
     {
       day: "Sun",
       full: "Sunday",
-      items: [{ time: "8:00am", icon: "gift", label: "Tithe", amount: "₦15,000" }]
+      items: [
+        { time: "8:00am", icon: "gift", label: "Tithe", amount: "₦5,000" }
+      ]
     }
   ],
   summary: {
-    weeklyTotal: "₦63,000",
-    monthlyTotal: "₦252,000",
+    weeklyTotal: "₦25,000",
+    monthlyTotal: "₦100,000",
     extras: [
-      { label: "Rent saving", amount: "₦80,000", note: "locked, releases on due date" },
-      { label: "Debt payment", amount: "₦15,000" },
-      { label: "Emergency reserve", amount: "₦10,000", note: "released only with reason" },
-      { label: "Savings sweep", amount: "₦25,000" }
+      { label: "Rent", amount: "₦80,000", note: "locked, opens on the 30th" },
+      { label: "Debt", amount: "₦20,000", note: "locked" }
     ],
     closing:
       "Every naira is assigned before it's spent. You don't budget in your head. You spend from your plan."

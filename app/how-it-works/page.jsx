@@ -2,6 +2,7 @@ import DayStage from "@/components/DayStage";
 import Reveal from "@/components/Reveal";
 import StepStory from "@/components/StepStory";
 import StoreButtons from "@/components/StoreButtons";
+import NextPage from "@/components/NextPage";
 import TutorialVideo from "@/components/TutorialVideo";
 
 export const metadata = {
@@ -33,6 +34,7 @@ export default function HowItWorksPage() {
         </div>
         <TutorialVideo />
       </section>
+      <NextPage href="/features" label="Next" title="See what your envelopes can do" />
     </main>
   );
 }

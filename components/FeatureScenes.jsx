@@ -95,7 +95,7 @@ function Releases() {
 const jars = [
   { label: "Rent", fill: "#68e570", level: 1 },
   { label: "Tithe", fill: "#d9fc62", level: 1 },
-  { label: "Savings", fill: "#1cc4b9", level: 1 },
+  { label: "Family", fill: "#1cc4b9", level: 1 },
   { label: "Flex", fill: "#ffc62e", level: 0.4 }
 ];
 
@@ -128,7 +128,7 @@ function Rules() {
       <Coin x={217} y={50} className="fx-bob" />
       <Coin x={265} y={50} className="fx-bob fx-bob--late" />
       <path d="M172 62 L241 100 L310 62 V156 a8 8 0 0 1 -8 8 H180 a8 8 0 0 1 -8 -8 Z" fill="#016078" />
-      <text x="241" y="194" textAnchor="middle" fontSize="18" fill={INK}>Food, daily</text>
+      <text x="241" y="194" textAnchor="middle" fontSize="18" fill={INK}>Transport, daily</text>
     </>
   );
 }
@@ -172,7 +172,7 @@ function Bills() {
 }
 
 const rows = [
-  { label: "Food", status: "Open", fill: "#68e570", flap: "#2fae45", pill: "#d9fc62" },
+  { label: "Transport", status: "Open", fill: "#68e570", flap: "#2fae45", pill: "#d9fc62" },
   { label: "Rent", status: "Locked", fill: "#f0c9c1", flap: "#e0614b", pill: "#dfe6e2" },
   { label: "Family", status: "Sat", fill: "#ffc62e", flap: "#d99f0c", pill: "#c9ecf2" }
 ];
@@ -189,7 +189,7 @@ function Position() {
           <g key={row.label} className="fx-row" style={{ "--i": index }}>
             <rect x="62" y={y} width="196" height="50" rx="13" fill="#fff" stroke="#d5ddd6" strokeWidth="1.5" />
             <Sealed x={73} y={y + 14} w={32} h={23} fill={row.fill} flap={row.flap} />
-            <text x="115" y={y + 31} fontSize="17" fill={INK}>{row.label}</text>
+            <text x="112" y={y + 31} fontSize="16" fill={INK}>{row.label}</text>
             <g className="fx-status" style={{ "--i": index }}>
               <rect x="182" y={y + 11} width="67" height="28" rx="14" fill={row.pill} />
               <text x="215.5" y={y + 30.5} textAnchor="middle" fontSize="15" fill={INK}>{row.status}</text>
@@ -202,9 +202,9 @@ function Position() {
 }
 
 const spent = [
-  { label: "Family", amount: "₦20K", width: 180, fill: "#02a399" },
-  { label: "Food", amount: "₦18K", width: 162, fill: "#68e570" },
-  { label: "Tithe", amount: "₦8K", width: 72, fill: "#016078" }
+  { label: "Transport", amount: "₦30K", width: 180, fill: "#68e570" },
+  { label: "Family", amount: "₦20K", width: 120, fill: "#02a399" },
+  { label: "Tithe", amount: "₦20K", width: 120, fill: "#016078" }
 ];
 
 function History() {

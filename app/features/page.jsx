@@ -1,5 +1,6 @@
 import FeatureScenes from "@/components/FeatureScenes";
 import Photo from "@/components/Photo";
+import NextPage from "@/components/NextPage";
 import StoreButtons from "@/components/StoreButtons";
 
 export const metadata = {
@@ -31,6 +32,7 @@ export default function FeaturesPage() {
         <h2>Which envelope comes first for you?</h2>
         <StoreButtons layout="row" placement="features" />
       </section>
+      <NextPage href="/who-its-for" label="Next" title="See who it&apos;s built for" />
     </main>
   );
 }

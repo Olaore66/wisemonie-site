@@ -6199,3 +6199,293 @@ main.page-how {
     margin: 3rem 0 1rem;
   }
 }
+
+/* =========================================================
+   Home story: chapter tags and the month on one balance
+   ========================================================= */
+.chapter {
+  display: block;
+  margin: 0 0 1rem;
+  color: var(--teal);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lev .chapter {
+  color: var(--mint);
+}
+
+.drain-sec {
+  padding: 1rem 0 6.5rem;
+  background: var(--paper);
+}
+
+.drain-sec__inner {
+  width: min(100% - 3rem, 1180px);
+  margin-inline: auto;
+}
+
+.drain-sec h2 {
+  margin: 0;
+  max-width: 14ch;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.6rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+}
+
+.drain {
+  margin: 2.5rem 0 0;
+  padding: 2rem 2.25rem 1.5rem;
+  border-radius: 28px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.drain__read {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.drain__day {
+  color: #cfdcd7;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.drain__bal {
+  display: grid;
+  justify-items: end;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.drain__bal small {
+  margin-bottom: 0.35rem;
+  color: #cfdcd7;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+.drain__chart {
+  position: relative;
+  margin-top: 1.5rem;
+  aspect-ratio: 2.6 / 1;
+}
+
+.drain__chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.drain__line {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.drain__rent {
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 7;
+  opacity: 0.65;
+  vector-effect: non-scaling-stroke;
+}
+
+.drain__gap {
+  stroke: #ff6b57;
+  stroke-width: 10;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  vector-effect: non-scaling-stroke;
+}
+
+.drain.is-end .drain__gap {
+  opacity: 1;
+}
+
+.drain__rent-label {
+  position: absolute;
+  left: 0;
+  transform: translateY(calc(-100% - 0.4rem));
+  color: #cfdcd7;
+  font-size: 0.98rem;
+}
+
+.drain__rent-label strong {
+  color: #fff;
+}
+
+.drain__note {
+  position: absolute;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 0.8rem));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.drain__note.is-on {
+  opacity: 1;
+}
+
+.drain__dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--mint);
+  transform: translate(-50%, -50%);
+}
+
+.drain.is-end .drain__dot {
+  background: #ff6b57;
+}
+
+.drain__axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.9rem;
+  color: #cfdcd7;
+  font-size: 0.95rem;
+}
+
+.mid-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+/* Every inner page hands on to the next one */
+.next-page {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 3.5rem 0 1rem;
+  padding: 1.75rem 2rem;
+  border-radius: 24px;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+
+.next-page:hover {
+  background: var(--lagoon);
+}
+
+.next-page span {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.next-page small {
+  color: #cfdcd7;
+  font-size: 0.95rem;
+}
+
+.next-page strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.next-page__arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 1.5rem;
+  transition: transform 0.25s ease;
+}
+
+.next-page:hover .next-page__arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 800px) {
+  .drain-sec {
+    padding-bottom: 3.5rem;
+  }
+
+  .drain-sec__inner {
+    width: min(100% - 2.5rem, 1180px);
+  }
+
+  .drain-sec h2 {
+    font-size: 2.3rem;
+    line-height: 1;
+  }
+
+  .drain {
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.1rem 1rem;
+    border-radius: 22px;
+  }
+
+  .drain__day {
+    font-size: 1.05rem;
+  }
+
+  .drain__chart {
+    margin-top: 2.5rem;
+    aspect-ratio: 1.35 / 1;
+  }
+
+  .drain__rent-label,
+  .drain__note,
+  .drain__axis {
+    font-size: 0.86rem;
+  }
+
+  .next-page {
+    padding: 1.4rem 1.25rem;
+    border-radius: 20px;
+  }
+}
+
+.drain__rent-label {
+  transition: color 0.3s ease;
+}
+
+.drain.is-end .drain__rent-label,
+.drain.is-end .drain__rent-label strong {
+  color: #ff8a78;
+}

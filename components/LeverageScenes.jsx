@@ -43,8 +43,8 @@ function AffordScene() {
 function RememberScene() {
   const notes = [
     { label: "Rent", x: 54, fill: "#fff" },
-    { label: "Fees", x: 74, fill: "#d9fc62" },
-    { label: "Mum", x: 92, fill: "#b9f5be" }
+    { label: "Tithe", x: 74, fill: "#d9fc62" },
+    { label: "Family", x: 92, fill: "#b9f5be" }
   ];
   return (
     <svg viewBox="0 0 200 160">
