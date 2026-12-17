@@ -7365,3 +7365,216 @@ main.page-how {
     padding-top: 2.2rem;
   }
 }
+
+/* =========================================================
+   How it works: one number, many plans
+   ========================================================= */
+.page-how .how-hero h1 {
+  max-width: 15ch;
+}
+
+.page-how .how-hero p {
+  max-width: 30ch;
+}
+
+.page-how .how-mix h2,
+.page-how .how-steps-head h2,
+.page-how .how-tools > h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.how-mix {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 3rem;
+  align-items: center;
+  margin-top: 4.5rem;
+}
+
+.how-mix h2 {
+  max-width: 13ch;
+}
+
+.how-mix p {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.how-steps-head {
+  margin-top: 6rem;
+}
+
+.how-tools {
+  margin-top: 6rem;
+}
+
+.how-tools .fx-grid {
+  margin-top: 2rem;
+}
+
+.how-tools .mid-link {
+  display: inline-block;
+  margin-top: 1.6rem;
+}
+
+.mix {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 2.5rem 1.5rem;
+  border-radius: 28px;
+  background: var(--ink);
+}
+
+.mix__card {
+  width: min(100%, 380px);
+  padding: 1.5rem;
+  border-radius: 26px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+}
+
+.mix__label {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.mix__bal {
+  display: grid;
+  margin-top: 0.2rem;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.mix__before,
+.mix__after {
+  grid-area: 1 / 1;
+}
+
+.mix__before {
+  opacity: 0;
+}
+
+.mix__alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  background: #ffe3dd;
+  color: #b3321f;
+  font-weight: 600;
+}
+
+.mix__alert strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.mix__plan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mix__chip {
+  position: relative;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.mix__chip--mint { background: #68e570; }
+.mix__chip--yellow { background: #ffc62e; }
+.mix__chip--paper { background: #eef3ef; border: 1px solid var(--line); }
+.mix__chip--coral { background: #ff9a86; }
+.mix__chip--lime { background: #d9fc62; }
+
+.mix__q {
+  position: absolute;
+  top: -0.55rem;
+  right: -0.35rem;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mix.is-playing .mix__before {
+    animation: mix-before 7s ease infinite;
+  }
+
+  .mix.is-playing .mix__after {
+    animation: mix-after 7s ease infinite;
+  }
+
+  .mix.is-playing .mix__alert {
+    animation: mix-alert 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .mix.is-playing .mix__q {
+    animation: mix-q 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    animation-delay: calc(var(--i) * 0.12s);
+  }
+}
+
+@keyframes mix-before {
+  0%, 22% { opacity: 1; }
+  28%, 100% { opacity: 0; }
+}
+
+@keyframes mix-after {
+  0%, 22% { opacity: 0; }
+  28%, 100% { opacity: 1; }
+}
+
+@keyframes mix-alert {
+  0%, 15% { opacity: 0; transform: translateY(-12px) scale(0.96); }
+  22%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+@keyframes mix-q {
+  0%, 36% { opacity: 0; transform: scale(0); }
+  42%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(0); }
+}
+
+@media (max-width: 900px) {
+  .how-mix {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    margin-top: 3rem;
+  }
+
+  .how-steps-head,
+  .how-tools {
+    margin-top: 4rem;
+  }
+
+  .mix {
+    padding: 1.6rem 1rem;
+    border-radius: 22px;
+  }
+}

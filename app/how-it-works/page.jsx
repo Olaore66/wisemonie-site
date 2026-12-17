@@ -1,5 +1,7 @@
+import Link from "next/link";
 import DayStage from "@/components/DayStage";
-import Reveal from "@/components/Reveal";
+import FeatureScenes from "@/components/FeatureScenes";
+import MixedBalance from "@/components/MixedBalance";
 import StepStory from "@/components/StepStory";
 import StoreButtons from "@/components/StoreButtons";
 import NextPage from "@/components/NextPage";
@@ -8,22 +10,41 @@ import TutorialVideo from "@/components/TutorialVideo";
 export const metadata = {
   title: "How It Works",
   description:
-    "Add money, give it envelopes, choose when they open, and spend from them. See how Wisemonie aligns your finances.",
+    "Add money, give it envelopes, choose when they open, and spend from them. See how Wisemonie keeps your spending to your plan.",
   alternates: { canonical: "/how-it-works" }
 };
 
 export default function HowItWorksPage() {
   return (
     <main className="page-shell page-shell--wide page-how">
-      <Reveal as="section" className="page-hero">
-        <h1>Four steps. Then it runs itself.</h1>
-      </Reveal>
+      <section className="page-hero how-hero">
+        <h1>Your bank app shows one number. Your life has many.</h1>
+        <p>Rent, tithe, family, debt and daily life. All sitting in one balance.</p>
+      </section>
+
+      <section className="how-mix">
+        <div>
+          <h2>Spend ₦15,000. Which plan did it come from?</h2>
+          <p>The balance only knows it went down.</p>
+        </div>
+        <MixedBalance />
+      </section>
+
+      <section className="how-steps-head">
+        <h2>Four steps. Then it runs itself.</h2>
+      </section>
 
       <StepStory />
 
       <section className="how-week">
         <h2>Watch a week open.</h2>
         <DayStage />
+      </section>
+
+      <section className="how-tools">
+        <h2>What keeps it working.</h2>
+        <FeatureScenes short />
+        <Link className="mid-link" href="/features">See every feature</Link>
       </section>
 
       <section className="how-app">
