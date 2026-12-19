@@ -29,7 +29,7 @@ const people = [
     see: "Before it lands, it's already spent in your head.",
     alert: { when: "26th", kind: "Debit", what: "Aso ebi", amount: "₦12,000", balance: "₦71,000" },
     after: "Rent ₦80,000 · due on the 30th",
-    fix: "Rent locks till the 30th. The rest opens on a clock.",
+    fix: "Rent locks till the 30th. The rest opens on the days you pick.",
     envelopes: [
       { label: "Rent", tag: "30th", lock: true },
       { label: "Transport", tag: "7am" },
