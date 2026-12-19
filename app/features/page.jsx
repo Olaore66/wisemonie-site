@@ -16,8 +16,8 @@ export default function FeaturesPage() {
     <main className="page-shell page-shell--wide page-features">
       <section className="feat__hero feat__hero--film">
         <div>
-          <h1>You have a plan. On paper, or in your head.</h1>
-          <p>It&apos;s a good plan.</p>
+          <h1>Your plan is on paper. Your money is in the bank.</h1>
+          <p>It&apos;s a good plan. The two just never meet.</p>
         </div>
         <Photo
           className="photo--band"
@@ -30,7 +30,7 @@ export default function FeaturesPage() {
 
       <section className="feat-pvb">
         <div>
-          <h2>The plan stays where you wrote it. The money keeps moving.</h2>
+          <h2>The plan stays the same. The money keeps moving.</h2>
         </div>
         <PlanVsBank />
       </section>

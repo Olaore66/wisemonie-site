@@ -1,59 +1,43 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
+import { SHARE, naira, useMonthLoop } from "@/components/moneySizes";
 
 // The plan written on the 1st never changes. The bank balance keeps moving.
-// Same ₦200,000 month as the rest of the site, ₦61,000 left on day 30.
-const START = 200000;
-const END = 61000;
+// Each time it plays, the money is a different size and it goes the same way.
 const DAYS = 30;
 const RUN = 6500;
 const HOLD = 3500;
 const lines = [
-  ["Rent", "80,000"],
-  ["Tithe", "20,000"],
-  ["Family", "20,000"],
-  ["Debt", "20,000"],
-  ["To live on", "60,000"]
+  ["Rent", SHARE.rent],
+  ["Tithe", SHARE.tithe],
+  ["Family", SHARE.family],
+  ["Debt", SHARE.debt],
+  ["To live on", SHARE.left]
 ];
-const naira = (value) => `₦${(Math.round(value / 100) * 100).toLocaleString("en-NG")}`;
 
 export default function PlanVsBank() {
   const ref = useRef(null);
   const inView = useInView(ref, { amount: 0.5 });
   const reduce = useReducedMotion();
-  const [day, setDay] = useState(DAYS);
+  const { whole: day, money } = useMonthLoop({ playing: inView && !reduce, run: RUN, hold: HOLD, first: 1 });
 
-  useEffect(() => {
-    if (!inView || reduce) return undefined;
-    let frame;
-    let start;
-    const tick = (now) => {
-      start ??= now;
-      const t = (now - start) % (RUN + HOLD);
-      setDay(Math.min(DAYS, 1 + Math.floor((t / RUN) * DAYS)));
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, reduce]);
-
-  const balance = START - ((START - END) * (day - 1)) / (DAYS - 1);
+  const balance = 1 - ((1 - SHARE.end) * (day - 1)) / (DAYS - 1);
 
   return (
     <figure
       ref={ref}
       className="pvb"
-      aria-label="A plan written on the 1st: rent ₦80,000, tithe, family and debt ₦20,000 each, ₦60,000 to live on. It is never edited again, while the bank balance falls from ₦200,000 to ₦61,000 by day 30."
+      aria-label="A plan written on the 1st for rent, tithe, family, debt and money to live on, shown for small, middle and big money. It is never edited again, while the bank balance falls all month."
     >
       <div className="pvb__note" aria-hidden="true">
         <span className="pvb__head">My plan</span>
         <ul>
-          {lines.map(([label, amount]) => (
+          {lines.map(([label, share]) => (
             <li key={label}>
               <span>{label}</span>
-              <span>{amount}</span>
+              <span>{naira(share * money).slice(1)}</span>
             </li>
           ))}
         </ul>
@@ -61,9 +45,9 @@ export default function PlanVsBank() {
       </div>
       <div className="pvb__bank" aria-hidden="true">
         <span className="pvb__head">Bank app · Day {day}</span>
-        <strong>{naira(balance)}</strong>
+        <strong>{naira(balance * money)}</strong>
         <span className="pvb__bar">
-          <span style={{ width: `${(balance / START) * 100}%` }} />
+          <span style={{ width: `${balance * 100}%` }} />
         </span>
       </div>
     </figure>

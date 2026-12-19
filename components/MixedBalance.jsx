@@ -1,10 +1,13 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useInView } from "framer-motion";
+import { SIZES, naira } from "@/components/moneySizes";
 
-// One bank balance holding the whole ₦200,000 plan. Something is bought, the
+// One bank balance holding a whole plan, at a different size of money each
+// time it plays. Something is bought, the
 // number drops, and every part of the plan is left asking if it was theirs.
+const SPENT = 0.075;
 const plan = [
   { label: "Rent", tone: "mint" },
   { label: "Tithe", tone: "yellow" },
@@ -16,22 +19,29 @@ const plan = [
 export default function MixedBalance() {
   const ref = useRef(null);
   const inView = useInView(ref, { amount: 0.5 });
+  const [size, setSize] = useState(1);
+  const money = SIZES[size];
 
   return (
     <figure
       ref={ref}
       className={`mix${inView ? " is-playing" : ""}`}
-      aria-label="A bank balance of ₦200,000 drops to ₦185,000 after ₦15,000 on shoes. Rent, tithe, family, debt and daily money all sat in that one balance, so none of them can tell if the money was theirs."
+      aria-label="A bank balance drops after some shopping. Rent, tithe, family, debt and daily money all sat in that one balance, so none of them can tell if the money was theirs. It goes the same way for small, middle and big money."
     >
       <div className="mix__card" aria-hidden="true">
         <span className="mix__label">Account balance</span>
         <span className="mix__bal">
-          <span className="mix__before">₦200,000</span>
-          <span className="mix__after">₦185,000</span>
+          <span
+            className="mix__before"
+            onAnimationIteration={() => setSize((index) => (index + 1) % SIZES.length)}
+          >
+            {naira(money)}
+          </span>
+          <span className="mix__after">{naira(money * (1 - SPENT))}</span>
         </span>
         <div className="mix__alert">
-          <span>Debit · Shoes</span>
-          <strong>−₦15,000</strong>
+          <span>Debit · Shopping</span>
+          <strong>−{naira(money * SPENT)}</strong>
         </div>
         <ul className="mix__plan">
           {plan.map((item, index) => (

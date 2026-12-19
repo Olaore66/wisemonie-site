@@ -24,7 +24,7 @@ export default function HowItWorksPage() {
 
       <section className="how-mix">
         <div>
-          <h2>Spend ₦15,000. Which plan did it come from?</h2>
+          <h2>You buy one thing. Whose money was that?</h2>
           <p>The balance only knows it went down.</p>
         </div>
         <MixedBalance />
@@ -37,12 +37,12 @@ export default function HowItWorksPage() {
       <StepStory />
 
       <section className="how-week">
-        <h2>Watch a week open.</h2>
+        <h2>See how one week goes.</h2>
         <DayStage />
       </section>
 
       <section className="how-tools">
-        <h2>What keeps it working.</h2>
+        <h2>What protects your plan.</h2>
         <FeatureScenes short />
         <Link className="mid-link" href="/features">See every feature</Link>
       </section>

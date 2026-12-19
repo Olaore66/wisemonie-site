@@ -151,7 +151,6 @@ function Story({ person, playing }) {
 
       <ol className="who__beats">
         <li className="who__beat who__beat--alert">
-          <span className="who__step">Quietly</span>
           <div className="who__alert">
             <span className="who__alert-top">
               <strong>{alert.kind} alert</strong>
@@ -167,13 +166,11 @@ function Story({ person, playing }) {
         </li>
 
         <li className="who__beat who__beat--fix">
-          <span className="who__step">The fix</span>
           <Envelopes items={person.envelopes} />
           <p>{person.fix}</p>
         </li>
 
         <li className="who__beat who__beat--tools">
-          <span className="who__step">What does it</span>
           <ul>
             {person.tools.map((tool) => (
               <li key={tool}>{tool}</li>

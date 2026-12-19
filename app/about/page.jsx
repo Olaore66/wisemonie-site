@@ -32,7 +32,7 @@ export default function AboutPage() {
       </section>
 
       <section className="ab-why">
-        <h2>Nothing in a regular bank account holds the plan. So we built something that does.</h2>
+        <h2>So we built something that holds the plan.</h2>
         <p>
           It was never about discipline. Wisemonie gives every naira a purpose before it&apos;s
           spent: its own envelope, the time it opens, and rules you set.

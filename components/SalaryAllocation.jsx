@@ -1,22 +1,23 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import { SHARE, SIZES, naira, short } from "@/components/moneySizes";
 
-// The site's worked example: a ₦200,000 salary. Release notes come from the
-// FAQ (rent hard-locked to the 30th) and the example week.
+// One plan at three sizes of money. The shares never change, only the amounts.
+// It moves through the sizes by itself until someone picks one.
 const envelopes = [
-  { key: "rent", label: "Rent", amount: 80000, pct: 40, note: "Locked till the 30th", locked: true },
-  { key: "tithe", label: "Tithe", amount: 20000, pct: 10, note: "Opens Sun 8:00am", locked: true },
-  { key: "family", label: "Family", amount: 20000, pct: 10, note: "Opens Sat 9:00am", locked: true },
-  { key: "debt", label: "Debt", amount: 20000, pct: 10, note: "Locked", locked: true },
-  { key: "left", label: "Left to live", amount: 60000, pct: 30, note: "Yours to spend", locked: false }
+  { key: "rent", label: "Rent", share: SHARE.rent, pct: 40, note: "Locked till the 30th", locked: true },
+  { key: "tithe", label: "Tithe", share: SHARE.tithe, pct: 10, note: "Opens Sun 8:00am", locked: true },
+  { key: "family", label: "Family", share: SHARE.family, pct: 10, note: "Opens Sat 9:00am", locked: true },
+  { key: "debt", label: "Debt", share: SHARE.debt, pct: 10, note: "Locked", locked: true },
+  { key: "left", label: "Left to live", share: SHARE.left, pct: 30, note: "Yours to spend", locked: false }
 ];
 
 const EASE = [0.22, 1, 0.36, 1];
 const SPRING = { type: "spring", stiffness: 300, damping: 24 };
 
-const short = (n) => `₦${Math.round(n / 1000)}K`;
+const TAKEN = 1 - SHARE.left;
 
 function EnvelopeArt({ item, index, play, reduce }) {
   // How far the banknotes stick out of the envelope: rent (the biggest share)
@@ -48,7 +49,7 @@ function EnvelopeArt({ item, index, play, reduce }) {
       {/* front pocket */}
       <path d="M8 58 L60 90 L112 58 V113 a7 7 0 0 1 -7 7 H15 a7 7 0 0 1 -7 -7 Z" className="pour__front" />
 
-      {/* one note drops in as the salary arrives */}
+      {/* one note drops in as the money arrives */}
       <motion.g
         initial={reduce ? false : { y: -60, opacity: 0, rotate: -10 }}
         animate={play ? { y: 30, opacity: [0, 1, 1, 0], rotate: 0 } : undefined}
@@ -89,13 +90,40 @@ export default function SalaryAllocation() {
   const reduce = useReducedMotion();
   const seen = useInView(ref, { once: true, margin: "0px 0px -20% 0px" });
   const play = Boolean(reduce) || seen;
+  const visible = useInView(ref, { amount: 0.4 });
+  const [size, setSize] = useState(0);
+  const [picked, setPicked] = useState(false);
+  const money = SIZES[size];
+
+  useEffect(() => {
+    if (reduce || picked || !visible) return undefined;
+    // The first size stays longer, so the envelopes finish filling.
+    const next = setTimeout(() => setSize((index) => (index + 1) % SIZES.length), size === 0 ? 5200 : 3600);
+    return () => clearTimeout(next);
+  }, [reduce, picked, visible, size]);
 
   return (
     <figure
       ref={ref}
       className="pour"
-      aria-label="When ₦200,000 comes in, ₦140,000 is already committed to rent, tithe, family and debt, leaving ₦60,000 to actually live on."
+      aria-label="Whatever comes in, rent, tithe, family and debt each get their own envelope. The last envelope, 30%, is yours to spend."
     >
+      <div className="pour__sizes" role="group" aria-label="See the plan with a different amount">
+        {SIZES.map((amount, index) => (
+          <button
+            key={amount}
+            type="button"
+            aria-pressed={index === size}
+            onClick={() => {
+              setPicked(true);
+              setSize(index);
+            }}
+          >
+            {short(amount)}
+          </button>
+        ))}
+      </div>
+
       <motion.div
         className="pour__salary"
         initial={reduce ? false : { y: -14, opacity: 0 }}
@@ -106,7 +134,7 @@ export default function SalaryAllocation() {
         <span className="pour__salary-icon">₦</span>
         <span>
           <small>Money in</small>
-          <strong>₦200,000</strong>
+          <strong key={money} className="pour__swap">{naira(money)}</strong>
         </span>
       </motion.div>
 
@@ -115,7 +143,7 @@ export default function SalaryAllocation() {
           <li key={item.key} className={`pour__item pour__item--${item.key}`}>
             <EnvelopeArt item={item} index={index} play={play} reduce={reduce} />
             <span className="pour__label">{item.label}</span>
-            <span className="pour__amount">{short(item.amount)}</span>
+            <span key={money} className="pour__amount pour__swap">{short(item.share * money)}</span>
             <span className="pour__note-text">{item.note}</span>
           </li>
         ))}
@@ -128,9 +156,9 @@ export default function SalaryAllocation() {
         transition={reduce ? { duration: 0 } : { duration: 0.6, ease: EASE, delay: 2.4 }}
         aria-hidden="true"
       >
-        <span>Already taken</span>
-        <strong>₦140,000</strong>
-        <span className="pour__sum-free">Free to spend <strong>₦60,000</strong></span>
+        <span>Kept for them</span>
+        <strong>{naira(TAKEN * money)}</strong>
+        <span className="pour__sum-free">Really yours <strong>{naira(SHARE.left * money)}</strong></span>
       </motion.p>
     </figure>
   );

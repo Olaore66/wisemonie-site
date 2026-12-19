@@ -1,9 +1,10 @@
 import Link from "next/link";
 import BlowUpLine from "@/components/BlowUpLine";
+import MoneyCalls from "@/components/MoneyCalls";
 import MonthDrain from "@/components/MonthDrain";
 import Envelope from "@/components/Envelope";
 import FeatureScenes from "@/components/FeatureScenes";
-import { ClockFace, CountUp, FloatingCards, OpeningEnvelope } from "@/components/MotionBits";
+import { ClockFace, FloatingCards, OpeningEnvelope } from "@/components/MotionBits";
 import { PushCard } from "@/components/PushNotification";
 import Photo from "@/components/Photo";
 import InflowStage from "@/components/InflowStage";
@@ -70,18 +71,15 @@ export default function HomePage() {
       <Rise className="split" id="split">
         <div className="split__inner">
           <div className="split__copy">
-            <h2>
-              <CountUp to={140000} /> is already taken.
-            </h2>
-            <p>₦200,000 comes in. You already know where most of it is going. Your balance doesn&apos;t.</p>
+            <h2>Money comes in. Everybody is waiting for it.</h2>
           </div>
-          <SalaryAllocation />
+          <MoneyCalls />
         </div>
       </Rise>
 
       <Rise className="drain-sec" id="month">
         <div className="drain-sec__inner">
-          <h2>The number never says no.</h2>
+          <h2>Day 18. The balance still looks fine.</h2>
           <MonthDrain />
         </div>
       </Rise>
@@ -100,10 +98,20 @@ export default function HomePage() {
         </div>
       </Rise>
 
+      <Rise className="split split--fix" id="envelopes">
+        <div className="split__inner">
+          <div className="split__copy">
+            <h2>Give each one its own envelope.</h2>
+            <p>Small money or big money, what&apos;s left is really yours.</p>
+          </div>
+          <SalaryAllocation />
+        </div>
+      </Rise>
+
       <Rise className="clock" id="week">
         <div className="clock__inner">
           <div className="clock__head">
-            <h2>It opens on a clock.</h2>
+            <h2>Each envelope opens on its day.</h2>
             <Photo
               className="photo--clock"
               src="/images/brand/photo-morning-commute.webp"
@@ -130,7 +138,7 @@ export default function HomePage() {
             ))}
           </ol>
           <p className="clock__total">
-            The week comes to {weekCalendar.summary.weeklyTotal}. Rent and debt stay locked.
+            This is one person&apos;s week. Yours can be any amount. Rent and debt stay locked.
           </p>
           <Link className="mid-link" href="/how-it-works">
             Watch the whole week open
@@ -155,9 +163,9 @@ export default function HomePage() {
         <div className="band__inner">
           <div className="band__head">
             <div>
-              <h2>Features that keep your plan and your spending aligned.</h2>
+              <h2>What helps you stick to the plan.</h2>
               <p>
-                Envelopes, release schedules, spending rules, and real-time visibility. Everything you need to spend from your plan, not past it.
+                Locks, opening times and your own rules. You set them, Wisemonie keeps them.
               </p>
               <Link className="band__more" href="/features">
                 See every feature
@@ -197,9 +205,9 @@ export default function HomePage() {
       <Rise className="close" id="download">
         <div className="close__inner close__inner--photo">
           <div className="close__copy">
-            <h2>Rubies holds the money.</h2>
+            <h2>Your money stays with a licensed bank.</h2>
             <p>
-              Funds sit with Rubies Microfinance Bank under CBN regulation. Wisemonie is the plan.
+              Rubies Microfinance Bank holds it, regulated by the CBN. Wisemonie holds the plan.
             </p>
             <StoreButtons layout="row" placement="closing" qr />
           </div>

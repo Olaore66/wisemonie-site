@@ -26,7 +26,7 @@ export default function FaqPage() {
         }}
       />
       <section className="fq-hero">
-        <h1>You have questions before you trust an app with your money. Good.</h1>
+        <h1>Ask everything before you start.</h1>
         <p>Here are the ones people ask most, in the order they usually ask them.</p>
       </section>
 

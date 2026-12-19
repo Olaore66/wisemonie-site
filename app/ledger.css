@@ -6593,19 +6593,6 @@ main.page-how {
   background: var(--lime);
 }
 
-.who__step {
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--teal);
-}
-
-.who__beat--alert .who__step {
-  color: #ff8a78;
-}
-
 .who__alert {
   display: grid;
   gap: 0.2rem;
@@ -8097,4 +8084,272 @@ main.page-how {
 
 .flow-pin.is-pinned > .flow {
   margin-top: 0;
+}
+
+/* One plan, any size of money */
+.pour__sizes {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.pour__sizes button {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pour__sizes button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.pour__sizes button:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pour__swap {
+    animation: pour-swap 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes pour-swap {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* Bigger amounts stay on one line, so the scenes keep their height */
+.mix__alert {
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.stay__rent {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .mix__alert,
+  .stay__rent {
+    padding-inline: 0.75rem;
+    font-size: 0.92rem;
+  }
+
+  .mix__alert strong {
+    font-size: 1.05rem;
+  }
+}
+
+/* Home opening: money lands, then the messages come */
+.home .split__inner {
+  align-items: center;
+}
+
+.split--fix {
+  padding-bottom: 5rem;
+}
+
+.calls {
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: 1.25rem;
+  border-radius: 28px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.calls__in {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.calls__in strong {
+  margin-left: auto;
+  color: #14803a;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.calls__coin,
+.calls__face {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+}
+
+.calls__coin {
+  background: var(--lime);
+  font-weight: 700;
+}
+
+.calls__face svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.calls__list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.calls__msg {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  opacity: 0;
+  transform: translateX(-18px);
+}
+
+.calls__msg.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.calls__bubble {
+  justify-self: start;
+  padding: 0.55rem 0.85rem;
+  border-radius: 4px 16px 16px 16px;
+  background: #173c37;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+.calls__bubble b {
+  display: block;
+  font-size: 0.85rem;
+  color: #b9cec8;
+}
+
+.calls__take {
+  color: #ff9a86;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.calls__msg--rent .calls__face,
+.calls__part--rent.is-on { background: #2b9db8; color: #06221f; }
+.calls__msg--family .calls__face,
+.calls__part--family.is-on { background: #68e570; color: #06221f; }
+.calls__msg--debt .calls__face,
+.calls__part--debt.is-on { background: #ff8a78; color: #06221f; }
+.calls__msg--tithe .calls__face,
+.calls__part--tithe.is-on { background: #ffc62e; color: #06221f; }
+
+.calls__bar {
+  display: flex;
+  gap: 3px;
+  height: 1.1rem;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.calls__part {
+  flex: 1 1 0;
+  background: var(--lime);
+}
+
+.calls__end {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  margin: 1rem 0 0;
+}
+
+.calls__end dt {
+  color: #b9cec8;
+  font-size: 0.95rem;
+}
+
+.calls__end dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.calls__yours {
+  text-align: right;
+  opacity: 0;
+}
+
+.calls__yours.is-on {
+  opacity: 1;
+}
+
+.calls__yours dd {
+  color: var(--lime);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .calls__msg,
+  .calls__yours {
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .calls__part {
+    transition: background 0.35s ease;
+  }
+}
+
+@media (max-width: 480px) {
+  .calls {
+    padding: 0.9rem;
+    border-radius: 22px;
+  }
+
+  .calls__msg {
+    gap: 0.45rem;
+  }
+
+  .calls__face {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .calls__end dd {
+    font-size: 1.45rem;
+  }
+}
+
+.calls__in > span,
+.calls__in strong {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .calls__in {
+    padding: 0.65rem 0.8rem;
+  }
+
+  .calls__in strong {
+    font-size: 1.3rem;
+  }
+
+  .home .split__inner {
+    gap: 1.6rem;
+  }
 }

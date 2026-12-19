@@ -39,8 +39,8 @@ export default function TrustPage() {
     <main className="page-shell page-shell--wide page-tr">
       <section className="feat__hero">
         <div>
-          <h1>Before you put money in any app, you ask: who is holding it?</h1>
-          <p>Fair question. Here is the straight answer.</p>
+          <h1>Who is holding my money?</h1>
+          <p>The first thing to ask any money app. Here is the straight answer.</p>
         </div>
         <Photo
           className="photo--who"
@@ -53,14 +53,14 @@ export default function TrustPage() {
 
       <section className="tr-sec tr-sec--stay">
         <div className="tr-sec__copy">
-          <h2>So the money stays where it always was. In one balance.</h2>
+          <h2>Until you know, it all stays in one balance.</h2>
         </div>
         <TrustStay />
       </section>
 
       <section className="tr-sec">
         <div className="tr-sec__copy">
-          <h2>The bank holds the money. Wisemonie holds the plan. You hold the say.</h2>
+          <h2>The bank keeps the money. Wisemonie keeps the plan. You decide.</h2>
         </div>
         <TrustLayers />
       </section>

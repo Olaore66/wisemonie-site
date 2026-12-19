@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
+import { SHARE, naira, useMonthLoop } from "@/components/moneySizes";
 
-// One month of the site's ₦200,000 spent from a single balance. Family (Sat),
-// tithe (Sun) and debt (15th) leave as planned; everyday spending runs a little
-// over its ₦60,000 without anything saying so. The balance only ever looks
-// fine, until rent is due on the 30th. Nothing here names the problem: the
-// visitor watches the line slip under the rent mark and sees the gap.
-const START = 200000;
-const RENT = 80000;
-const EVERYDAY = 79000;
+// One month spent from a single balance, as shares of whatever came in.
+// Family (Sat), tithe (Sun) and debt (15th) leave as planned; everyday
+// spending runs a little over its share without anything saying so. The balance
+// only ever looks fine, until rent is due on the 30th. Each time it plays, the
+// money is a different size and the line falls the same way.
+const START = 1;
+const RENT = SHARE.rent;
+const EVERYDAY = 0.395;
 const PATTERN = [0.8, 1.3, 0.9, 1.1, 0.7, 1.4, 0.8];
 const weight = Array.from({ length: 30 }, (_, i) => PATTERN[i % 7]);
 const unit = EVERYDAY / weight.reduce((sum, w) => sum + w, 0);
@@ -18,9 +19,9 @@ const unit = EVERYDAY / weight.reduce((sum, w) => sum + w, 0);
 const balances = [START];
 for (let day = 1; day <= 30; day += 1) {
   let out = weight[day - 1] * unit;
-  if (day % 7 === 6) out += 5000; // Saturday: family
-  if (day % 7 === 0) out += 5000; // Sunday: tithe
-  if (day === 15) out += 20000; // debt
+  if (day % 7 === 6) out += 0.025; // Saturday: family
+  if (day % 7 === 0) out += 0.025; // Sunday: tithe
+  if (day === 15) out += SHARE.debt; // debt
   balances.push(balances[day - 1] - out);
 }
 
@@ -29,11 +30,10 @@ const HOLD = 4200;
 const W = 300;
 const H = 150;
 const x = (day) => (day / 30) * W;
-// The axis starts at ₦40,000 so the last-day gap is big enough to see.
-const FLOOR = 40000;
+// The axis starts at a fifth of the money so the last-day gap is big enough to see.
+const FLOOR = 0.2;
 const y = (amount) => H - ((amount - FLOOR) / (START - FLOOR)) * 136;
 const pct = (value, of) => `${(value / of) * 100}%`;
-const naira = (amount) => `₦${(Math.round(amount / 100) * 100).toLocaleString("en-NG")}`;
 
 function at(day) {
   const whole = Math.floor(day);
@@ -52,21 +52,7 @@ export default function MonthDrain() {
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const seen = useInView(ref, { amount: 0.5 });
-  const [day, setDay] = useState(30);
-
-  useEffect(() => {
-    if (reduce || !seen) return undefined;
-    let frame;
-    let start;
-    const tick = (now) => {
-      start ??= now;
-      const t = (now - start) % (RUN + HOLD);
-      setDay(Math.min(30, (t / RUN) * 30));
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [seen, reduce]);
+  const { day, money } = useMonthLoop({ playing: seen && !reduce, run: RUN, hold: HOLD });
 
   const now = at(day);
   const path = line(day);
@@ -77,13 +63,13 @@ export default function MonthDrain() {
     <figure
       className={`drain${end ? " is-end" : ""}`}
       ref={ref}
-      aria-label={`A month spent from one ₦200,000 balance. On day 18 it still shows ${naira(day18)}. On day 30, when rent of ₦80,000 is due, it shows ${naira(balances[30])}.`}
+      aria-label="A month spent from one balance, shown for small, middle and big money. On day 18 it still looks fine. On day 30, when rent is due, it has less than the rent, whatever the amount."
     >
       <div className="drain__read" aria-hidden="true">
         <span className="drain__day">Day {Math.max(1, Math.ceil(day))}</span>
         <span className="drain__bal">
           <small>Balance</small>
-          {naira(now)}
+          {naira(now * money)}
         </span>
       </div>
 
@@ -102,14 +88,14 @@ export default function MonthDrain() {
         </svg>
 
         <span className="drain__rent-label" style={{ top: pct(y(RENT), H) }}>
-          Rent <strong>₦80,000</strong> due on the 30th
+          Rent <strong>{naira(RENT * money)}</strong> due on the 30th
         </span>
 
         <span
           className={`drain__note${day >= 18 ? " is-on" : ""}`}
           style={{ left: pct(x(18), W), top: pct(y(day18), H) }}
         >
-          Day 18: {naira(day18)}
+          Day 18: {naira(day18 * money)}
         </span>
 
         <span className="drain__dot" style={{ left: pct(x(day), W), top: pct(y(now), H) }} />
