@@ -44,6 +44,7 @@ export default function AdminDashboard() {
   const [error, setError] = useState("");
   const [retrying, setRetrying] = useState(null);
   const [notice, setNotice] = useState("");
+  const [purchases, setPurchases] = useState(null);
 
   const load = useCallback(async () => {
     try {
@@ -51,6 +52,12 @@ export default function AdminDashboard() {
       setError("");
     } catch (err) {
       if (!guard(err)) setError(err.message);
+    }
+    // On its own, so the payment reviews still show if this one fails.
+    try {
+      setPurchases((await adminApi("admin/payeelord/unclear")).length);
+    } catch (err) {
+      if (!guard(err)) setPurchases(null);
     }
   }, [guard]);
 
@@ -98,6 +105,7 @@ export default function AdminDashboard() {
             <Tile label="Tell Rubies" count={counts.informRubies} tone="danger" href="#tell-rubies" />
             <Tile label="Decide now" count={counts.reviewNow} tone="warn" href="#decide" />
             <Tile label="Waiting on customer" count={counts.waitingOnCustomer} tone="info" href="#waiting" />
+            <Tile label="Airtime & data to check" count={purchases} tone="warn" href="/admin/purchases" />
             <Tile label="Wallets to fix" count={counts.walletsToFix} tone="warn" href="#wallets" />
             <Tile label="Frozen wallets" count={counts.frozenWallets} tone="info" href="#frozen" />
           </div>

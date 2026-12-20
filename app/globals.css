@@ -4412,6 +4412,7 @@ body:has(.ba-root) .scroll-progress-bar { display: none; }
 .ad-nav { display: flex; gap: 4px; flex: 1; }
 .ad-nav a {
   padding: 7px 12px; border-radius: 8px; color: #444; text-decoration: none; font-size: .9rem; font-weight: 600;
+  white-space: nowrap;
 }
 .ad-nav a:hover { background: #f0f4f6; }
 .ad-nav a.is-active { background: #e6f6f4; color: #02A399; }
@@ -4433,7 +4434,7 @@ body:has(.ba-root) .scroll-progress-bar { display: none; }
 .ad-link { margin-top: 10px; width: 100%; }
 .ad-back { display: inline-block; margin-bottom: 14px; color: #02A399; font-weight: 600; text-decoration: none; }
 
-.ad-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
+.ad-tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 20px; }
 .ad-tile {
   display: flex; flex-direction: column; gap: 2px; padding: 16px; border-radius: 14px; text-decoration: none;
   background: #fff; border: 1px solid #e6eaee; color: #111; transition: transform .15s ease, box-shadow .15s ease;
@@ -4658,6 +4659,23 @@ main.ad-main { overflow-x: clip; }
   background: #f7f9fb; border-radius: 8px; font: 12px/1.45 ui-monospace, Consolas, monospace; color: #8a1c1c;
 }
 .ba-boot pre.ba-boot__ua { color: #6b7280; }
+
+/* ── Admin: unclear airtime and data purchases ─────────────────────────── */
+.pu-list { display: grid; gap: 14px; max-width: 760px; }
+.pu-list .ad-card { margin: 0; }
+.pu-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.pu-top h2 { font-size: 1.1rem; font-weight: 800; text-transform: none; letter-spacing: 0; color: #111; margin: 0; }
+.pu-raw { margin: 12px 0 0; font-size: .85rem; }
+.pu-raw summary { cursor: pointer; color: #02A399; font-weight: 600; padding: 6px 0; }
+.pu-buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.pu-check { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; font-size: .9rem; color: #222; cursor: pointer; }
+.pu-check input { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 1px 0 0; flex: none; box-shadow: none; accent-color: #02A399; }
+.pu-check input:focus-visible { outline: 2px solid #02A399; outline-offset: 2px; }
+.pu-copy { border: 0; background: none; padding: 0 0 0 8px; font: inherit; font-size: .8rem; font-weight: 600; color: #02A399; cursor: pointer; }
+.pu-copy:focus-visible { outline: 2px solid #02A399; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .pu-buttons .ba-btn { flex: 1; justify-content: center; }
+}
 
 /* ── Admin: cancel a budget ────────────────────────────────────────────── */
 .bg-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
