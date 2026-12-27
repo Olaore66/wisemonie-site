@@ -30,6 +30,10 @@ export default function ReconciliationPage() {
   const [diagnosticUserId, setDiagnosticUserId] = useState("");
   const [diagnostic, setDiagnostic] = useState(null);
   const [diagnosticBusy, setDiagnosticBusy] = useState(false);
+  const [blockers, setBlockers] = useState(null);
+  const [blockerError, setBlockerError] = useState("");
+  const [blockersBusy, setBlockersBusy] = useState(false);
+  const [recheckCursor, setRecheckCursor] = useState(0);
   const [offset, setOffset] = useState(0);
   const [auditSummary, setAuditSummary] = useState(null);
   const [walletAudit, setWalletAudit] = useState(null);
@@ -78,16 +82,32 @@ export default function ReconciliationPage() {
     }
   }
 
-  async function inspectRepair() {
-    const userId = diagnosticUserId.trim();
+  async function loadBlockers(userId, afterEventId = 0, append = false) {
+    setBlockersBusy(true);
+    try {
+      const page = await adminApi(`admin/rubies/discovery/repair-blockers/${userId}?afterEventId=${afterEventId}&limit=100`);
+      setBlockers((previous) => ({ ...page, items: append && previous?.userId === page.userId
+        ? [...previous.items, ...page.items.filter((item) => !previous.items.some((old) => old.eventId === item.eventId))] : page.items }));
+      setBlockerError("");
+    } catch (err) {
+      if (!guard(err)) setBlockerError(`Could not load blocking events: ${err.message}`);
+    } finally { setBlockersBusy(false); }
+  }
+
+  async function inspectRepair(requestedUserId = diagnosticUserId.trim()) {
+    const userId = requestedUserId;
     if (!/^\d+$/.test(userId)) {
       setNotice("Enter a numeric user ID first.");
       return;
     }
     setDiagnosticBusy(true);
+    setDiagnostic(null); setBlockers(null); setBlockerError(""); setRecheckCursor(0);
     setNotice("");
     try {
-      setDiagnostic(await adminApi(`admin/rubies/discovery/repair-status/${userId}`));
+      await Promise.all([
+        adminApi(`admin/rubies/discovery/repair-status/${userId}`).then(setDiagnostic),
+        loadBlockers(userId),
+      ]);
     } catch (err) {
       if (!guard(err)) setNotice(`Could not load repair status: ${err.message}`);
     } finally {
@@ -103,10 +123,25 @@ export default function ReconciliationPage() {
       const result = await adminApi(`admin/rubies/discovery/repair/${userId}`, { method: "POST" });
       setDiagnostic(result.diagnostics || result);
       setNotice(`Repair check completed: ${result.result || "—"}.`);
-      await load();
+      await Promise.all([load(), loadBlockers(userId)]);
     } catch (err) {
       if (!guard(err)) setNotice(`Could not repair user: ${err.message}`);
     } finally { setDiagnosticBusy(false); }
+  }
+
+  async function recheckBlockers() {
+    const userId = diagnosticUserId.trim();
+    if (!/^\d+$/.test(userId)) return;
+    setBlockersBusy(true); setNotice("");
+    try {
+      const result = await adminApi(`admin/rubies/discovery/repair-blockers/${userId}/recheck?afterEventId=${recheckCursor}&limit=100`, { method: "POST" });
+      setRecheckCursor(result.hasMore ? result.nextAfterEventId : 0);
+      const findings = Object.entries(result.findings || {}).map(([key, count]) => `${count} ${key}`).join(" · ");
+      setNotice(`Rechecked ${result.inspected} stored events${findings ? ` · ${findings}` : ""}. Duplicate aliases retained for review: ${result.skippedAliases}. Failed events: ${result.failedEventIds?.length || 0}. Customer balances were not changed.${result.hasMore ? " Continue to recheck the next page." : " Recheck pass complete."}`);
+      await Promise.all([load(), loadBlockers(userId)]);
+    } catch (err) {
+      if (!guard(err)) setBlockerError(`Could not recheck event references: ${err.message}`);
+    } finally { setBlockersBusy(false); }
   }
 
   const mismatchCount = useMemo(() => (rows || []).filter((r) => r.status === "AMOUNT_MISMATCH").length, [rows]);
@@ -130,16 +165,17 @@ export default function ReconciliationPage() {
         <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("page", "Transaction discovery")}>{busy === "page" ? "Discovering..." : "Discover transactions"}</button>
         <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("wallet-page", "Wallet inventory refresh")}>{busy === "wallet-page" ? "Refreshing..." : "Refresh Rubies wallets"}</button>
         <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("internal-page", "Internal operation scan")}>{busy === "internal-page" ? "Scanning..." : "Scan internal operations"}</button>
-        <button type="button" className="ba-btn ba-btn--sm" onClick={() => { setStatus("AMOUNT_MISMATCH"); setWalletAuditStatus("AMOUNT_MISMATCH"); }}>Load all mismatches</button>
+        <button type="button" className="ba-btn ba-btn--sm" onClick={() => { if (status === "AMOUNT_MISMATCH" && walletAuditStatus === "AMOUNT_MISMATCH") load(); else { setStatus("AMOUNT_MISMATCH"); setWalletAuditStatus("AMOUNT_MISMATCH"); } }}>Load all mismatches</button>
       </div>
 
       <div className="ad-toolbar" style={{ marginTop: 12 }}>
         <label className="ad-muted" htmlFor="repair-user-id">Repair diagnostics</label>
         <input id="repair-user-id" inputMode="numeric" value={diagnosticUserId}
-          onChange={(e) => setDiagnosticUserId(e.target.value)} placeholder="User ID (e.g. 252)" />
-        <button type="button" className="ba-btn ba-btn--sm" disabled={diagnosticBusy}
-          onClick={inspectRepair}>{diagnosticBusy ? "Checking..." : "Check repair status"}</button>
-        <button type="button" className="ba-btn ba-btn--sm" disabled={diagnosticBusy || !/^\d+$/.test(diagnosticUserId.trim())}
+          disabled={diagnosticBusy || blockersBusy}
+          onChange={(e) => { setDiagnosticUserId(e.target.value); setDiagnostic(null); setBlockers(null); setBlockerError(""); setRecheckCursor(0); }} placeholder="User ID (e.g. 252)" />
+        <button type="button" className="ba-btn ba-btn--sm" disabled={diagnosticBusy || blockersBusy}
+          onClick={() => inspectRepair()}>{diagnosticBusy ? "Checking..." : "Check repair status"}</button>
+        <button type="button" className="ba-btn ba-btn--sm" disabled={diagnosticBusy || blockersBusy || !/^\d+$/.test(diagnosticUserId.trim())}
           onClick={repairUser}>Repair this user</button>
       </div>
       {diagnostic && <section className="ad-card" style={{ marginTop: 12 }}>
@@ -149,13 +185,32 @@ export default function ReconciliationPage() {
         <pre style={{ whiteSpace: "pre-wrap", overflowX: "auto", marginTop: 12 }}>{JSON.stringify(diagnostic, null, 2)}</pre>
       </section>}
 
+      {blockerError && <div className="ba-error">{blockerError}</div>}
+      {blockers && <section className="ad-card" style={{ marginTop: 12 }}>
+        <h2>User {blockers.userId}: events blocking repair</h2>
+        <p className="ad-hint">{blockers.total} unresolved provider events. This count is evidence awaiting resolution, not extra money. Rechecking compares stored references with local operations. Conflicts and duplicate aliases remain visible until resolved.</p>
+        <div className="ad-toolbar"><button type="button" className="ba-btn ba-btn--sm" disabled={blockersBusy || diagnosticBusy} onClick={recheckBlockers}>{blockersBusy ? "Checking evidence..." : recheckCursor ? "Recheck next 100 events" : "Recheck event references"}</button></div>
+        {blockers.summary.map((group) => <p key={`${group.reason}:${group.processingStatus}`}><strong>{group.count}</strong> · {group.reason} · {group.processingStatus}</p>)}
+        {!blockers.items.length ? <p className="ad-empty">No blocking provider events. The repair status may still show another safety condition.</p> : <div className="ba-table-wrap"><table className="ba-table ad-table">
+          <thead><tr><th>Event / reference</th><th>Amount</th><th>State / reason</th><th>Evidence</th><th>Open case details</th></tr></thead>
+          <tbody>{blockers.items.map((event) => <tr key={event.eventId}>
+            <td>Event #{event.eventId}<span className="ad-sub">{event.providerReference || "Reference missing"}</span><span className="ad-sub">Statement row: {event.statementRowId || "missing"} · {when(event.effectiveAt)}</span></td>
+            <td>{event.direction} {amount(event.amount)}</td>
+            <td><Badge tone="warn">{event.processingStatus}</Badge><span className="ad-sub">{event.reason}</span><span className="ad-sub">Provider status: {event.providerStatus || "missing"}</span>{event.canonicalEventId && <span className="ad-sub">Duplicate of event #{event.canonicalEventId}</span>}</td>
+            <td>{event.observationCount} observations · {event.conflictCount} conflicts<span className="ad-sub">{event.sources || "No observation sources"}</span><span className="ad-sub">Last observed {when(event.lastObservedAt)}</span></td>
+            <td style={{ whiteSpace: "pre-wrap" }}>{event.caseDetails || "Blocked by the event state; no open case detail recorded."}</td>
+          </tr>)}</tbody>
+        </table></div>}
+        {blockers.hasMore && <button type="button" className="ba-btn ba-btn--sm" disabled={blockersBusy || diagnosticBusy} onClick={() => loadBlockers(String(blockers.userId), blockers.nextAfterEventId, true)}>Load next 100 blocking events</button>}
+      </section>}
+
       {notice && <div className="ad-info">{notice}</div>}
       {error && <div className="ba-error">{error}</div>}
       {auditSummary && <div className="ad-info">Inventory audit {auditSummary.fresh ? "fresh" : auditSummary.complete ? "stale" : "not completed"}{auditSummary.complete ? ` · last completed ${when(auditSummary.inventoryScan?.lastFullScanAt)}` : ""}. Coverage: {auditSummary.coverage?.local_wallets ?? 0} local wallets · {auditSummary.coverage?.mapped ?? 0} mapped · {auditSummary.coverage?.matched ?? 0} matched · {auditSummary.coverage?.mismatched ?? 0} amount mismatches · {auditSummary.coverage?.skipped_or_unmapped ?? 0} unmapped · {auditSummary.coverage?.pending_wallets ?? 0} pending/held · {auditSummary.coverage?.suspense_wallets ?? 0} suspense review · {auditSummary.coverage?.stale_wallets ?? 0} stale snapshots.</div>}
       {rows && <div className="ad-info">Showing {rows.length} reconciliation cases{mismatchCount ? ` · ${mismatchCount} amount mismatch case${mismatchCount === 1 ? "" : "s"}` : ""}. Use the account audit below for every wallet, including pending and manual-review differences.</div>}
 
       {!rows && !error && <Loading />}
-      {rows && !rows.length && <p className="ad-empty">No reconciliation cases match this filter.</p>}
+      {rows && !rows.length && <p className="ad-empty">No reconciliation cases match this case-status filter. Wallet differences remain visible in the full account audit, including accounts under manual review.</p>}
       {rows && rows.length > 0 && (
         <div className="ba-table-wrap">
           <table className="ba-table ad-table">
@@ -187,7 +242,7 @@ export default function ReconciliationPage() {
         <div className="ba-table-wrap"><table className="ba-table ad-table">
           <thead><tr><th>User</th><th>Audit status</th><th>Repair safety</th><th>Rubies account</th><th className="num">Rubies available</th><th className="num">Rubies ledger</th><th className="num">WiseMonie total</th><th className="num">Difference</th><th>Pending / suspense</th><th>Observed</th></tr></thead>
           <tbody>{walletAudit.items.map((row) => <tr key={row.walletId}>
-            <td>{row.userName || "Name unavailable"}<span className="ad-sub">ID {row.userId} · {row.userEmail || "Email unavailable"}</span></td>
+            <td>{row.userName || "Name unavailable"}<span className="ad-sub">ID {row.userId} · {row.userEmail || "Email unavailable"}</span><button type="button" className="ba-btn ba-btn--sm" disabled={diagnosticBusy || blockersBusy} onClick={() => { setDiagnosticUserId(String(row.userId)); inspectRepair(String(row.userId)); }}>Inspect blockers</button></td>
             <td><Badge tone={row.auditStatus === "MATCHED" ? "ok" : row.auditStatus === "AMOUNT_MISMATCH" ? "danger" : "warn"}>{row.auditStatus}</Badge></td>
             <td><Badge tone={row.safetyStatus === "NO_REPAIR_NEEDED" ? "ok" : row.safetyStatus === "FRESH_PROVIDER_CHECK_REQUIRED" ? "warn" : "plain"}>{row.safetyStatus}</Badge></td>
             <td>{row.accountNumber || "—"}<span className="ad-sub">{row.mappingStatus || "NO INVENTORY MAPPING"}</span></td>
