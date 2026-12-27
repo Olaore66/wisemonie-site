@@ -6,6 +6,7 @@ import { AdminShell, Badge, Loading } from "@/components/admin/AdminShell";
 
 const REFRESH_MS = 60000;
 const STATUSES = ["", "AMOUNT_MISMATCH", "PENDING", "MANUAL_REVIEW", "MATCHED"];
+const AUDIT_STATUSES = ["", "AMOUNT_MISMATCH", "MATCHED", "UNMAPPED", "DUPLICATE_INVENTORY_MAPPING", "ACCOUNT_MAPPING_MISMATCH", "CURRENCY_MAPPING_MISMATCH", "BALANCE_UNAVAILABLE", "PROVIDER_BALANCE_DISAGREEMENT"];
 
 function tone(status) {
   if (status === "MATCHED") return "ok";
@@ -31,24 +32,29 @@ export default function ReconciliationPage() {
   const [diagnosticBusy, setDiagnosticBusy] = useState(false);
   const [offset, setOffset] = useState(0);
   const [auditSummary, setAuditSummary] = useState(null);
+  const [walletAudit, setWalletAudit] = useState(null);
+  const [walletAuditStatus, setWalletAuditStatus] = useState("");
 
-  const load = useCallback(async (requestedStatus = status, requestedOffset = 0) => {
+  const load = useCallback(async (requestedStatus = status, requestedOffset = 0, requestedAuditStatus = walletAuditStatus) => {
     try {
       const query = `${requestedStatus ? `?status=${encodeURIComponent(requestedStatus)}&` : "?"}limit=200&offset=${requestedOffset}`;
-      const [cases, wallets, summary] = await Promise.all([
+      const auditQuery = `${requestedAuditStatus ? `?status=${encodeURIComponent(requestedAuditStatus)}&` : "?"}limit=200&offset=0`;
+      const [cases, wallets, summary, audit] = await Promise.all([
         adminApi(`admin/rubies/discovery/matches${query}`),
         adminApi("admin/rubies/discovery/wallets?limit=200"),
         adminApi("admin/rubies/discovery/audit-summary"),
+        adminApi(`admin/rubies/discovery/wallet-audit${auditQuery}`),
       ]);
       setRows(cases);
       setInventory(wallets);
       setAuditSummary(summary);
+      setWalletAudit(audit);
       setOffset(requestedOffset);
       setError("");
     } catch (err) {
       if (!guard(err)) setError(err.message);
     }
-  }, [guard, status]);
+  }, [guard, status, walletAuditStatus]);
 
   useEffect(() => {
     if (!session) return undefined;
@@ -113,7 +119,7 @@ export default function ReconciliationPage() {
           <h1>Rubies reconciliation</h1>
           <p className="ad-muted">Provider-ledger evidence versus WiseMonie liabilities. Mismatches are repaired by the backend worker only after a fresh Rubies balance check and pending-operation safety checks.</p>
         </div>
-        <button type="button" className="ba-btn ba-btn--sm" onClick={load}>Refresh</button>
+        <button type="button" className="ba-btn ba-btn--sm" onClick={() => load()}>Refresh</button>
       </div>
 
       <div className="ad-toolbar">
@@ -124,7 +130,7 @@ export default function ReconciliationPage() {
         <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("page", "Transaction discovery")}>{busy === "page" ? "Discovering..." : "Discover transactions"}</button>
         <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("wallet-page", "Wallet inventory refresh")}>{busy === "wallet-page" ? "Refreshing..." : "Refresh Rubies wallets"}</button>
         <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("internal-page", "Internal operation scan")}>{busy === "internal-page" ? "Scanning..." : "Scan internal operations"}</button>
-        <button type="button" className="ba-btn ba-btn--sm" onClick={() => { setStatus("AMOUNT_MISMATCH"); load("AMOUNT_MISMATCH", 0); }}>Load all mismatches</button>
+        <button type="button" className="ba-btn ba-btn--sm" onClick={() => { setStatus("AMOUNT_MISMATCH"); setWalletAuditStatus("AMOUNT_MISMATCH"); }}>Load all mismatches</button>
       </div>
 
       <div className="ad-toolbar" style={{ marginTop: 12 }}>
@@ -145,8 +151,8 @@ export default function ReconciliationPage() {
 
       {notice && <div className="ad-info">{notice}</div>}
       {error && <div className="ba-error">{error}</div>}
-      {auditSummary && <div className="ad-info">Inventory audit {auditSummary.fresh ? "fresh" : auditSummary.complete ? "stale" : "not completed"}{auditSummary.complete ? ` · last completed ${when(auditSummary.inventoryScan?.lastFullScanAt)}` : ""}. Coverage: {auditSummary.coverage?.local_wallets ?? 0} local wallets · {auditSummary.coverage?.mapped ?? 0} mapped · {auditSummary.coverage?.matched ?? 0} matched · {auditSummary.coverage?.mismatched ?? 0} mismatched · {auditSummary.coverage?.skipped_or_unmapped ?? 0} skipped/unmapped · {auditSummary.coverage?.pending_wallets ?? 0} pending.</div>}
-      {rows && <div className="ad-info">Showing {rows.length} cases{mismatchCount ? ` · ${mismatchCount} amount mismatch${mismatchCount === 1 ? "" : "es"}` : ""}. Automatic repair remains disabled unless the backend incident-repair flag is enabled.</div>}
+      {auditSummary && <div className="ad-info">Inventory audit {auditSummary.fresh ? "fresh" : auditSummary.complete ? "stale" : "not completed"}{auditSummary.complete ? ` · last completed ${when(auditSummary.inventoryScan?.lastFullScanAt)}` : ""}. Coverage: {auditSummary.coverage?.local_wallets ?? 0} local wallets · {auditSummary.coverage?.mapped ?? 0} mapped · {auditSummary.coverage?.matched ?? 0} matched · {auditSummary.coverage?.mismatched ?? 0} amount mismatches · {auditSummary.coverage?.skipped_or_unmapped ?? 0} unmapped · {auditSummary.coverage?.pending_wallets ?? 0} pending/held · {auditSummary.coverage?.suspense_wallets ?? 0} suspense review · {auditSummary.coverage?.stale_wallets ?? 0} stale snapshots.</div>}
+      {rows && <div className="ad-info">Showing {rows.length} reconciliation cases{mismatchCount ? ` · ${mismatchCount} amount mismatch case${mismatchCount === 1 ? "" : "s"}` : ""}. Use the account audit below for every wallet, including pending and manual-review differences.</div>}
 
       {!rows && !error && <Loading />}
       {rows && !rows.length && <p className="ad-empty">No reconciliation cases match this filter.</p>}
@@ -170,6 +176,31 @@ export default function ReconciliationPage() {
         </div>
       )}
       {rows?.length === 200 && <div className="ad-toolbar"><button type="button" className="ba-btn ba-btn--sm" onClick={() => load(status, offset + 200)}>Load next 200 cases</button></div>}
+
+      {walletAudit && <section className="ad-card" style={{ marginTop: 16 }}>
+        <h2>Full Rubies account audit</h2>
+        <p className="ad-hint">This compares each customer wallet, budget allocation, savings balance, and fee reserve with the last Rubies inventory snapshot. The safety status shows why a mismatch may still need review. A repair performs a fresh balance enquiry before changing records.</p>
+        <div className="ad-toolbar"><label className="ad-muted" htmlFor="wallet-audit-status">Audit status</label><select id="wallet-audit-status" value={walletAuditStatus} onChange={(e) => setWalletAuditStatus(e.target.value)}>
+          {AUDIT_STATUSES.map((value) => <option key={value || "all-audit"} value={value}>{value || "All wallets"}</option>)}
+        </select></div>
+        <div className="ad-info">{walletAudit.total} accounts · page {Math.floor(walletAudit.offset / walletAudit.limit) + 1} · {auditSummary?.fresh ? "fresh completed scan" : "scan is incomplete or stale"}</div>
+        <div className="ba-table-wrap"><table className="ba-table ad-table">
+          <thead><tr><th>User</th><th>Audit status</th><th>Repair safety</th><th>Rubies account</th><th className="num">Rubies available</th><th className="num">Rubies ledger</th><th className="num">WiseMonie total</th><th className="num">Difference</th><th>Pending / suspense</th><th>Observed</th></tr></thead>
+          <tbody>{walletAudit.items.map((row) => <tr key={row.walletId}>
+            <td>{row.userName || "Name unavailable"}<span className="ad-sub">ID {row.userId} · {row.userEmail || "Email unavailable"}</span></td>
+            <td><Badge tone={row.auditStatus === "MATCHED" ? "ok" : row.auditStatus === "AMOUNT_MISMATCH" ? "danger" : "warn"}>{row.auditStatus}</Badge></td>
+            <td><Badge tone={row.safetyStatus === "NO_REPAIR_NEEDED" ? "ok" : row.safetyStatus === "FRESH_PROVIDER_CHECK_REQUIRED" ? "warn" : "plain"}>{row.safetyStatus}</Badge></td>
+            <td>{row.accountNumber || "—"}<span className="ad-sub">{row.mappingStatus || "NO INVENTORY MAPPING"}</span></td>
+            <td className="num">{amount(row.providerAvailableBalance)}</td><td className="num">{amount(row.providerLedgerBalance)}</td>
+            <td className="num">{amount(row.internalTotal)}</td><td className="num">{amount(row.difference)}</td><td>{row.pending ? "Pending operation" : row.held ? `Held ${amount(row.held)}` : "No pending"}<span className="ad-sub">Suspense evidence: {row.suspenseCount}</span></td><td>{when(row.observedAt)}</td>
+          </tr>)}</tbody>
+        </table></div>
+        {walletAudit.offset + walletAudit.items.length < walletAudit.total && <div className="ad-toolbar"><button type="button" className="ba-btn ba-btn--sm" onClick={async () => {
+          const nextOffset = walletAudit.offset + walletAudit.limit;
+          try { const auditFilter = walletAuditStatus ? `&status=${encodeURIComponent(walletAuditStatus)}` : ""; setWalletAudit(await adminApi(`admin/rubies/discovery/wallet-audit?limit=${walletAudit.limit}&offset=${nextOffset}${auditFilter}`)); }
+          catch (err) { if (!guard(err)) setNotice(`Could not load next audit page: ${err.message}`); }
+        }}>Load next {walletAudit.limit} accounts</button></div>}
+      </section>}
 
       {inventory && <section className="ad-card" style={{ marginTop: 16 }}>
         <h2>Latest Rubies wallet inventory</h2>
