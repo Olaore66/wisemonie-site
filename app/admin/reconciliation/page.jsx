@@ -1,0 +1,126 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { adminApi, naira, useAdminSession, when } from "@/components/admin/adminClient";
+import { AdminShell, Badge, Loading } from "@/components/admin/AdminShell";
+
+const REFRESH_MS = 60000;
+const STATUSES = ["", "AMOUNT_MISMATCH", "PENDING", "MANUAL_REVIEW", "MATCHED"];
+
+function tone(status) {
+  if (status === "MATCHED") return "ok";
+  if (status === "AMOUNT_MISMATCH") return "danger";
+  if (status === "MANUAL_REVIEW") return "warn";
+  return "plain";
+}
+
+function amount(value) {
+  return value === null || value === undefined ? "—" : naira(value);
+}
+
+export default function ReconciliationPage() {
+  const { session, signOut, guard } = useAdminSession();
+  const [status, setStatus] = useState("AMOUNT_MISMATCH");
+  const [rows, setRows] = useState(null);
+  const [inventory, setInventory] = useState(null);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [busy, setBusy] = useState("");
+
+  const load = useCallback(async () => {
+    try {
+      const query = status ? `?status=${encodeURIComponent(status)}&limit=200` : "?limit=200";
+      const [cases, wallets] = await Promise.all([
+        adminApi(`admin/rubies/discovery/matches${query}`),
+        adminApi("admin/rubies/discovery/wallets?limit=200"),
+      ]);
+      setRows(cases);
+      setInventory(wallets);
+      setError("");
+    } catch (err) {
+      if (!guard(err)) setError(err.message);
+    }
+  }, [guard, status]);
+
+  useEffect(() => {
+    if (!session) return undefined;
+    setRows(null);
+    load();
+    const timer = setInterval(load, REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [session, load]);
+
+  async function run(action, label) {
+    setBusy(action);
+    setNotice("");
+    try {
+      const result = await adminApi(`admin/rubies/discovery/${action}`, { method: "POST" });
+      setNotice(`${label} complete${result?.checkpointAdvanced === false ? " (no new page was available)" : ""}.`);
+      await load();
+    } catch (err) {
+      if (!guard(err)) setNotice(`Could not ${label.toLowerCase()}: ${err.message}`);
+    } finally {
+      setBusy("");
+    }
+  }
+
+  const mismatchCount = useMemo(() => (rows || []).filter((r) => r.status === "AMOUNT_MISMATCH").length, [rows]);
+  if (!session) return <Loading label="Checking your sign-in..." />;
+
+  return (
+    <AdminShell session={session} onSignOut={signOut}>
+      <div className="ad-head">
+        <div>
+          <h1>Rubies reconciliation</h1>
+          <p className="ad-muted">Provider-ledger evidence versus WiseMonie liabilities. Mismatches are repaired by the backend worker only after a fresh Rubies balance check and pending-operation safety checks.</p>
+        </div>
+        <button type="button" className="ba-btn ba-btn--sm" onClick={load}>Refresh</button>
+      </div>
+
+      <div className="ad-toolbar">
+        <label className="ad-muted" htmlFor="recon-status">Show</label>
+        <select id="recon-status" value={status} onChange={(e) => setStatus(e.target.value)}>
+          {STATUSES.map((value) => <option key={value || "all"} value={value}>{value || "All cases"}</option>)}
+        </select>
+        <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("page", "Transaction discovery")}>{busy === "page" ? "Discovering..." : "Discover transactions"}</button>
+        <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("wallet-page", "Wallet inventory refresh")}>{busy === "wallet-page" ? "Refreshing..." : "Refresh Rubies wallets"}</button>
+        <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("internal-page", "Internal operation scan")}>{busy === "internal-page" ? "Scanning..." : "Scan internal operations"}</button>
+      </div>
+
+      {notice && <div className="ad-info">{notice}</div>}
+      {error && <div className="ba-error">{error}</div>}
+      {rows && <div className="ad-info">Showing {rows.length} cases{mismatchCount ? ` · ${mismatchCount} amount mismatch${mismatchCount === 1 ? "" : "es"}` : ""}. Automatic repair remains disabled unless the backend incident-repair flag is enabled.</div>}
+
+      {!rows && !error && <Loading />}
+      {rows && !rows.length && <p className="ad-empty">No reconciliation cases match this filter.</p>}
+      {rows && rows.length > 0 && (
+        <div className="ba-table-wrap">
+          <table className="ba-table ad-table">
+            <thead><tr><th>Updated</th><th>Status</th><th>Rubies account</th><th>Provider reference</th><th className="num">Rubies</th><th className="num">WiseMonie</th><th>Details</th></tr></thead>
+            <tbody>{rows.map((row) => (
+              <tr key={row.id}>
+                <td className="ad-nowrap">{when(row.updatedAt)}<span className="ad-sub">Case #{row.id}</span></td>
+                <td><Badge tone={tone(row.status)}>{row.status}</Badge></td>
+                <td>{row.providerAccountReference || "—"}<span className="ad-sub">{row.caseKey}</span></td>
+                <td>{row.providerReference || row.internalReference || "—"}</td>
+                <td className="num">{amount(row.providerAmount)}</td>
+                <td className="num">{amount(row.internalAmount)}</td>
+                <td className="ad-reason">{row.details || "—"}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      )}
+
+      {inventory && <section className="ad-card" style={{ marginTop: 16 }}>
+        <h2>Latest Rubies wallet inventory</h2>
+        <p className="ad-hint">This is the last provider snapshot. The repair worker does a fresh balance enquiry immediately before changing a customer wallet.</p>
+        {!inventory.length ? <p className="ad-empty">No provider wallet snapshots yet.</p> : (
+          <div className="ba-table-wrap"><table className="ba-table ad-table"><thead><tr><th>Account</th><th>Status</th><th className="num">Provider balance</th><th>Observed</th></tr></thead><tbody>
+            {inventory.slice(0, 50).map((wallet) => <tr key={wallet.id || wallet.accountNumber}><td>{wallet.accountNumber || wallet.providerWalletId || "—"}</td><td><Badge tone={wallet.status === "MATCHED" ? "ok" : "plain"}>{wallet.status || "—"}</Badge></td><td className="num">{amount(wallet.balance ?? wallet.providerBalance)}</td><td>{when(wallet.observedAt || wallet.updatedAt)}</td></tr>)}
+          </tbody></table></div>
+        )}
+      </section>}
+    </AdminShell>
+  );
+}

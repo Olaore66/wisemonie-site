@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
  * settling unclear airtime and data purchases can be reached, and the backend token never
  * reaches the browser.
  */
-const ALLOWED_AREAS = new Set(["aml", "blog", "notifications", "budgets"]);
+const ALLOWED_AREAS = new Set(["aml", "blog", "notifications", "budgets", "rubies"]);
 /** Payeelord has other admin tools; this website only lists and settles unclear purchases. */
 const settlesPurchases = (method, path) => path[1] === "payeelord" && (
   (method === "GET" && path.length === 3 && path[2] === "unclear")

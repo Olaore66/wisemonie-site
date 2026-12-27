@@ -10,6 +10,7 @@ const NAV = [
   { href: "/admin/purchases", label: "Airtime & data" },
   { href: "/admin/notifications", label: "Push notifications" },
   { href: "/admin/budgets", label: "Budgets" },
+  { href: "/admin/reconciliation", label: "Reconciliation" },
   { href: "/admin/blog", label: "Blog" },
 ];
 
