@@ -29,16 +29,21 @@ export default function ReconciliationPage() {
   const [diagnosticUserId, setDiagnosticUserId] = useState("");
   const [diagnostic, setDiagnostic] = useState(null);
   const [diagnosticBusy, setDiagnosticBusy] = useState(false);
+  const [offset, setOffset] = useState(0);
+  const [auditSummary, setAuditSummary] = useState(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (requestedStatus = status, requestedOffset = 0) => {
     try {
-      const query = status ? `?status=${encodeURIComponent(status)}&limit=200` : "?limit=200";
-      const [cases, wallets] = await Promise.all([
+      const query = `${requestedStatus ? `?status=${encodeURIComponent(requestedStatus)}&` : "?"}limit=200&offset=${requestedOffset}`;
+      const [cases, wallets, summary] = await Promise.all([
         adminApi(`admin/rubies/discovery/matches${query}`),
         adminApi("admin/rubies/discovery/wallets?limit=200"),
+        adminApi("admin/rubies/discovery/audit-summary"),
       ]);
       setRows(cases);
       setInventory(wallets);
+      setAuditSummary(summary);
+      setOffset(requestedOffset);
       setError("");
     } catch (err) {
       if (!guard(err)) setError(err.message);
@@ -119,7 +124,7 @@ export default function ReconciliationPage() {
         <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("page", "Transaction discovery")}>{busy === "page" ? "Discovering..." : "Discover transactions"}</button>
         <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("wallet-page", "Wallet inventory refresh")}>{busy === "wallet-page" ? "Refreshing..." : "Refresh Rubies wallets"}</button>
         <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("internal-page", "Internal operation scan")}>{busy === "internal-page" ? "Scanning..." : "Scan internal operations"}</button>
-        <button type="button" className="ba-btn ba-btn--sm" onClick={() => { setStatus("AMOUNT_MISMATCH"); load(); }}>Load all mismatches</button>
+        <button type="button" className="ba-btn ba-btn--sm" onClick={() => { setStatus("AMOUNT_MISMATCH"); load("AMOUNT_MISMATCH", 0); }}>Load all mismatches</button>
       </div>
 
       <div className="ad-toolbar" style={{ marginTop: 12 }}>
@@ -140,6 +145,7 @@ export default function ReconciliationPage() {
 
       {notice && <div className="ad-info">{notice}</div>}
       {error && <div className="ba-error">{error}</div>}
+      {auditSummary && <div className="ad-info">Inventory audit {auditSummary.complete ? `last completed ${when(auditSummary.inventoryScan?.lastFullScanAt)}` : "has no completed full scan"}. Coverage: {auditSummary.coverage?.local_wallets ?? 0} local wallets · {auditSummary.coverage?.mapped ?? 0} mapped · {auditSummary.coverage?.matched ?? 0} matched · {auditSummary.coverage?.mismatched ?? 0} mismatched · {auditSummary.coverage?.skipped_or_unmapped ?? 0} skipped/unmapped · {auditSummary.coverage?.pending_wallets ?? 0} pending.</div>}
       {rows && <div className="ad-info">Showing {rows.length} cases{mismatchCount ? ` · ${mismatchCount} amount mismatch${mismatchCount === 1 ? "" : "es"}` : ""}. Automatic repair remains disabled unless the backend incident-repair flag is enabled.</div>}
 
       {!rows && !error && <Loading />}
@@ -163,6 +169,7 @@ export default function ReconciliationPage() {
           </table>
         </div>
       )}
+      {rows?.length === 200 && <div className="ad-toolbar"><button type="button" className="ba-btn ba-btn--sm" onClick={() => load(status, offset + 200)}>Load next 200 cases</button></div>}
 
       {inventory && <section className="ad-card" style={{ marginTop: 16 }}>
         <h2>Latest Rubies wallet inventory</h2>
