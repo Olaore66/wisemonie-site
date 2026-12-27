@@ -23,7 +23,10 @@ export async function adminApi(path, { method = "GET", body, form } = {}) {
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch { data = { error: text }; }
   if (res.status === 401) throw new SignedOutError((data && data.error) || "Please sign in.");
-  if (!res.ok) throw new Error((data && (data.error || data.message)) || `Request failed (${res.status})`);
+  if (!res.ok) {
+    const detail = data && (data.error || data.message);
+    throw new Error(`${detail || `Request failed (${res.status})`} [HTTP ${res.status}]`);
+  }
   return data;
 }
 
