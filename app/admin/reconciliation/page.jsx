@@ -117,7 +117,7 @@ export default function ReconciliationPage() {
         <p className="ad-hint">This is the last provider snapshot. The repair worker does a fresh balance enquiry immediately before changing a customer wallet.</p>
         {!inventory.length ? <p className="ad-empty">No provider wallet snapshots yet.</p> : (
           <div className="ba-table-wrap"><table className="ba-table ad-table"><thead><tr><th>Account</th><th>Status</th><th className="num">Provider balance</th><th>Observed</th></tr></thead><tbody>
-            {inventory.slice(0, 50).map((wallet) => <tr key={wallet.id || wallet.accountNumber}><td>{wallet.accountNumber || wallet.providerWalletId || "—"}</td><td><Badge tone={wallet.status === "MATCHED" ? "ok" : "plain"}>{wallet.status || "—"}</Badge></td><td className="num">{amount(wallet.balance ?? wallet.providerBalance)}</td><td>{when(wallet.observedAt || wallet.updatedAt)}</td></tr>)}
+            {inventory.slice(0, 50).map((wallet) => <tr key={wallet.inventoryKey || wallet.accountNumber}><td>{wallet.accountNumber || wallet.providerAccountId || "—"}</td><td><Badge tone={wallet.mappingStatus === "MATCHED" ? "ok" : "plain"}>{wallet.mappingStatus || wallet.providerStatus || "—"}</Badge></td><td className="num">{amount(wallet.providerAvailableBalance ?? wallet.providerLedgerBalance)}</td><td>{when(wallet.lastSeenAt)}</td></tr>)}
           </tbody></table></div>
         )}
       </section>}
