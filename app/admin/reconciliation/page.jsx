@@ -26,6 +26,9 @@ export default function ReconciliationPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState("");
+  const [diagnosticUserId, setDiagnosticUserId] = useState("");
+  const [diagnostic, setDiagnostic] = useState(null);
+  const [diagnosticBusy, setDiagnosticBusy] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -64,6 +67,23 @@ export default function ReconciliationPage() {
     }
   }
 
+  async function inspectRepair() {
+    const userId = diagnosticUserId.trim();
+    if (!/^\d+$/.test(userId)) {
+      setNotice("Enter a numeric user ID first.");
+      return;
+    }
+    setDiagnosticBusy(true);
+    setNotice("");
+    try {
+      setDiagnostic(await adminApi(`admin/rubies/discovery/repair-status/${userId}`));
+    } catch (err) {
+      if (!guard(err)) setNotice(`Could not load repair status: ${err.message}`);
+    } finally {
+      setDiagnosticBusy(false);
+    }
+  }
+
   const mismatchCount = useMemo(() => (rows || []).filter((r) => r.status === "AMOUNT_MISMATCH").length, [rows]);
   if (!session) return <Loading label="Checking your sign-in..." />;
 
@@ -86,6 +106,20 @@ export default function ReconciliationPage() {
         <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("wallet-page", "Wallet inventory refresh")}>{busy === "wallet-page" ? "Refreshing..." : "Refresh Rubies wallets"}</button>
         <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("internal-page", "Internal operation scan")}>{busy === "internal-page" ? "Scanning..." : "Scan internal operations"}</button>
       </div>
+
+      <div className="ad-toolbar" style={{ marginTop: 12 }}>
+        <label className="ad-muted" htmlFor="repair-user-id">Repair diagnostics</label>
+        <input id="repair-user-id" inputMode="numeric" value={diagnosticUserId}
+          onChange={(e) => setDiagnosticUserId(e.target.value)} placeholder="User ID (e.g. 252)" />
+        <button type="button" className="ba-btn ba-btn--sm" disabled={diagnosticBusy}
+          onClick={inspectRepair}>{diagnosticBusy ? "Checking..." : "Check repair status"}</button>
+      </div>
+      {diagnostic && <section className="ad-card" style={{ marginTop: 12 }}>
+        <h2>User {diagnostic.userId} repair status</h2>
+        <p className="ad-hint">Eligibility: <strong>{diagnostic.eligibility || "—"}</strong></p>
+        <div className="ad-info">Repair flag: {String(diagnostic.incidentRepairEnabled)} · Runtime role: {diagnostic.runtimeRole || "—"} · Worker jobs: {String(diagnostic.workerJobsEnabled)}</div>
+        <pre style={{ whiteSpace: "pre-wrap", overflowX: "auto", marginTop: 12 }}>{JSON.stringify(diagnostic, null, 2)}</pre>
+      </section>}
 
       {notice && <div className="ad-info">{notice}</div>}
       {error && <div className="ba-error">{error}</div>}
