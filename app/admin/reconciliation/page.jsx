@@ -147,11 +147,12 @@ export default function ReconciliationPage() {
       {rows && rows.length > 0 && (
         <div className="ba-table-wrap">
           <table className="ba-table ad-table">
-            <thead><tr><th>Updated</th><th>Status</th><th>Rubies account</th><th>Provider reference</th><th className="num">Rubies</th><th className="num">WiseMonie</th><th>Details</th></tr></thead>
+            <thead><tr><th>Updated</th><th>Status</th><th>User</th><th>Rubies account</th><th>Provider reference</th><th className="num">Rubies</th><th className="num">WiseMonie</th><th>Issue</th></tr></thead>
             <tbody>{rows.map((row) => (
               <tr key={row.id}>
                 <td className="ad-nowrap">{when(row.updatedAt)}<span className="ad-sub">Case #{row.id}</span></td>
                 <td><Badge tone={tone(row.status)}>{row.status}</Badge></td>
+                <td>{row.userName || "Name unavailable"}<span className="ad-sub">ID {row.userId ?? "—"} · {row.userEmail || "Email unavailable"}</span></td>
                 <td>{row.providerAccountReference || "—"}<span className="ad-sub">{row.caseKey}</span></td>
                 <td>{row.providerReference || row.internalReference || "—"}</td>
                 <td className="num">{amount(row.providerAmount)}</td>
