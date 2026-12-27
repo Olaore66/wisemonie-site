@@ -137,8 +137,9 @@ export default function ReconciliationPage() {
       const result = await adminApi(`admin/rubies/discovery/repair-blockers/${userId}/recheck?afterEventId=${recheckCursor}&limit=100`, { method: "POST" });
       setRecheckCursor(result.hasMore ? result.nextAfterEventId : 0);
       const findings = Object.entries(result.findings || {}).map(([key, count]) => `${count} ${key}`).join(" · ");
-      setNotice(`Rechecked ${result.inspected} stored events${findings ? ` · ${findings}` : ""}. Duplicate aliases retained for review: ${result.skippedAliases}. Failed events: ${result.failedEventIds?.length || 0}. Customer balances were not changed.${result.hasMore ? " Continue to recheck the next page." : " Recheck pass complete."}`);
-      await Promise.all([load(), loadBlockers(userId)]);
+      const corrections = Object.entries(result.corrections || {}).filter(([key]) => key.startsWith("VERIFIED_")).map(([key, count]) => `${count} ${key}`).join(" · ");
+      setNotice(`Rechecked ${result.inspected} stored events${findings ? ` · ${findings}` : ""}${corrections ? ` · ${corrections}` : ""}. Duplicate aliases not replayed: ${result.skippedAliases}. Failed events: ${result.failedEventIds?.length || 0}. Customer balances were not changed.${result.hasMore ? " Continue to recheck the next page." : " Recheck pass complete."}`);
+      await Promise.all([load(), loadBlockers(userId), adminApi(`admin/rubies/discovery/repair-status/${userId}`).then(setDiagnostic)]);
     } catch (err) {
       if (!guard(err)) setBlockerError(`Could not recheck event references: ${err.message}`);
     } finally { setBlockersBusy(false); }
@@ -188,7 +189,7 @@ export default function ReconciliationPage() {
       {blockerError && <div className="ba-error">{blockerError}</div>}
       {blockers && <section className="ad-card" style={{ marginTop: 12 }}>
         <h2>User {blockers.userId}: events blocking repair</h2>
-        <p className="ad-hint">{blockers.total} unresolved provider events. This count is evidence awaiting resolution, not extra money. Rechecking compares stored references with local operations. Conflicts and duplicate aliases remain visible until resolved.</p>
+        <p className="ad-hint">{blockers.total} unresolved provider events. Rechecking validates stored statement-row identities, corrects proven duplicate observations, and compares references with local operations. Conflicting rows and missing records remain blocked for review.</p>
         <div className="ad-toolbar"><button type="button" className="ba-btn ba-btn--sm" disabled={blockersBusy || diagnosticBusy} onClick={recheckBlockers}>{blockersBusy ? "Checking evidence..." : recheckCursor ? "Recheck next 100 events" : "Recheck event references"}</button></div>
         {blockers.summary.map((group) => <p key={`${group.reason}:${group.processingStatus}`}><strong>{group.count}</strong> · {group.reason} · {group.processingStatus}</p>)}
         {!blockers.items.length ? <p className="ad-empty">No blocking provider events. The repair status may still show another safety condition.</p> : <div className="ba-table-wrap"><table className="ba-table ad-table">
