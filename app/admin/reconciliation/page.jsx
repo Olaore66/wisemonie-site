@@ -84,6 +84,20 @@ export default function ReconciliationPage() {
     }
   }
 
+  async function repairUser() {
+    const userId = diagnosticUserId.trim();
+    if (!/^\d+$/.test(userId)) { setNotice("Enter a numeric user ID first."); return; }
+    setDiagnosticBusy(true); setNotice("");
+    try {
+      const result = await adminApi(`admin/rubies/discovery/repair/${userId}`, { method: "POST" });
+      setDiagnostic(result.diagnostics || result);
+      setNotice(`Repair check completed: ${result.result || "—"}.`);
+      await load();
+    } catch (err) {
+      if (!guard(err)) setNotice(`Could not repair user: ${err.message}`);
+    } finally { setDiagnosticBusy(false); }
+  }
+
   const mismatchCount = useMemo(() => (rows || []).filter((r) => r.status === "AMOUNT_MISMATCH").length, [rows]);
   if (!session) return <Loading label="Checking your sign-in..." />;
 
@@ -105,6 +119,7 @@ export default function ReconciliationPage() {
         <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("page", "Transaction discovery")}>{busy === "page" ? "Discovering..." : "Discover transactions"}</button>
         <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("wallet-page", "Wallet inventory refresh")}>{busy === "wallet-page" ? "Refreshing..." : "Refresh Rubies wallets"}</button>
         <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("internal-page", "Internal operation scan")}>{busy === "internal-page" ? "Scanning..." : "Scan internal operations"}</button>
+        <button type="button" className="ba-btn ba-btn--sm" onClick={() => { setStatus("AMOUNT_MISMATCH"); load(); }}>Load all mismatches</button>
       </div>
 
       <div className="ad-toolbar" style={{ marginTop: 12 }}>
@@ -113,6 +128,8 @@ export default function ReconciliationPage() {
           onChange={(e) => setDiagnosticUserId(e.target.value)} placeholder="User ID (e.g. 252)" />
         <button type="button" className="ba-btn ba-btn--sm" disabled={diagnosticBusy}
           onClick={inspectRepair}>{diagnosticBusy ? "Checking..." : "Check repair status"}</button>
+        <button type="button" className="ba-btn ba-btn--sm" disabled={diagnosticBusy || !/^\d+$/.test(diagnosticUserId.trim())}
+          onClick={repairUser}>Repair this user</button>
       </div>
       {diagnostic && <section className="ad-card" style={{ marginTop: 12 }}>
         <h2>User {diagnostic.userId} repair status</h2>
