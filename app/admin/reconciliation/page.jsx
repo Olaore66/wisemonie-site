@@ -145,7 +145,7 @@ export default function ReconciliationPage() {
 
       {notice && <div className="ad-info">{notice}</div>}
       {error && <div className="ba-error">{error}</div>}
-      {auditSummary && <div className="ad-info">Inventory audit {auditSummary.complete ? `last completed ${when(auditSummary.inventoryScan?.lastFullScanAt)}` : "has no completed full scan"}. Coverage: {auditSummary.coverage?.local_wallets ?? 0} local wallets · {auditSummary.coverage?.mapped ?? 0} mapped · {auditSummary.coverage?.matched ?? 0} matched · {auditSummary.coverage?.mismatched ?? 0} mismatched · {auditSummary.coverage?.skipped_or_unmapped ?? 0} skipped/unmapped · {auditSummary.coverage?.pending_wallets ?? 0} pending.</div>}
+      {auditSummary && <div className="ad-info">Inventory audit {auditSummary.fresh ? "fresh" : auditSummary.complete ? "stale" : "not completed"}{auditSummary.complete ? ` · last completed ${when(auditSummary.inventoryScan?.lastFullScanAt)}` : ""}. Coverage: {auditSummary.coverage?.local_wallets ?? 0} local wallets · {auditSummary.coverage?.mapped ?? 0} mapped · {auditSummary.coverage?.matched ?? 0} matched · {auditSummary.coverage?.mismatched ?? 0} mismatched · {auditSummary.coverage?.skipped_or_unmapped ?? 0} skipped/unmapped · {auditSummary.coverage?.pending_wallets ?? 0} pending.</div>}
       {rows && <div className="ad-info">Showing {rows.length} cases{mismatchCount ? ` · ${mismatchCount} amount mismatch${mismatchCount === 1 ? "" : "es"}` : ""}. Automatic repair remains disabled unless the backend incident-repair flag is enabled.</div>}
 
       {!rows && !error && <Loading />}
