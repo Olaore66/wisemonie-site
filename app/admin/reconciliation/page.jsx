@@ -41,6 +41,7 @@ export default function ReconciliationPage() {
   const [walletCorrectionPage, setWalletCorrectionPage] = useState(null);
   const [walletCorrectionBusy, setWalletCorrectionBusy] = useState(false);
   const [walletCorrectionPreview, setWalletCorrectionPreview] = useState(null);
+  const [inventoryAttempts, setInventoryAttempts] = useState([]);
 
   const load = useCallback(async (requestedStatus = status, requestedOffset = 0, requestedAuditStatus = walletAuditStatus) => {
     try {
@@ -85,6 +86,29 @@ export default function ReconciliationPage() {
     }
   }
 
+  async function refreshWalletInventory() {
+    setBusy("wallet-page");
+    setNotice("");
+    let pages = 0;
+    let pageResult = "STOPPED";
+    try {
+      for (; pages < 10; pages += 1) {
+        const result = await adminApi("admin/rubies/discovery/wallet-page", { method: "POST" });
+        setInventoryAttempts(result.recentAttempts || []);
+        pageResult = result.pageResult || "UNKNOWN_BACKEND_PROGRESS_RESPONSE";
+        if (pageResult !== "MORE") { pages += 1; break; }
+      }
+      if (pageResult === "COMPLETE") setNotice(`Rubies wallet scan completed after ${pages} page${pages === 1 ? "" : "s"}. Mismatch classification is ready to load.`);
+      else if (pageResult === "MORE") setNotice(`Processed ${pages} pages; more remain. Click Continue scan to finish the snapshot.`);
+      else setNotice(pageResult === "UNKNOWN_BACKEND_PROGRESS_RESPONSE"
+        ? "The backend is missing scan progress details. Confirm that the backend deploy has completed, then retry."
+        : "The scan did not advance. Another scan may be running or a provider page may need retry; check the latest page attempts below.");
+      await load();
+    } catch (err) {
+      if (!guard(err)) setNotice(`Could not refresh Rubies wallets: ${err.message}`);
+    } finally { setBusy(""); }
+  }
+
   async function loadBlockers(userId, afterEventId = 0, append = false) {
     setBlockersBusy(true);
     try {
@@ -103,8 +127,9 @@ export default function ReconciliationPage() {
       setNotice("Enter a numeric user ID first.");
       return;
     }
+    setDiagnosticUserId(userId);
     setDiagnosticBusy(true);
-    setDiagnostic(null); setBlockers(null); setBlockerError(""); setRecheckCursor(0);
+    setDiagnostic(null); setBlockers(null); setWalletCorrectionPreview(null); setBlockerError(""); setRecheckCursor(0);
     setNotice("");
     try {
       await Promise.all([
@@ -121,6 +146,11 @@ export default function ReconciliationPage() {
   async function repairUser() {
     const userId = diagnosticUserId.trim();
     if (!/^\d+$/.test(userId)) { setNotice("Enter a numeric user ID first."); return; }
+    if (diagnostic?.userId !== Number(userId) || diagnostic?.eligibility !== "EXPLICIT_INCIDENT_REPAIR_AVAILABLE") {
+      setNotice("Run the fresh incident repair check first. The backend must mark this user eligible before repair.");
+      return;
+    }
+    if (!window.confirm(`Run incident repair for user ${userId}? This path can cancel active or scheduled budgets and release savings before correcting the wallet. Confirm that this is a severe liability mismatch, not a small wallet-only difference.`)) return;
     setDiagnosticBusy(true); setNotice("");
     try {
       const result = await adminApi(`admin/rubies/discovery/repair/${userId}`, { method: "POST" });
@@ -139,7 +169,9 @@ export default function ReconciliationPage() {
       const result = await adminApi(`admin/rubies/discovery/wallet-only-corrections?status=AMOUNT_MISMATCH&limit=200&offset=${requestedOffset}`);
       setWalletCorrectionPage((previous) => append && previous
         ? { ...result, offset: previous.offset, items: [...previous.items, ...result.items] } : result);
-      setNotice(`${result.total ?? result.items?.length ?? 0} wallet mismatch records classified from the latest Rubies inventory snapshot. Candidate repairs require a fresh balance preflight.`);
+      setNotice(result.enabled === false
+        ? "Wallet correction is disabled on the backend. Check MONIEWISE_RUBIES_WALLET_CORRECTION_ENABLED."
+        : `${result.total ?? result.items?.length ?? 0} wallet mismatch records loaded. ${result.snapshotReady ? "The completed snapshot is ready for triage." : "The snapshot is incomplete or stale; refresh the inventory before acting on this list."}`);
     } catch (err) {
       if (!guard(err)) setNotice(`Could not scan wallet-only corrections: ${err.message}`);
     } finally { setWalletCorrectionBusy(false); }
@@ -197,6 +229,27 @@ export default function ReconciliationPage() {
   }
 
   const mismatchCount = useMemo(() => (rows || []).filter((r) => r.status === "AMOUNT_MISMATCH").length, [rows]);
+  const snapshotReady = Boolean(auditSummary?.complete && auditSummary?.fresh && !auditSummary?.inventoryScan?.inProgress);
+  const correctionCounts = useMemo(() => (walletCorrectionPage?.items || []).reduce((counts, row) => {
+    counts[row.classification] = (counts[row.classification] || 0) + 1;
+    return counts;
+  }, {}), [walletCorrectionPage]);
+  const incidentRepairReady = diagnostic?.userId === Number(diagnosticUserId.trim())
+    && diagnostic?.eligibility === "EXPLICIT_INCIDENT_REPAIR_AVAILABLE";
+  const walletMismatchQueue = walletCorrectionPage && <section className="ad-card" style={{ marginTop: 12 }}>
+    <h2>Wallet mismatch queue</h2>
+    <p className="ad-hint">{walletCorrectionPage.total} mismatch accounts · {correctionCounts.WALLET_ONLY_CANDIDATE || 0} wallet-only candidates · {correctionCounts.LIABILITY_MISMATCH_REVIEW || 0} incident reviews in the loaded pages.</p>
+    {!walletCorrectionPage.items?.length ? <p className="ad-empty">No mismatch accounts on this page.</p> : <div className="ba-table-wrap"><table className="ba-table ad-table">
+      <thead><tr><th>User</th><th>Classification / safety</th><th>Rubies account</th><th className="num">Rubies</th><th className="num">WiseMonie total</th><th className="num">Difference</th><th>Observed</th><th>Next step</th></tr></thead>
+      <tbody>{walletCorrectionPage.items.map((row) => <tr key={row.walletId}>
+        <td>{row.userName || "Name unavailable"}<span className="ad-sub">ID {row.userId} · {row.userEmail || "Email unavailable"}</span></td>
+        <td><Badge tone={row.classification === "WALLET_ONLY_CANDIDATE" ? "warn" : row.classification === "LIABILITY_MISMATCH_REVIEW" ? "danger" : "plain"}>{row.classification}</Badge><span className="ad-sub">{row.safetyStatus}</span></td>
+        <td>{row.accountNumber || "—"}</td><td className="num">{amount(row.providerAvailableBalance)}</td><td className="num">{amount(row.internalTotal)}</td><td className="num">{amount(row.difference)}</td><td>{when(row.observedAt)}</td>
+        <td>{row.classification === "WALLET_ONLY_CANDIDATE" ? <button type="button" className="ba-btn ba-btn--sm" disabled={walletCorrectionBusy} onClick={() => previewWalletOnly(String(row.userId))}>Fresh wallet preview</button> : row.classification === "SNAPSHOT_INCOMPLETE_OR_STALE" ? "Refresh the inventory first" : <button type="button" className="ba-btn ba-btn--sm" disabled={diagnosticBusy || blockersBusy} onClick={() => inspectRepair(String(row.userId))}>Inspect user</button>}</td>
+      </tr>)}</tbody>
+    </table></div>}
+    {walletCorrectionPage.offset + walletCorrectionPage.items.length < walletCorrectionPage.total && <button type="button" className="ba-btn ba-btn--sm" disabled={walletCorrectionBusy} onClick={() => loadWalletCorrections(walletCorrectionPage.offset + walletCorrectionPage.limit, true)}>Load next 200 mismatches</button>}
+  </section>;
   if (!session) return <Loading label="Checking your sign-in..." />;
 
   return (
@@ -204,51 +257,61 @@ export default function ReconciliationPage() {
       <div className="ad-head">
         <div>
           <h1>Rubies reconciliation</h1>
-          <p className="ad-muted">Provider-ledger evidence versus WiseMonie liabilities. Mismatches are repaired by the backend worker only after a fresh Rubies balance check and pending-operation safety checks.</p>
+          <p className="ad-muted">Work from a completed Rubies snapshot, classify mismatches, then choose the correction path that matches the evidence.</p>
         </div>
-        <button type="button" className="ba-btn ba-btn--sm" onClick={() => load()}>Refresh</button>
+        <button type="button" className="ba-btn ba-btn--sm" onClick={() => load()}>Refresh dashboard</button>
       </div>
+      {notice && <div className="ad-info" role="status">{notice}</div>}
+      {error && <div className="ba-error" role="alert">{error}</div>}
 
-      <div className="ad-toolbar">
-        <label className="ad-muted" htmlFor="recon-status">Show</label>
-        <select id="recon-status" value={status} onChange={(e) => setStatus(e.target.value)}>
-          {STATUSES.map((value) => <option key={value || "all"} value={value}>{value || "All cases"}</option>)}
-        </select>
-        <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("page", "Transaction discovery")}>{busy === "page" ? "Discovering..." : "Discover transactions"}</button>
-        <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("wallet-page", "Wallet inventory refresh")}>{busy === "wallet-page" ? "Refreshing..." : "Refresh Rubies wallets"}</button>
-        <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("internal-page", "Internal operation scan")}>{busy === "internal-page" ? "Scanning..." : "Scan internal operations"}</button>
-        <button type="button" className="ba-btn ba-btn--sm" onClick={() => { if (status === "AMOUNT_MISMATCH" && walletAuditStatus === "AMOUNT_MISMATCH") load(); else { setStatus("AMOUNT_MISMATCH"); setWalletAuditStatus("AMOUNT_MISMATCH"); } }}>Load all mismatches</button>
-        <button type="button" className="ba-btn ba-btn--sm" disabled={walletCorrectionBusy} onClick={() => loadWalletCorrections()}>{walletCorrectionBusy ? "Scanning..." : "Classify wallet mismatches"}</button>
-      </div>
-
-      <div className="ad-toolbar" style={{ marginTop: 12 }}>
-        <label className="ad-muted" htmlFor="repair-user-id">Repair diagnostics</label>
-        <input id="repair-user-id" inputMode="numeric" value={diagnosticUserId}
-          disabled={diagnosticBusy || blockersBusy}
-          onChange={(e) => { setDiagnosticUserId(e.target.value); setDiagnostic(null); setBlockers(null); setWalletCorrectionPreview(null); setBlockerError(""); setRecheckCursor(0); }} placeholder="User ID (e.g. 252)" />
-        <button type="button" className="ba-btn ba-btn--sm" disabled={diagnosticBusy || blockersBusy}
-          onClick={() => inspectRepair()}>{diagnosticBusy ? "Checking..." : "Check repair status"}</button>
-        <button type="button" className="ba-btn ba-btn--sm" disabled={diagnosticBusy || blockersBusy || !/^\d+$/.test(diagnosticUserId.trim())}
-          onClick={repairUser}>Repair this user</button>
-      </div>
       <section className="ad-card" style={{ marginTop: 12 }}>
-        <h2>Wallet-only correction</h2>
-        <p className="ad-hint">This corrects only the wallet balance for a small, safe discrepancy. Budget, savings, and other allocations stay unchanged. Preview performs a fresh Rubies balance check; the correction repeats that check before writing.</p>
+        <h2>1. Check the Rubies scan</h2>
+        <p className="ad-hint">Mismatch classifications use the latest completed full inventory. Any correction still performs a fresh Rubies balance enquiry.</p>
+        <div className="ad-info">{auditSummary?.inventoryScan?.inProgress ? "A scan is in progress. Wait for it to finish before classifying." : snapshotReady ? `Completed ${when(auditSummary.inventoryScan.lastFullScanAt)} · ${auditSummary.coverage?.local_wallets ?? 0} wallets · ${auditSummary.coverage?.mapped ?? 0} mapped · ${auditSummary.coverage?.mismatched ?? 0} mismatches · ${auditSummary.coverage?.skipped_or_unmapped ?? 0} unmapped.` : auditSummary?.complete ? `Last full scan ${when(auditSummary.inventoryScan?.lastFullScanAt)} is stale.` : "No completed full scan is available yet."}</div>
         <div className="ad-toolbar">
-          <button type="button" className="ba-btn ba-btn--sm" disabled={walletCorrectionBusy || !/^\d+$/.test(diagnosticUserId.trim())} onClick={() => previewWalletOnly()}>{walletCorrectionBusy ? "Checking..." : "Preview wallet-only correction"}</button>
-          <button type="button" className="ba-btn ba-btn--sm" disabled={walletCorrectionBusy || String(walletCorrectionPreview?.userId) !== diagnosticUserId.trim() || walletCorrectionPreview?.eligibility !== "READY"} onClick={correctWalletOnly}>Correct wallet only</button>
+          <button type="button" className="ba-btn ba-btn--sm" disabled={busy === "wallet-page"} onClick={refreshWalletInventory}>{busy === "wallet-page" ? "Refreshing inventory..." : snapshotReady ? "Refresh Rubies inventory" : "Start or continue inventory scan"}</button>
         </div>
-        {walletCorrectionPreview && <>
-          <p className="ad-hint">User {walletCorrectionPreview.userId} · <strong>{walletCorrectionPreview.eligibility}</strong></p>
-          <pre style={{ whiteSpace: "pre-wrap", overflowX: "auto", marginTop: 12 }}>{JSON.stringify(walletCorrectionPreview, null, 2)}</pre>
-        </>}
+        <p className="ad-hint">If the scan has more than 10 pages, click Continue scan again. Advanced evidence tools below are for unresolved operations, not every routine wallet check.</p>
+        {inventoryAttempts.length > 0 && <details><summary>Recent inventory page attempts</summary><pre style={{ whiteSpace: "pre-wrap" }}>{JSON.stringify(inventoryAttempts.slice(0, 10), null, 2)}</pre></details>}
       </section>
-      {diagnostic && <section className="ad-card" style={{ marginTop: 12 }}>
-        <h2>User {diagnostic.userId} repair status</h2>
-        <p className="ad-hint">Eligibility: <strong>{diagnostic.eligibility || "—"}</strong></p>
-        <div className="ad-info">Repair flag: {String(diagnostic.incidentRepairEnabled)} · Runtime role: {diagnostic.runtimeRole || "—"} · Worker jobs: {String(diagnostic.workerJobsEnabled)}</div>
-        <pre style={{ whiteSpace: "pre-wrap", overflowX: "auto", marginTop: 12 }}>{JSON.stringify(diagnostic, null, 2)}</pre>
-      </section>}
+
+      <section className="ad-card" style={{ marginTop: 12 }}>
+        <h2>2. Load and classify all mismatches</h2>
+        <p className="ad-hint">Small eligible differences are marked wallet-only. Larger liability differences are sent to incident review. The backend applies both configured caps: {walletCorrectionPage?.limits ? `${naira(walletCorrectionPage.limits.maxDeltaNgn)} and ${walletCorrectionPage.limits.maxDeltaPercent}% of account funds` : "an absolute amount and a percentage of account funds"}.</p>
+        <button type="button" className="ba-btn ba-btn--sm" disabled={walletCorrectionBusy} onClick={() => loadWalletCorrections()}>{walletCorrectionBusy ? "Loading mismatches..." : "Load and classify mismatches"}</button>
+        {walletCorrectionPage && <p className="ad-info">{walletCorrectionPage.total} mismatch accounts · {correctionCounts.WALLET_ONLY_CANDIDATE || 0} wallet-only candidates · {correctionCounts.LIABILITY_MISMATCH_REVIEW || 0} incident reviews in loaded pages · {walletCorrectionPage.snapshotReady ? "snapshot ready" : "snapshot incomplete or stale"}.</p>}
+      </section>
+      {walletMismatchQueue}
+
+      <section id="selected-user-repair" className="ad-card" style={{ marginTop: 12 }}>
+        <h2>3. Inspect one user and choose a correction path</h2>
+        <p className="ad-hint">The wallet-only action changes only wallet balance. Incident repair is for severe mismatches and can change budget and savings allocations.</p>
+        <div className="ad-toolbar">
+          <label className="ad-muted" htmlFor="repair-user-id">User ID</label>
+          <input id="repair-user-id" inputMode="numeric" value={diagnosticUserId} disabled={diagnosticBusy || blockersBusy}
+            onChange={(e) => { setDiagnosticUserId(e.target.value); setDiagnostic(null); setBlockers(null); setWalletCorrectionPreview(null); setBlockerError(""); setRecheckCursor(0); }} placeholder="e.g. 252" />
+          <button type="button" className="ba-btn ba-btn--sm" disabled={diagnosticBusy || blockersBusy || !/^\d+$/.test(diagnosticUserId.trim())} onClick={() => inspectRepair()}>{diagnosticBusy ? "Checking Rubies..." : "Check incident eligibility"}</button>
+          <button type="button" className="ba-btn ba-btn--sm" disabled={walletCorrectionBusy || !/^\d+$/.test(diagnosticUserId.trim())} onClick={() => previewWalletOnly()}>{walletCorrectionBusy ? "Checking Rubies..." : "Preview wallet-only correction"}</button>
+        </div>
+        <div className="ba-table-wrap"><table className="ba-table ad-table"><thead><tr><th>Wallet-only correction</th><th>Incident repair</th></tr></thead><tbody><tr>
+          <td><p>For small, safe differences. Budgets and savings stay unchanged.</p>
+            {walletCorrectionPreview && String(walletCorrectionPreview.userId) === diagnosticUserId.trim() && <>
+              <Badge tone={walletCorrectionPreview.eligibility === "READY" ? "warn" : walletCorrectionPreview.eligibility === "ALREADY_MATCHED" ? "ok" : "plain"}>{walletCorrectionPreview.eligibility}</Badge>
+              <p>Rubies available {amount(walletCorrectionPreview.providerAvailableBalance)} · expected account funds {amount(walletCorrectionPreview.providerAccountFundsExpected)} · wallet adjustment {amount(walletCorrectionPreview.delta)}</p>
+              {walletCorrectionPreview.eligibility === "READY" && <button type="button" className="ba-btn ba-btn--sm" disabled={walletCorrectionBusy} onClick={correctWalletOnly}>Correct wallet only</button>}
+              <details><summary>Wallet preflight details</summary><pre style={{ whiteSpace: "pre-wrap", overflowX: "auto" }}>{JSON.stringify(walletCorrectionPreview, null, 2)}</pre></details>
+            </>}
+          </td>
+          <td><p>For a severe liability mismatch. This can cancel active or scheduled budgets and release savings before correcting the wallet.</p>
+            {diagnostic && diagnostic.userId === Number(diagnosticUserId.trim()) && <>
+              <Badge tone={incidentRepairReady ? "danger" : diagnostic.eligibility === "ALREADY_MATCHED" ? "ok" : "plain"}>{diagnostic.eligibility}</Badge>
+              <p>Fresh Rubies {amount(diagnostic.freshProviderBalance)} · WiseMonie expected funds {amount(diagnostic.providerAccountFundsExpected)}</p>
+              <button type="button" className="ba-btn ba-btn--sm" disabled={!incidentRepairReady || diagnosticBusy} onClick={repairUser}>{diagnosticBusy ? "Repairing..." : "Run incident repair"}</button>
+              <details><summary>Incident diagnostics</summary><pre style={{ whiteSpace: "pre-wrap", overflowX: "auto" }}>{JSON.stringify(diagnostic, null, 2)}</pre></details>
+            </>}
+          </td>
+        </tr></tbody></table></div>
+      </section>
 
       {blockerError && <div className="ba-error">{blockerError}</div>}
       {blockers && <section className="ad-card" style={{ marginTop: 12 }}>
@@ -269,24 +332,16 @@ export default function ReconciliationPage() {
         {blockers.hasMore && <button type="button" className="ba-btn ba-btn--sm" disabled={blockersBusy || diagnosticBusy} onClick={() => loadBlockers(String(blockers.userId), blockers.nextAfterEventId, true)}>Load next 100 blocking events</button>}
       </section>}
 
-      {notice && <div className="ad-info">{notice}</div>}
-      {error && <div className="ba-error">{error}</div>}
-      {auditSummary && <div className="ad-info">Inventory audit {auditSummary.fresh ? "fresh" : auditSummary.complete ? "stale" : "not completed"}{auditSummary.complete ? ` · last completed ${when(auditSummary.inventoryScan?.lastFullScanAt)}` : ""}. Coverage: {auditSummary.coverage?.local_wallets ?? 0} local wallets · {auditSummary.coverage?.mapped ?? 0} mapped · {auditSummary.coverage?.matched ?? 0} matched · {auditSummary.coverage?.mismatched ?? 0} amount mismatches · {auditSummary.coverage?.skipped_or_unmapped ?? 0} unmapped · {auditSummary.coverage?.pending_wallets ?? 0} pending/held · {auditSummary.coverage?.suspense_wallets ?? 0} suspense review · {auditSummary.coverage?.stale_wallets ?? 0} stale snapshots.</div>}
-      {walletCorrectionPage && <section className="ad-card" style={{ marginTop: 12 }}>
-        <h2>Wallet mismatch classification</h2>
-        <p className="ad-hint">{walletCorrectionPage.total} mismatch accounts in the provider snapshot. Small differences are marked as candidates; larger liability differences remain on the incident repair path.</p>
-        {!walletCorrectionPage.items?.length ? <p className="ad-empty">No mismatches in this page.</p> : <div className="ba-table-wrap"><table className="ba-table ad-table">
-          <thead><tr><th>User</th><th>Class</th><th>Rubies account</th><th className="num">Rubies</th><th className="num">WiseMonie total</th><th className="num">Difference</th><th>Observed</th><th>Action</th></tr></thead>
-          <tbody>{walletCorrectionPage.items.map((row) => <tr key={row.walletId}>
-            <td>{row.userName || "Name unavailable"}<span className="ad-sub">ID {row.userId} · {row.userEmail || "Email unavailable"}</span></td>
-            <td><Badge tone={row.classification === "WALLET_ONLY_CANDIDATE" ? "warn" : row.classification === "LIABILITY_MISMATCH_REVIEW" ? "danger" : "plain"}>{row.classification}</Badge><span className="ad-sub">{row.safetyStatus}</span></td>
-            <td>{row.accountNumber || "—"}</td><td className="num">{amount(row.providerAvailableBalance)}</td><td className="num">{amount(row.internalTotal)}</td><td className="num">{amount(row.difference)}</td><td>{when(row.observedAt)}</td>
-            <td><button type="button" className="ba-btn ba-btn--sm" disabled={walletCorrectionBusy} onClick={() => previewWalletOnly(String(row.userId))}>Fresh preview</button></td>
-          </tr>)}</tbody>
-        </table></div>}
-        {walletCorrectionPage.offset + walletCorrectionPage.items.length < walletCorrectionPage.total && <button type="button" className="ba-btn ba-btn--sm" disabled={walletCorrectionBusy} onClick={() => loadWalletCorrections(walletCorrectionPage.offset + walletCorrectionPage.limit, true)}>Load next 200 mismatches</button>}
-      </section>}
-      {rows && <div className="ad-info">Showing {rows.length} reconciliation cases{mismatchCount ? ` · ${mismatchCount} amount mismatch case${mismatchCount === 1 ? "" : "s"}` : ""}. Use the account audit below for every wallet, including pending and manual-review differences.</div>}
+      <details className="ad-card" style={{ marginTop: 16 }}>
+        <summary>Advanced evidence tools and full account audit</summary>
+        <p className="ad-hint">Use transaction discovery and internal operation scanning when a user is blocked by an unknown transfer, fee, or provider event.</p>
+        <div className="ad-toolbar">
+          <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("page", "Transaction discovery")}>{busy === "page" ? "Discovering transactions..." : "Discover transactions"}</button>
+          <button type="button" className="ba-btn ba-btn--sm" disabled={!!busy} onClick={() => run("internal-page", "Internal operation scan")}>{busy === "internal-page" ? "Scanning operations..." : "Scan internal operations"}</button>
+          <label className="ad-muted" htmlFor="recon-status">Case status</label>
+          <select id="recon-status" value={status} onChange={(e) => setStatus(e.target.value)}>{STATUSES.map((value) => <option key={value || "all"} value={value}>{value || "All cases"}</option>)}</select>
+        </div>
+        {rows && <div className="ad-info">Showing {rows.length} cases{mismatchCount ? ` · ${mismatchCount} amount mismatches` : ""} in the reconciliation history.</div>}
 
       {!rows && !error && <Loading />}
       {rows && !rows.length && <p className="ad-empty">No reconciliation cases match this case-status filter. Wallet differences remain visible in the full account audit, including accounts under manual review.</p>}
@@ -345,6 +400,7 @@ export default function ReconciliationPage() {
           </tbody></table></div>
         )}
       </section>}
+      </details>
     </AdminShell>
   );
 }
