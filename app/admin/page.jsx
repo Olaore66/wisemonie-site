@@ -86,26 +86,38 @@ export default function AdminDashboard() {
       return;
     }
     const providerReviewNeeded = needsWalletProviderReview(row);
+    let resolutionNote = "";
+    if (providerReviewNeeded) {
+      resolutionNote = window.prompt(
+        `Rubies previously rejected this wallet opening. Retry only after Rubies or the KYC provider confirms the BVN issue is fixed. Enter the support confirmation or case reference for ${row.customerName || `user ${row.userId}`}:`
+      ) || "";
+      if (!resolutionNote.trim()) {
+        setNotice(`No retry was sent for user ${row.userId}. Rubies must confirm the BVN issue is resolved first.`);
+        return;
+      }
+    }
     const confirmed = window.confirm(
       providerReviewNeeded
-        ? `Before retrying ${row.customerName || `user ${row.userId}`}, confirm the Rubies/KYC issue shown on the case has been resolved and Rubies still has no wallet for this BVN.`
+        ? `Retry ${row.customerName || `user ${row.userId}`} only after the Rubies/KYC issue is resolved? The confirmation note will be saved for audit.`
         : `Before retrying wallet opening for ${row.customerName || `user ${row.userId}`}, confirm that you checked Rubies and no wallet exists for this user's BVN. WiseMonie will retry opening and linking the wallet.`
     );
     if (!confirmed) return;
     setRetrying(row.userId);
     setNotice("");
     try {
-      const result = await adminApi(`admin/aml/wallets/${row.userId}/retry`, { method: "POST" });
+      const result = await adminApi(`admin/aml/wallets/${row.userId}/retry`, {
+        method: "POST",
+        body: { providerIssueResolved: providerReviewNeeded, resolutionNote: resolutionNote.trim() },
+      });
       setNotice(`Wallet opened for ${row.customerName || `user ${row.userId}`}: ${result.accountNumber}.`);
       await load();
     } catch (err) {
-      if (!guard(err)) setNotice(`Still failing: ${err.message}`);
+      if (!guard(err)) setNotice(`Wallet retry not completed: ${err.message}`);
       await load();
     } finally {
       setRetrying(null);
     }
   }
-
   if (!session) return <Loading label="Checking your sign-in..." />;
   const counts = data?.counts || {};
 
@@ -162,7 +174,7 @@ export default function AdminDashboard() {
 
             <section className="ad-card" id="wallets">
               <h2>Wallets to fix</h2>
-              <p className="ad-hint">Check Rubies for an existing wallet and confirm the BVN/KYC details are accepted. A missing BVN record or name mismatch must be resolved with Rubies before retrying.</p>
+              <p className="ad-hint">Check Rubies for an existing wallet and confirm the BVN/KYC details are accepted. If Rubies says the BVN record is missing or names do not match, do not retry until Rubies confirms the record or identity was corrected. The retry endpoint enforces this and audits the confirmation.</p>
               {!data.walletsToFix?.length ? (
                 <p className="ad-empty">No failed wallet openings.</p>
               ) : (
@@ -180,7 +192,7 @@ export default function AdminDashboard() {
                         <button type="button" className="ba-btn ba-btn--sm"
                                 disabled={retrying === row.userId || needsVerifiedBvn(row)}
                                 onClick={() => retryWallet(row)}>
-                          {retrying === row.userId ? "Trying..." : needsVerifiedBvn(row) ? "Verified BVN required" : needsWalletProviderReview(row) ? "Retry after BVN/provider fix" : "Confirm no Rubies wallet & retry"}
+                          {retrying === row.userId ? "Trying..." : needsVerifiedBvn(row) ? "Verified BVN required" : needsWalletProviderReview(row) ? "Retry after provider confirms fix" : "Confirm no Rubies wallet & retry"}
                         </button>
                       </span>
                     </li>
