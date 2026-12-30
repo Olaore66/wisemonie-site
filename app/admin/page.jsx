@@ -69,6 +69,10 @@ export default function AdminDashboard() {
   }, [session, load]);
 
   async function retryWallet(row) {
+    const confirmed = window.confirm(
+      `Before retrying wallet opening for ${row.customerName || `user ${row.userId}`}, confirm that you checked Rubies and no wallet exists for this user's BVN. WiseMonie will retry opening and linking the wallet.`
+    );
+    if (!confirmed) return;
     setRetrying(row.userId);
     setNotice("");
     try {
@@ -138,7 +142,7 @@ export default function AdminDashboard() {
 
             <section className="ad-card" id="wallets">
               <h2>Wallets to fix</h2>
-              <p className="ad-hint">Verified BVN, but the bank keeps refusing to open the account. Fix the cause, then try again.</p>
+              <p className="ad-hint">For each user, check Rubies first. Retry creates a new Rubies wallet and should only be used after confirming one does not already exist.</p>
               {!data.walletsToFix?.length ? (
                 <p className="ad-empty">No failed wallet openings.</p>
               ) : (
@@ -147,14 +151,15 @@ export default function AdminDashboard() {
                     <li key={row.userId} className="ad-row ad-row--static">
                       <span className="ad-row__main">
                         <strong>{row.customerName || `User ${row.userId}`}</strong>
-                        <span className="ad-muted">{row.email}</span>
+                        <span className="ad-muted">User {row.userId} · {row.email}</span>
+                        <span className="ad-muted">Opening status: {row.status || "NOT_STARTED"} · Rubies checks: {row.reconciliationAttempts || 0}</span>
                         <span className="ad-reason">{row.lastError || "Reason not recorded"}</span>
                       </span>
                       <span className="ad-row__side">
                         <Badge tone={row.attempts >= 5 ? "danger" : "warn"}>{row.attempts} tries</Badge>
                         <button type="button" className="ba-btn ba-btn--sm" disabled={retrying === row.userId}
                                 onClick={() => retryWallet(row)}>
-                          {retrying === row.userId ? "Trying..." : "Try again"}
+                          {retrying === row.userId ? "Trying..." : "Confirm no Rubies wallet & retry"}
                         </button>
                       </span>
                     </li>
