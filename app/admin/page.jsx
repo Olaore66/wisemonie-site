@@ -7,6 +7,18 @@ import { AdminShell, Badge, Loading, NameCheck } from "@/components/admin/AdminS
 
 const REFRESH_MS = 60000;
 
+function needsWalletProviderReview(row) {
+  const reason = String(row.lastError || "").toLowerCase();
+  return ["PERMANENT_FAILURE", "SUPPORT_REVIEW_REQUIRED"].includes(row.status)
+    || reason.includes("no record was found for this bvn")
+    || reason.includes("bvn_record_not_found")
+    || reason.includes("wallet_kyc_name_mismatch");
+}
+
+function needsVerifiedBvn(row) {
+  return String(row.lastError || "").toLowerCase().includes("wallet_kyc_required");
+}
+
 function Tile({ label, count, tone, href }) {
   return (
     <a className={`ad-tile ad-tile--${count ? tone : "calm"}`} href={href}>
@@ -69,8 +81,15 @@ export default function AdminDashboard() {
   }, [session, load]);
 
   async function retryWallet(row) {
+    if (needsVerifiedBvn(row)) {
+      setNotice(`Cannot retry user ${row.userId}: complete and verify their BVN details first.`);
+      return;
+    }
+    const providerReviewNeeded = needsWalletProviderReview(row);
     const confirmed = window.confirm(
-      `Before retrying wallet opening for ${row.customerName || `user ${row.userId}`}, confirm that you checked Rubies and no wallet exists for this user's BVN. WiseMonie will retry opening and linking the wallet.`
+      providerReviewNeeded
+        ? `Before retrying ${row.customerName || `user ${row.userId}`}, confirm the Rubies/KYC issue shown on the case has been resolved and Rubies still has no wallet for this BVN.`
+        : `Before retrying wallet opening for ${row.customerName || `user ${row.userId}`}, confirm that you checked Rubies and no wallet exists for this user's BVN. WiseMonie will retry opening and linking the wallet.`
     );
     if (!confirmed) return;
     setRetrying(row.userId);
@@ -81,6 +100,7 @@ export default function AdminDashboard() {
       await load();
     } catch (err) {
       if (!guard(err)) setNotice(`Still failing: ${err.message}`);
+      await load();
     } finally {
       setRetrying(null);
     }
@@ -142,7 +162,7 @@ export default function AdminDashboard() {
 
             <section className="ad-card" id="wallets">
               <h2>Wallets to fix</h2>
-              <p className="ad-hint">For each user, check Rubies first. Retry creates a new Rubies wallet and should only be used after confirming one does not already exist.</p>
+              <p className="ad-hint">Check Rubies for an existing wallet and confirm the BVN/KYC details are accepted. A missing BVN record or name mismatch must be resolved with Rubies before retrying.</p>
               {!data.walletsToFix?.length ? (
                 <p className="ad-empty">No failed wallet openings.</p>
               ) : (
@@ -157,9 +177,10 @@ export default function AdminDashboard() {
                       </span>
                       <span className="ad-row__side">
                         <Badge tone={row.attempts >= 5 ? "danger" : "warn"}>{row.attempts} tries</Badge>
-                        <button type="button" className="ba-btn ba-btn--sm" disabled={retrying === row.userId}
+                        <button type="button" className="ba-btn ba-btn--sm"
+                                disabled={retrying === row.userId || needsVerifiedBvn(row)}
                                 onClick={() => retryWallet(row)}>
-                          {retrying === row.userId ? "Trying..." : "Confirm no Rubies wallet & retry"}
+                          {retrying === row.userId ? "Trying..." : needsVerifiedBvn(row) ? "Verified BVN required" : needsWalletProviderReview(row) ? "Retry after BVN/provider fix" : "Confirm no Rubies wallet & retry"}
                         </button>
                       </span>
                     </li>
